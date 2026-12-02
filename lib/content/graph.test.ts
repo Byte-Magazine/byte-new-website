@@ -10,6 +10,7 @@ import {
   getAllTags,
   getAllBlogPosts,
   getAllWorkshops,
+  getWorkshop,
   getWorkshopDoc,
   getStaffSections,
   getCodenameh,
@@ -131,8 +132,9 @@ describe("content graph", () => {
 
   it("loads blog posts, workshops, staff, and codenameh", () => {
     expect(getAllBlogPosts()).toHaveLength(2);
-    expect(getAllWorkshops()).toHaveLength(1);
-    expect(getAllWorkshops()[0].docs.length).toBe(6);
+    expect(getAllWorkshops()).toHaveLength(2);
+    expect(getWorkshop("git")?.docs.length).toBe(6);
+    expect(getWorkshop("laptop")?.docs.length).toBe(7);
     expect(getStaffSections()).toHaveLength(7);
     expect(getCodenameh()).toHaveLength(13);
   });

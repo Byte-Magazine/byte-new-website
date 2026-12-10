@@ -787,6 +787,31 @@ export const AUTHORS = [
     image: "/img/authors/loganKugler.webp",
     socials: {},
   },
+  {
+    id: "MohammadHosseinRohban",
+    name: "دکتر محمدحسین رهبان",
+    title: "دانشیار مهندسی کامپیوتر، دانشگاه صنعتی شریف",
+    socials: {},
+  },
+  {
+    id: "MehdiFarvardin",
+    name: "مهدی فروردین",
+    title: "کارشناسی ارشد ۱۳۹۸، دانشگاه علم و صنعت ایران",
+    socials: {},
+  },
+  {
+    id: "MohammadMotiei",
+    name: "محمد مطیعی",
+    title: "کارشناسی ۱۳۹۱، دانشگاه صنعتی شریف",
+    socials: {},
+  },
+  {
+    id: "FarzamZohdiNasab",
+    name: "فرزام زهدی‌نسب",
+    title: "کارشناسی ۱۳۹۷، دانشگاه صنعتی شریف",
+    socials: {},
+  },
+
   // اساتید همراه — role: "professor" keeps them out of the main grid and
   // homepage marquee; they get their own section on /authors instead.
   {

@@ -20,12 +20,12 @@ import {
 } from "./index";
 
 describe("content graph", () => {
-  it("loads all 11 issues", () => {
-    expect(getAllIssues()).toHaveLength(11);
+  it("loads all 12 issues", () => {
+    expect(getAllIssues()).toHaveLength(12);
   });
 
   it("loads every article", () => {
-    expect(getAllArticles()).toHaveLength(122);
+    expect(getAllArticles()).toHaveLength(134);
   });
 
   it("sorts issues newest first", () => {
@@ -153,7 +153,7 @@ describe("content graph", () => {
 
   it("computes stats from the graph", () => {
     const stats = getStats();
-    expect(stats.issues).toBe(11);
+    expect(stats.issues).toBe(12);
     expect(stats.articles).toBe(getAllArticles().length);
     expect(stats.authors).toBe(
       getAllAuthors().filter((author) => author.articles.length > 0).length,

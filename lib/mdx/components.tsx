@@ -1,6 +1,7 @@
 import {
   Children,
   isValidElement,
+  type ComponentProps,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
@@ -12,6 +13,17 @@ import { Timeline, TimelineItem } from "@/components/content/timeline";
 import { AuthorCallout, AuthorChip } from "@/components/content/author-chip";
 import { Mermaid } from "@/components/content/mermaid";
 import { MdxImage } from "@/components/content/mdx-image";
+import { WssBarChart, WssEditionGrid } from "@/components/content/wss-charts";
+import {
+  WssOrganization,
+  WssOrganizationGrid,
+} from "@/components/content/wss-organizations";
+import { WssSpeaker } from "@/components/content/wss-speaker";
+import {
+  WssTimeline,
+  WssTimelineCredits,
+  WssTimelineEdition,
+} from "@/components/content/wss-timeline";
 
 /** Internal links route through next/link; external ones open safely. */
 function MdxLink({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
@@ -91,8 +103,8 @@ function MdxParagraph({ children, ...props }: ComponentPropsWithoutRef<"p">) {
  * Renders ```mermaid fences as diagrams.
  *
  * After `rehype-pretty-code`, the language lives on `data-language` (not
- * `language-mermaid` on <code>), and the source is split across span tokens —
- * so we detect via data attributes and flatten text content.
+ * `language-mermaid` on <code>). The source spans multiple tokens, so we
+ * detect it via data attributes and flatten the text content.
  */
 function MdxPre(props: ComponentPropsWithoutRef<"pre">) {
   const child = Children.toArray(props.children)[0];
@@ -151,6 +163,18 @@ export function mdxComponents(baseUrl?: string) {
     AuthorCallout,
     AuthorChip,
     Mermaid,
+    WssBarChart,
+    WssEditionGrid,
+    WssOrganizationGrid,
+    WssOrganization: (props: ComponentProps<typeof WssOrganization>) => (
+      <WssOrganization {...props} baseUrl={baseUrl} />
+    ),
+    WssSpeaker: (props: ComponentProps<typeof WssSpeaker>) => (
+      <WssSpeaker {...props} baseUrl={baseUrl} />
+    ),
+    WssTimeline,
+    WssTimelineCredits,
+    WssTimelineEdition,
     Figure: MdxImage,
     // The legacy theme component; articles that used it just list authors.
     DocItemAuthors: () => null,

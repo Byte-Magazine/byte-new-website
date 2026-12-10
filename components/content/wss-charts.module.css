@@ -1,0 +1,180 @@
+.chart {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: clamp(0.85rem, 3vw, 1.3rem);
+  background-color: var(--card);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.chart .rows,
+.chart .legend,
+.editions {
+  list-style: none;
+  padding: 0;
+}
+
+.chart .rows > li,
+.chart .legend > li,
+.editions > li {
+  margin: 0;
+}
+
+.legend,
+.legend > li {
+  display: flex;
+  align-items: center;
+}
+
+.legend {
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-block-end: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.legend > li {
+  gap: 0.35rem;
+}
+
+.swatch {
+  flex: none;
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border-radius: 50%;
+}
+
+.row,
+.axis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+.row {
+  grid-template-areas: "label value" "track track";
+  padding-block: 0.58rem;
+  row-gap: 0.45rem;
+}
+
+.row + .row {
+  border-block-start: 1px solid
+    color-mix(in oklab, var(--border), transparent 40%);
+}
+
+.label {
+  display: flex;
+  grid-area: label;
+  gap: 0.5rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+
+.rank,
+.detail,
+.axis {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.rank {
+  flex: none;
+  min-inline-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail {
+  display: block;
+}
+
+.value {
+  grid-area: value;
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.track {
+  grid-area: track;
+  block-size: 0.43rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--muted);
+}
+
+.fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--issue-accent);
+}
+
+.axis {
+  grid-template-areas: "track track";
+}
+
+.axis > span {
+  display: flex;
+  grid-area: track;
+  justify-content: space-between;
+}
+
+@container (min-width: 31rem) {
+  .row,
+  .axis {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 3rem;
+    grid-template-areas: "label track value";
+  }
+}
+
+.editions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.85rem;
+}
+
+.edition {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--wss-edition-color);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.editionHeader h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.editionHeader p,
+.metrics dt {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.75rem;
+}
+
+.metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.35rem;
+}
+
+.metrics dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}

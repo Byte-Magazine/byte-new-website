@@ -791,24 +791,28 @@ export const AUTHORS = [
     id: "MohammadHosseinRohban",
     name: "دکتر محمدحسین رهبان",
     title: "دانشیار مهندسی کامپیوتر، دانشگاه صنعتی شریف",
+    image: "/img/authors/MohammadHosseinRohban.webp",
     socials: {},
   },
   {
     id: "MehdiFarvardin",
     name: "مهدی فروردین",
     title: "کارشناسی ارشد ۱۳۹۸، دانشگاه علم و صنعت ایران",
+    image: "/img/authors/MehdiFarvardin.webp",
     socials: {},
   },
   {
     id: "MohammadMotiei",
     name: "محمد مطیعی",
     title: "کارشناسی ۱۳۹۱، دانشگاه صنعتی شریف",
+    image: "/img/authors/MohammadMotiei.webp",
     socials: {},
   },
   {
     id: "FarzamZohdiNasab",
     name: "فرزام زهدی‌نسب",
     title: "کارشناسی ۱۳۹۷، دانشگاه صنعتی شریف",
+    image: "/img/authors/FarzamZohdiNasab.webp",
     socials: {},
   },
 

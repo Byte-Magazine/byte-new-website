@@ -8,7 +8,7 @@ issue: "00001100"
 order: 7
 ---
 
-**تهیه‌کننده** — تیم بایت
+**به کوشش تیم بایت**
 
 دانشگاه، استان، سن، رشته و شغل ۱۲۱۲ ثبت‌نام‌کنندۀ دورۀ دهم WSS.
 
@@ -16,83 +16,120 @@ order: 7
 
 پنج دانشگاه نخست ۵۲٪ و ده دانشگاه نخست ۶۴٪ ثبت‌نام‌کنندگان را شامل می‌شوند (۱۲۰۹ پاسخ). همۀ واحدهای دانشگاه آزاد اسلامی با هم شمرده شده‌اند.
 
-| رتبه | دانشگاه | سهم |
-| --- | --- | --- |
-| ۱ | Sharif University of Technology | ۱۶٫۲٪ |
-| ۲ | Islamic Azad University (all branches) | ۱۵٫۸٪ |
-| ۳ | University of Tehran | ۹٫۳٪ |
-| ۴ | Amirkabir University of Technology | ۵٫۵٪ |
-| ۵ | Iran University of Science and Technology | ۵٫۲٪ |
-| ۶ | Shahid Beheshti University | ۳٫۷٪ |
-| ۷ | University of Isfahan | ۳٫۰٪ |
-| ۸ | Isfahan University of Technology | ۲٫۲٪ |
-| ۹ | K. N. Toosi University of Technology | ۱٫۹٪ |
-| ۱۰ | Kharazmi University | ۱٫۶٪ |
-| ۱۱ | Yazd University | ۱٫۵٪ |
-| ۱۲ | Alzahra University | ۱٫۴٪ |
-| ۱۳ | Shiraz University | ۱٫۴٪ |
-| ۱۴ | Shahid Bahonar University of Kerman | ۱٫۳٪ |
-| ۱۵ | Ferdowsi University of Mashhad | ۱٫۲٪ |
-| ۱۶ | University of Tabriz | ۱٫۲٪ |
+<WssBarChart
+  label="شانزده دانشگاه پرتکرار"
+  maximum={20}
+  unit="%"
+  fractionDigits={1}
+  ranked
+  rows={[
+    {label: "Sharif University of Technology", value: 16.2, color: "#A2614A"},
+    {label: "Islamic Azad University (all branches)", value: 15.8, color: "#A2614A"},
+    {label: "University of Tehran", value: 9.3, color: "#A2614A"},
+    {label: "Amirkabir University of Technology", value: 5.5, color: "#6F8CA6"},
+    {label: "Iran University of Science and Technology", value: 5.2, color: "#6F8CA6"},
+    {label: "Shahid Beheshti University", value: 3.7, color: "#6F8CA6"},
+    {label: "University of Isfahan", value: 3.0, color: "#6F8CA6"},
+    {label: "Isfahan University of Technology", value: 2.2, color: "#6F8CA6"},
+    {label: "K. N. Toosi University of Technology", value: 1.9, color: "#6F8CA6"},
+    {label: "Kharazmi University", value: 1.6, color: "#6F8CA6"},
+    {label: "Yazd University", value: 1.5, color: "#6F8CA6"},
+    {label: "Alzahra University", value: 1.4, color: "#6F8CA6"},
+    {label: "Shiraz University", value: 1.4, color: "#6F8CA6"},
+    {label: "Shahid Bahonar University of Kerman", value: 1.3, color: "#6F8CA6"},
+    {label: "Ferdowsi University of Mashhad", value: 1.2, color: "#6F8CA6"},
+    {label: "University of Tabriz", value: 1.2, color: "#6F8CA6"},
+  ]}
+/>
 
 ## سن
 
 نیمی از شرکت‌کنندگان ۲۴‌ساله یا جوان‌ترند و تنها ۱۴٪ بیش از ۲۹ سال سن دارند (۱۱۴۷ پاسخ).
 
-| سن | سهم |
-| --- | --- |
-| ۲۰ و کمتر | ۱۷٫۹٪ |
-| ۲۱–۲۲ | ۲۰٫۱٪ |
-| ۲۳–۲۴ | ۱۷٫۳٪ |
-| ۲۵–۲۶ | ۱۸٫۵٪ |
-| ۲۷–۲۹ | ۱۲٫۶٪ |
-| ۳۰–۳۴ | ۶٫۵٪ |
-| ۳۵–۳۹ | ۳٫۷٪ |
-| ۴۰ و بیشتر | ۳٫۶٪ |
+<WssBarChart
+  label="سن"
+  maximum={25}
+  unit="%"
+  fractionDigits={1}
+  legend={[
+    {label: "۲۴ سال و کمتر (۵۵٪)", color: "#A2614A"},
+    {label: "بیش از ۲۴ سال", color: "#6F8CA6"},
+  ]}
+  rows={[
+    {label: "۲۰ و کمتر", value: 17.9, color: "#A2614A"},
+    {label: "۲۱ تا ۲۲ سال", value: 20.1, color: "#A2614A"},
+    {label: "۲۳ تا ۲۴ سال", value: 17.3, color: "#A2614A"},
+    {label: "۲۵ تا ۲۶ سال", value: 18.5, color: "#6F8CA6"},
+    {label: "۲۷ تا ۲۹ سال", value: 12.6, color: "#6F8CA6"},
+    {label: "۳۰ تا ۳۴ سال", value: 6.5, color: "#6F8CA6"},
+    {label: "۳۵ تا ۳۹ سال", value: 3.7, color: "#6F8CA6"},
+    {label: "۴۰ و بیشتر", value: 3.6, color: "#6F8CA6"},
+  ]}
+/>
 
 ## استان محل سکونت
 
 سه‌پنجم از استان تهران‌اند؛ اصفهان و البرز پس از آن هستند (۱۰۳۶ پاسخ).
 
-| استان | سهم |
-| --- | --- |
-| تهران | ۶۰٫۸٪ |
-| اصفهان | ۷٫۷٪ |
-| البرز | ۵٫۵٪ |
-| خراسان رضوی | ۲٫۹٪ |
-| آذربایجان شرقی | ۲٫۷٪ |
-| کرمان | ۲٫۶٪ |
-| فارس | ۲٫۱٪ |
-| یزد | ۱٫۶٪ |
+<WssBarChart
+  label="استان محل سکونت"
+  maximum={70}
+  unit="%"
+  fractionDigits={1}
+  rows={[
+    {label: "تهران", value: 60.8, color: "#A2614A"},
+    {label: "اصفهان", value: 7.7, color: "#6F8CA6"},
+    {label: "البرز", value: 5.5, color: "#6F8CA6"},
+    {label: "خراسان رضوی", value: 2.9, color: "#6F8CA6"},
+    {label: "آذربایجان شرقی", value: 2.7, color: "#6F8CA6"},
+    {label: "کرمان", value: 2.6, color: "#6F8CA6"},
+    {label: "فارس", value: 2.1, color: "#6F8CA6"},
+    {label: "یزد", value: 1.6, color: "#6F8CA6"},
+  ]}
+/>
 
 ## ده عنوان شغلی پرتکرار
 
 در میان ۸۳۲ نفری که شغل خود را نوشته‌اند، ۴۸٪ شاغل صنعت‌اند، ۳۳٪ دانشجو و ۱۳٪ پژوهشگر یا استاد دانشگاه هستند. مهندس نرم‌افزار رایج‌ترین عنوان شغلی است.
 
-| رتبه | عنوان شغلی | سهم |
-| --- | --- | --- |
-| ۱ | Undergraduate Student | ۲۰٫۳٪ |
-| ۲ | Software Engineer | ۱۳٫۳٪ |
-| ۳ | Master’s Student | ۹٫۵٪ |
-| ۴ | Data Scientist | ۷٫۲٪ |
-| ۵ | Backend Developer | ۷٫۲٪ |
-| ۶ | AI Researcher | ۶٫۹٪ |
-| ۷ | Machine Learning Engineer | ۵٫۸٪ |
-| ۸ | Frontend Developer | ۳٫۲٪ |
-| ۹ | Researcher | ۳٫۱٪ |
-| ۱۰ | PhD Student | ۲٫۶٪ |
+<WssBarChart
+  label="ده عنوان شغلی پرتکرار"
+  maximum={25}
+  unit="%"
+  fractionDigits={1}
+  ranked
+  legend={[
+    {label: "دانشجو", color: "#6F8CA6"},
+    {label: "شاغل", color: "#A2614A"},
+  ]}
+  rows={[
+    {label: "Undergraduate Student", value: 20.3, color: "#6F8CA6"},
+    {label: "Software Engineer", value: 13.3, color: "#A2614A"},
+    {label: "Master’s Student", value: 9.5, color: "#6F8CA6"},
+    {label: "Data Scientist", value: 7.2, color: "#A2614A"},
+    {label: "Backend Developer", value: 7.2, color: "#A2614A"},
+    {label: "AI Researcher", value: 6.9, color: "#A2614A"},
+    {label: "Machine Learning Engineer", value: 5.8, color: "#A2614A"},
+    {label: "Frontend Developer", value: 3.2, color: "#A2614A"},
+    {label: "Researcher", value: 3.1, color: "#A2614A"},
+    {label: "PhD Student", value: 2.6, color: "#6F8CA6"},
+  ]}
+/>
 
 ## رشتۀ تحصیلی
 
 سه‌چهارم ثبت‌نام‌کنندگان از مهندسی یا علوم کامپیوترند (۱۰۵۸ پاسخ).
 
-| رشته | سهم |
-| --- | --- |
-| مهندسی کامپیوتر | ۶۰٪ |
-| علوم کامپیوتر | ۱۶٪ |
-| مهندسی برق | ۸٪ |
-| ریاضی | ۳٪ |
-| مهندسی مکانیک | ۲٪ |
-| سایر رشته‌ها | ۱۱٪ |
-
-![نمودارهای دانشگاه، سن، استان، شغل و رشتۀ شرکت‌کنندگان](./img/wss-participant-profile.svg)
+<WssBarChart
+  label="رشتۀ تحصیلی"
+  maximum={100}
+  unit="%"
+  rows={[
+    {label: "مهندسی کامپیوتر", value: 60, color: "#376889"},
+    {label: "علوم کامپیوتر", value: 16, color: "#A2614A"},
+    {label: "مهندسی برق", value: 8, color: "#527A9F"},
+    {label: "ریاضی", value: 3, color: "#6F8CA6"},
+    {label: "مهندسی مکانیک", value: 2, color: "#8BAFC8"},
+    {label: "سایر رشته‌ها", value: 11, color: "#BA9352"},
+  ]}
+/>

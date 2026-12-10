@@ -1,0 +1,100 @@
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.95rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--issue-accent);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--card-foreground);
+  text-align: start;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 3vw, 1.1rem);
+}
+
+.card .portrait {
+  width: clamp(3.6rem, 13vw, 5.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  align-self: start;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+
+.identity h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.role,
+.institution {
+  margin-block-start: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.institution {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.institution .logo {
+  flex: none;
+  margin: 0;
+  border-radius: 0.2rem;
+  background: white;
+  padding: 0.12rem;
+  object-fit: contain;
+}
+
+.seminar {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1rem;
+  font-weight: 650;
+  text-wrap: pretty;
+}
+
+.card .topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+}
+
+.topics > li {
+  margin: 0;
+  border-radius: 1rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.career {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.career summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.career ol {
+  margin-block-start: 0.6rem;
+  color: var(--muted-foreground);
+}

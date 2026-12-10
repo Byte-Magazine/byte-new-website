@@ -14,71 +14,464 @@ order: 2
 
 ## ده دانشگاه نخست جهان
 
-<WssOrganizationGrid featured>
-  <WssOrganization mark="./img/massachusetts-institute-of-technology.webp" rank="۱">Massachusetts Institute of Technology</WssOrganization>
-  <WssOrganization mark="./img/imperial-college-london.webp" rank="۲">Imperial College London</WssOrganization>
-  <WssOrganization mark="./img/stanford-university.webp" rank="۳">Stanford University</WssOrganization>
-  <WssOrganization mark="./img/university-of-oxford.webp" rank="۴">University of Oxford</WssOrganization>
-  <WssOrganization mark="./img/harvard-university.webp" rank="۵">Harvard University</WssOrganization>
-  <WssOrganization mark="./img/university-of-cambridge.webp" rank="۶">University of Cambridge</WssOrganization>
-  <WssOrganization mark="./img/eth-zurich.webp" rank="۷">ETH Zürich</WssOrganization>
-  <WssOrganization mark="./img/national-university-of-singapore.webp" rank="۸">National University of Singapore</WssOrganization>
-  <WssOrganization mark="./img/university-college-london.webp" rank="۹">University College London</WssOrganization>
-  <WssOrganization mark="./img/california-institute-of-technology.webp" rank="۱۰">California Institute of Technology</WssOrganization>
-</WssOrganizationGrid>
+<ul
+  role="list"
+  className="grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3 ps-0 [&>li]:m-0
+    [&>li]:flex [&>li]:min-h-[4.25rem] [&>li]:items-center [&>li]:gap-2.5 [&>li]:rounded-lg [&>li]:border
+    [&>li]:bg-card [&>li]:p-2.5 [&_[data-org-mark]]:w-[3.125rem] [&_[data-org-mark]]:shrink-0
+    [&_figure]:m-0 [&_img]:h-auto [&_img]:rounded-md [&_img]:border-0 [&_img]:bg-white [&_img]:p-0.5
+    [&_[data-org-name]]:min-w-0 [&_[data-org-name]]:flex-1 [&_[data-org-name]]:wrap-anywhere
+    [&_[data-org-name]]:text-left [&_[data-org-name]]:text-[0.9375rem] [&_[data-org-name]]:leading-[1.45]
+    [&_[data-org-name]]:font-semibold [&_[data-org-rank]]:min-w-[1.875rem] [&_[data-org-rank]]:shrink-0
+    [&_[data-org-rank]]:rounded-md [&_[data-org-rank]]:px-1.5
+    [&_[data-org-rank]]:text-center [&_[data-org-rank]]:text-xs [&_[data-org-rank]]:leading-loose
+    [&_[data-org-rank]]:font-bold [&_[data-org-rank]]:tabular-nums
+    [&>li]:border-[color-mix(in_srgb,var(--issue-accent)_30%,var(--border))]
+    [&_[data-org-rank]]:bg-[var(--accent-soft)] [&_[data-org-rank]]:text-[color:var(--issue-accent)]"
+>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Massachusetts Institute of Technology](./img/massachusetts-institute-of-technology.webp)</div>
+    <span data-org-name lang="en">Massachusetts Institute of Technology</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Imperial College London](./img/imperial-college-london.webp)</div>
+    <span data-org-name lang="en">Imperial College London</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Stanford University](./img/stanford-university.webp)</div>
+    <span data-org-name lang="en">Stanford University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Oxford](./img/university-of-oxford.webp)</div>
+    <span data-org-name lang="en">University of Oxford</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Harvard University](./img/harvard-university.webp)</div>
+    <span data-org-name lang="en">Harvard University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Cambridge](./img/university-of-cambridge.webp)</div>
+    <span data-org-name lang="en">University of Cambridge</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان ETH Zürich](./img/eth-zurich.webp)</div>
+    <span data-org-name lang="en">ETH Zürich</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان National University of Singapore](./img/national-university-of-singapore.webp)</div>
+    <span data-org-name lang="en">National University of Singapore</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University College London](./img/university-college-london.webp)</div>
+    <span data-org-name lang="en">University College London</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۹
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان California Institute of Technology](./img/california-institute-of-technology.webp)</div>
+    <span data-org-name lang="en">California Institute of Technology</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۰
+    </span>
+  </li>
+</ul>
 
 ## دیگر دانشگاه‌های برتر
 
-<WssOrganizationGrid>
-  <WssOrganization mark="./img/nanyang-technological-university.webp" rank="۱۲">Nanyang Technological University</WssOrganization>
-  <WssOrganization mark="./img/university-of-chicago.webp" rank="۱۳">University of Chicago</WssOrganization>
-  <WssOrganization mark="./img/university-of-pennsylvania.webp" rank="۱۵">University of Pennsylvania</WssOrganization>
-  <WssOrganization mark="./img/cornell-university.webp" rank="۱۶">Cornell University</WssOrganization>
-  <WssOrganization mark="./img/university-of-california-berkeley.webp" rank="۱۷">University of California, Berkeley</WssOrganization>
-  <WssOrganization mark="./img/unsw-sydney.webp" rank="۲۰">UNSW Sydney</WssOrganization>
-  <WssOrganization mark="./img/yale-university.webp" rank="۲۱">Yale University</WssOrganization>
-  <WssOrganization mark="./img/epfl.webp" rank="۲۲">EPFL</WssOrganization>
-  <WssOrganization mark="./img/technical-university-of-munich.webp" rank="۲۲">Technical University of Munich</WssOrganization>
-  <WssOrganization mark="./img/johns-hopkins-university.webp" rank="۲۴">Johns Hopkins University</WssOrganization>
-  <WssOrganization mark="./img/princeton-university.webp" rank="۲۵">Princeton University</WssOrganization>
-  <WssOrganization mark="./img/university-of-sydney.webp" rank="۲۵">University of Sydney</WssOrganization>
-  <WssOrganization mark="./img/mcgill-university.webp" rank="۲۷">McGill University</WssOrganization>
-  <WssOrganization mark="./img/university-of-toronto.webp" rank="۲۹">University of Toronto</WssOrganization>
-  <WssOrganization mark="./img/the-chinese-university-of-hong-kong.webp" rank="۳۲">The Chinese University of Hong Kong</WssOrganization>
-  <WssOrganization mark="./img/the-university-of-edinburgh.webp" rank="۳۴">The University of Edinburgh</WssOrganization>
-  <WssOrganization mark="./img/the-university-of-manchester.webp" rank="۳۵">The University of Manchester</WssOrganization>
-  <WssOrganization mark="./img/university-of-tokyo.webp" rank="۳۶">University of Tokyo</WssOrganization>
-  <WssOrganization mark="./img/columbia-university.webp" rank="۳۸">Columbia University</WssOrganization>
-  <WssOrganization mark="./img/the-university-of-british-columbia.webp" rank="۴۰">The University of British Columbia</WssOrganization>
-  <WssOrganization mark="./img/northwestern-university.webp" rank="۴۲">Northwestern University</WssOrganization>
-  <WssOrganization mark="./img/hong-kong-university-of-science-and-technology.webp" rank="۴۴">Hong Kong University of Science and Technology</WssOrganization>
-  <WssOrganization mark="./img/university-of-michigan.webp" rank="۴۵">University of Michigan</WssOrganization>
-  <WssOrganization mark="./img/university-of-california-los-angeles.webp" rank="۴۶">University of California, Los Angeles</WssOrganization>
-  <WssOrganization mark="./img/delft-university-of-technology.webp" rank="۴۷">Delft University of Technology</WssOrganization>
-  <WssOrganization mark="./img/carnegie-mellon-university.webp" rank="۵۲">Carnegie Mellon University</WssOrganization>
-  <WssOrganization mark="./img/university-of-amsterdam.webp" rank="۵۳">University of Amsterdam</WssOrganization>
-  <WssOrganization mark="./img/new-york-university.webp" rank="۵۵">New York University</WssOrganization>
-  <WssOrganization mark="./img/london-school-of-economics-and-political-science.webp" rank="۵۶">London School of Economics and Political Science</WssOrganization>
-  <WssOrganization mark="./img/kyoto-university.webp" rank="۵۷">Kyoto University</WssOrganization>
-  <WssOrganization mark="./img/ludwig-maximilian-university-of-munich.webp" rank="۵۸">Ludwig Maximilian University of Munich</WssOrganization>
-  <WssOrganization mark="./img/ku-leuven.webp" rank="۶۰">KU Leuven</WssOrganization>
-  <WssOrganization mark="./img/duke-university.webp" rank="۶۲">Duke University</WssOrganization>
-  <WssOrganization mark="./img/university-of-california-san-diego.webp" rank="۶۶">University of California, San Diego</WssOrganization>
-  <WssOrganization mark="./img/the-university-of-texas-at-austin.webp" rank="۶۸">The University of Texas at Austin</WssOrganization>
-  <WssOrganization mark="./img/university-of-illinois-urbana-champaign.webp" rank="۷۰">University of Illinois Urbana-Champaign</WssOrganization>
-  <WssOrganization mark="./img/lund-university.webp" rank="۷۲">Lund University</WssOrganization>
-  <WssOrganization mark="./img/pierre-and-marie-curie-university-upmc.webp" rank="۷۲">Pierre and Marie Curie University (UPMC)</WssOrganization>
-  <WssOrganization mark="./img/university-of-warwick.webp" rank="۷۴">University of Warwick</WssOrganization>
-  <WssOrganization mark="./img/trinity-college-dublin.webp" rank="۷۵">Trinity College Dublin</WssOrganization>
-  <WssOrganization mark="./img/kth-royal-institute-of-technology.webp" rank="۷۸">KTH Royal Institute of Technology</WssOrganization>
-  <WssOrganization mark="./img/university-of-washington.webp" rank="۸۱">University of Washington</WssOrganization>
-  <WssOrganization mark="./img/penn-state-university.webp" rank="۸۲">Penn State University</WssOrganization>
-  <WssOrganization mark="./img/university-of-southampton.webp" rank="۸۷">University of Southampton</WssOrganization>
-  <WssOrganization mark="./img/boston-university.webp" rank="۸۸">Boston University</WssOrganization>
-  <WssOrganization mark="./img/purdue-university.webp" rank="۸۸">Purdue University</WssOrganization>
-  <WssOrganization mark="./img/the-university-of-osaka.webp" rank="۹۱">The University of Osaka</WssOrganization>
-  <WssOrganization mark="./img/university-of-alberta.webp" rank="۹۴">University of Alberta</WssOrganization>
-  <WssOrganization mark="./img/university-of-technology-sydney.webp" rank="۹۶">University of Technology Sydney</WssOrganization>
-  <WssOrganization mark="./img/politecnico-di-milano.webp" rank="۹۸">Politecnico di Milano</WssOrganization>
-  <WssOrganization mark="./img/university-of-zurich.webp" rank="۱۰۰">University of Zurich</WssOrganization>
-</WssOrganizationGrid>
+<ul
+  role="list"
+  className="grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3 ps-0 [&>li]:m-0
+    [&>li]:flex [&>li]:min-h-[4.25rem] [&>li]:items-center [&>li]:gap-2.5 [&>li]:rounded-lg [&>li]:border
+    [&>li]:bg-card [&>li]:p-2.5 [&_[data-org-mark]]:w-[3.125rem] [&_[data-org-mark]]:shrink-0
+    [&_figure]:m-0 [&_img]:h-auto [&_img]:rounded-md [&_img]:border-0 [&_img]:bg-white [&_img]:p-0.5
+    [&_[data-org-name]]:min-w-0 [&_[data-org-name]]:flex-1 [&_[data-org-name]]:wrap-anywhere
+    [&_[data-org-name]]:text-left [&_[data-org-name]]:text-[0.9375rem] [&_[data-org-name]]:leading-[1.45]
+    [&_[data-org-name]]:font-semibold [&_[data-org-rank]]:min-w-[1.875rem] [&_[data-org-rank]]:shrink-0
+    [&_[data-org-rank]]:rounded-md [&_[data-org-rank]]:bg-muted [&_[data-org-rank]]:px-1.5
+    [&_[data-org-rank]]:text-center [&_[data-org-rank]]:text-xs [&_[data-org-rank]]:leading-loose
+    [&_[data-org-rank]]:font-bold [&_[data-org-rank]]:text-muted-foreground
+    [&_[data-org-rank]]:tabular-nums"
+>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Nanyang Technological University](./img/nanyang-technological-university.webp)</div>
+    <span data-org-name lang="en">Nanyang Technological University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Chicago](./img/university-of-chicago.webp)</div>
+    <span data-org-name lang="en">University of Chicago</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۳
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Pennsylvania](./img/university-of-pennsylvania.webp)</div>
+    <span data-org-name lang="en">University of Pennsylvania</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Cornell University](./img/cornell-university.webp)</div>
+    <span data-org-name lang="en">Cornell University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of California, Berkeley](./img/university-of-california-berkeley.webp)</div>
+    <span data-org-name lang="en">University of California, Berkeley</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان UNSW Sydney](./img/unsw-sydney.webp)</div>
+    <span data-org-name lang="en">UNSW Sydney</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۰
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Yale University](./img/yale-university.webp)</div>
+    <span data-org-name lang="en">Yale University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۱
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان EPFL](./img/epfl.webp)</div>
+    <span data-org-name lang="en">EPFL</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Technical University of Munich](./img/technical-university-of-munich.webp)</div>
+    <span data-org-name lang="en">Technical University of Munich</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Johns Hopkins University](./img/johns-hopkins-university.webp)</div>
+    <span data-org-name lang="en">Johns Hopkins University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Princeton University](./img/princeton-university.webp)</div>
+    <span data-org-name lang="en">Princeton University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Sydney](./img/university-of-sydney.webp)</div>
+    <span data-org-name lang="en">University of Sydney</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان McGill University](./img/mcgill-university.webp)</div>
+    <span data-org-name lang="en">McGill University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Toronto](./img/university-of-toronto.webp)</div>
+    <span data-org-name lang="en">University of Toronto</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۲۹
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The Chinese University of Hong Kong](./img/the-chinese-university-of-hong-kong.webp)</div>
+    <span data-org-name lang="en">The Chinese University of Hong Kong</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The University of Edinburgh](./img/the-university-of-edinburgh.webp)</div>
+    <span data-org-name lang="en">The University of Edinburgh</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The University of Manchester](./img/the-university-of-manchester.webp)</div>
+    <span data-org-name lang="en">The University of Manchester</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Tokyo](./img/university-of-tokyo.webp)</div>
+    <span data-org-name lang="en">University of Tokyo</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Columbia University](./img/columbia-university.webp)</div>
+    <span data-org-name lang="en">Columbia University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۳۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The University of British Columbia](./img/the-university-of-british-columbia.webp)</div>
+    <span data-org-name lang="en">The University of British Columbia</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۰
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Northwestern University](./img/northwestern-university.webp)</div>
+    <span data-org-name lang="en">Northwestern University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Hong Kong University of Science and Technology](./img/hong-kong-university-of-science-and-technology.webp)</div>
+    <span data-org-name lang="en">Hong Kong University of Science and Technology</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Michigan](./img/university-of-michigan.webp)</div>
+    <span data-org-name lang="en">University of Michigan</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of California, Los Angeles](./img/university-of-california-los-angeles.webp)</div>
+    <span data-org-name lang="en">University of California, Los Angeles</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Delft University of Technology](./img/delft-university-of-technology.webp)</div>
+    <span data-org-name lang="en">Delft University of Technology</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۴۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Carnegie Mellon University](./img/carnegie-mellon-university.webp)</div>
+    <span data-org-name lang="en">Carnegie Mellon University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Amsterdam](./img/university-of-amsterdam.webp)</div>
+    <span data-org-name lang="en">University of Amsterdam</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۳
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان New York University](./img/new-york-university.webp)</div>
+    <span data-org-name lang="en">New York University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان London School of Economics and Political Science](./img/london-school-of-economics-and-political-science.webp)</div>
+    <span data-org-name lang="en">London School of Economics and Political Science</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Kyoto University](./img/kyoto-university.webp)</div>
+    <span data-org-name lang="en">Kyoto University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Ludwig Maximilian University of Munich](./img/ludwig-maximilian-university-of-munich.webp)</div>
+    <span data-org-name lang="en">Ludwig Maximilian University of Munich</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۵۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان KU Leuven](./img/ku-leuven.webp)</div>
+    <span data-org-name lang="en">KU Leuven</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۶۰
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Duke University](./img/duke-university.webp)</div>
+    <span data-org-name lang="en">Duke University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۶۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of California, San Diego](./img/university-of-california-san-diego.webp)</div>
+    <span data-org-name lang="en">University of California, San Diego</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۶۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The University of Texas at Austin](./img/the-university-of-texas-at-austin.webp)</div>
+    <span data-org-name lang="en">The University of Texas at Austin</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۶۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Illinois Urbana-Champaign](./img/university-of-illinois-urbana-champaign.webp)</div>
+    <span data-org-name lang="en">University of Illinois Urbana-Champaign</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۰
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Lund University](./img/lund-university.webp)</div>
+    <span data-org-name lang="en">Lund University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Pierre and Marie Curie University (UPMC)](./img/pierre-and-marie-curie-university-upmc.webp)</div>
+    <span data-org-name lang="en">Pierre and Marie Curie University (UPMC)</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Warwick](./img/university-of-warwick.webp)</div>
+    <span data-org-name lang="en">University of Warwick</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Trinity College Dublin](./img/trinity-college-dublin.webp)</div>
+    <span data-org-name lang="en">Trinity College Dublin</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۵
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان KTH Royal Institute of Technology](./img/kth-royal-institute-of-technology.webp)</div>
+    <span data-org-name lang="en">KTH Royal Institute of Technology</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۷۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Washington](./img/university-of-washington.webp)</div>
+    <span data-org-name lang="en">University of Washington</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸۱
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Penn State University](./img/penn-state-university.webp)</div>
+    <span data-org-name lang="en">Penn State University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸۲
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Southampton](./img/university-of-southampton.webp)</div>
+    <span data-org-name lang="en">University of Southampton</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸۷
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Boston University](./img/boston-university.webp)</div>
+    <span data-org-name lang="en">Boston University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Purdue University](./img/purdue-university.webp)</div>
+    <span data-org-name lang="en">Purdue University</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۸۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان The University of Osaka](./img/the-university-of-osaka.webp)</div>
+    <span data-org-name lang="en">The University of Osaka</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۹۱
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Alberta](./img/university-of-alberta.webp)</div>
+    <span data-org-name lang="en">University of Alberta</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۹۴
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Technology Sydney](./img/university-of-technology-sydney.webp)</div>
+    <span data-org-name lang="en">University of Technology Sydney</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۹۶
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان Politecnico di Milano](./img/politecnico-di-milano.webp)</div>
+    <span data-org-name lang="en">Politecnico di Milano</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۹۸
+    </span>
+  </li>
+  <li dir="ltr">
+    <div data-org-mark aria-hidden="true">![نشان University of Zurich](./img/university-of-zurich.webp)</div>
+    <span data-org-name lang="en">University of Zurich</span>
+    <span data-org-rank dir="rtl">
+      <span className="sr-only">رتبۀ QS </span>۱۰۰
+    </span>
+  </li>
+</ul>

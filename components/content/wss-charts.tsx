@@ -27,6 +27,34 @@ function formatValue(value: number, fractionDigits = 0) {
   });
 }
 
+function ChartValue({
+  value,
+  unit,
+  fractionDigits,
+}: {
+  value: number;
+  unit?: BarChartProps["unit"];
+  fractionDigits?: number;
+}) {
+  const number = formatValue(value, fractionDigits);
+
+  // Keep the number LTR inside the RTL percentage so ٪ appears on its left.
+  if (unit === "%") {
+    return (
+      <bdi dir="rtl">
+        <bdi dir="ltr">{number}</bdi>٪
+      </bdi>
+    );
+  }
+
+  return (
+    <bdi dir="ltr">
+      {number}
+      {unit}
+    </bdi>
+  );
+}
+
 export function WssBarChart({
   label,
   rows,
@@ -36,8 +64,7 @@ export function WssBarChart({
   ranked = false,
   legend,
 }: BarChartProps) {
-  const axisSuffix = unit === "%" ? "٪" : "";
-  const valueSuffix = unit === "+" ? "+" : axisSuffix;
+  const axisUnit = unit === "%" ? unit : undefined;
 
   return (
     <figure className={styles.chart} dir="rtl" aria-label={label}>
@@ -70,10 +97,11 @@ export function WssBarChart({
               </span>
             </div>
             <span className={styles.value}>
-              <bdi dir="ltr">
-                {formatValue(row.value, fractionDigits)}
-                {valueSuffix}
-              </bdi>
+              <ChartValue
+                value={row.value}
+                unit={unit}
+                fractionDigits={fractionDigits}
+              />
             </span>
             <div className={styles.track} aria-hidden="true">
               <span
@@ -89,11 +117,8 @@ export function WssBarChart({
       </ul>
       <div className={styles.axis} aria-hidden="true">
         <span>
-          <bdi dir="ltr">۰{axisSuffix}</bdi>
-          <bdi dir="ltr">
-            {formatValue(maximum)}
-            {axisSuffix}
-          </bdi>
+          <ChartValue value={0} unit={axisUnit} />
+          <ChartValue value={maximum} unit={axisUnit} />
         </span>
       </div>
     </figure>

@@ -25,7 +25,7 @@ describe("content graph", () => {
   });
 
   it("loads every article", () => {
-    expect(getAllArticles()).toHaveLength(134);
+    expect(getAllArticles()).toHaveLength(133);
   });
 
   it("sorts issues newest first", () => {

@@ -19,6 +19,7 @@ export const PROFESSOR_ORDER: string[] = [
   "ShahinHessabi",
   "MohammadAliAbam",
   "SomayehKoohi",
+  "MohammadHosseinRohban",
   "AliSharifiZarchi",
   "MohsenAnsari",
   "MaryamRamezani",
@@ -793,6 +794,7 @@ export const AUTHORS = [
     title: "دانشیار مهندسی کامپیوتر، دانشگاه صنعتی شریف",
     image: "/img/authors/MohammadHosseinRohban.webp",
     socials: {},
+    role: "professor",
   },
   {
     id: "MehdiFarvardin",
@@ -804,14 +806,14 @@ export const AUTHORS = [
   {
     id: "MohammadMotiei",
     name: "محمد مطیعی",
-    title: "کارشناسی ۱۳۹۱، دانشگاه صنعتی شریف",
+    title: "کارشناسی ۱۳۹۱",
     image: "/img/authors/MohammadMotiei.webp",
     socials: {},
   },
   {
     id: "FarzamZohdiNasab",
     name: "فرزام زهدی‌نسب",
-    title: "کارشناسی ۱۳۹۷، دانشگاه صنعتی شریف",
+    title: "کارشناسی ۱۳۹۷",
     image: "/img/authors/FarzamZohdiNasab.webp",
     socials: {},
   },

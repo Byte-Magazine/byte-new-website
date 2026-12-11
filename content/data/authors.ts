@@ -791,7 +791,7 @@ export const AUTHORS = [
   {
     id: "MohammadHosseinRohban",
     name: "دکتر محمدحسین رهبان",
-    title: "دانشیار مهندسی کامپیوتر",
+    title: "دانشیار دانشکده مهندسی کامپیوتر دانشگاه صنعتی شریف",
     image: "/img/authors/MohammadHosseinRohban.webp",
     socials: {},
     role: "professor",

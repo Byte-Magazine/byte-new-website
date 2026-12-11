@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import type { Element } from "hast";
 
+import { codeNightTheme } from "./code-night-theme";
 import { remarkAdmonition } from "./remark-admonition";
 import { remarkDemoteHeadings } from "./remark-demote-headings";
 
@@ -40,7 +41,12 @@ export const mdxOptions = {
     [
       rehypePrettyCode,
       {
-        theme: { light: "github-light", dark: "github-dark-dimmed" },
+        theme: {
+          light: "github-light",
+          dark: "github-dark-dimmed",
+          // Read only inside [data-code-night].
+          codenight: codeNightTheme,
+        },
         keepBackground: false,
         defaultLang: "plaintext",
       },

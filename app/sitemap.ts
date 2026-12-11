@@ -10,6 +10,7 @@ import {
   isIndexableTag,
 } from "@/lib/content";
 import { getAllEpisodes, getEpisodesForAuthor } from "@/lib/bytecast";
+import { getCodeNight } from "@/lib/code-night";
 import { pageUrl } from "@/lib/seo";
 
 // Required for output: "export" — the route is generated once at build time.
@@ -64,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/mags/intro", lastIssue),
     entry("/blog", lastPost),
     entry("/workshops"),
+    entry(getCodeNight().url),
     entry("/codenameh"),
     entry("/bytecast", newest(getAllEpisodes().map((episode) => episode.date))),
     entry("/staff"),
@@ -81,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(workshop.url),
       ...workshop.docs.map((doc) => entry(doc.url)),
     ]),
+    ...getCodeNight().notes.map((note) => entry(note.url)),
     // Author pages change whenever they publish, so track their newest piece.
     ...authors.map((author) =>
       entry(

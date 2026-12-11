@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { getAllEpisodes } from "../lib/bytecast";
+import { getCodeNight } from "../lib/code-night";
 import {
   getAllArticles,
   getAllAuthors,
@@ -47,6 +48,14 @@ const docs: SearchDoc[] = [
       kind: "workshop" as const,
     })),
   ),
+  ...getCodeNight().notes.map((note) => ({
+    url: note.url,
+    title: note.title,
+    description: note.description,
+    tags: [getCodeNight().title],
+    authors: note.authors.map((a) => a.name),
+    kind: "codenight" as const,
+  })),
   ...getAllAuthors().map((author) => ({
     url: author.url,
     title: author.name,

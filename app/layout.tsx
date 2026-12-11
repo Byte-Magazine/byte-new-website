@@ -13,6 +13,7 @@ import { ogImage, ogImageEntry } from "@/lib/seo";
 import { FEED_PATH, SITE } from "@/lib/site";
 
 import "./globals.css";
+import "./code-night.css";
 import "katex/dist/katex.min.css";
 
 const defaultOg = ogImageEntry(ogImage.default());

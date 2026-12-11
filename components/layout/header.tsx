@@ -20,6 +20,8 @@ import {
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+import { CodeNightMark } from "@/components/code-night/blocks";
+
 import { Logo } from "./logo";
 import { SearchDialog } from "./search-dialog";
 import { ThemeToggle } from "./theme-toggle";
@@ -29,6 +31,12 @@ type NavIcon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 /** Icons are per-route, not a side effect of `featured`. */
 const NAV_ICONS: Partial<Record<string, NavIcon>> = {
   "/bytecast": Headphones,
+  "/code-night": CodeNightMark,
+};
+
+/** Per-route classes: the Code Night pill wears its own palette. */
+const NAV_CLASSES: Partial<Record<string, string>> = {
+  "/code-night": "cn-accent",
 };
 
 function isActive(pathname: string, href: string) {
@@ -109,6 +117,7 @@ export function Header({ binary }: { binary?: string }) {
               featured={isFeatured(item)}
               icon={NAV_ICONS[item.href]}
               pathname={pathname}
+              className={NAV_CLASSES[item.href]}
             />
           ))}
         </nav>
@@ -163,6 +172,7 @@ export function Header({ binary }: { binary?: string }) {
                     className={cn(
                       "py-2.5 text-base",
                       isFeatured(item) && "justify-start",
+                      NAV_CLASSES[item.href],
                     )}
                   />
                 ))}

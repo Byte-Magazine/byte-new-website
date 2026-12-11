@@ -29,6 +29,11 @@ export const PROFESSOR_ORDER: string[] = [
 
 export const AUTHORS = [
   {
+    id: "HosseinMirzabeigi",
+    name: "حسین میرزابیگی",
+    socials: {},
+  },
+  {
     id: "AHMZ",
     name: "امیرحسین محمدزاده",
     title: "کارشناسی ۱۴۰۲",

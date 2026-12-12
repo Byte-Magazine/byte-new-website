@@ -14,10 +14,13 @@ import {
   getAllBlogPosts,
   getAllIssues,
   getAllWorkshops,
+  getCodeNight,
 } from "../lib/content";
 import type { SearchDoc } from "../lib/search";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+const codeNight = getCodeNight();
 
 const docs: SearchDoc[] = [
   ...getAllArticles().map((article) => ({
@@ -47,6 +50,14 @@ const docs: SearchDoc[] = [
       kind: "workshop" as const,
     })),
   ),
+  ...codeNight.notes.map((note) => ({
+    url: note.url,
+    title: note.title,
+    description: note.description,
+    tags: [codeNight.title],
+    authors: note.authors.map((a) => a.name),
+    kind: "codenight" as const,
+  })),
   ...getAllAuthors().map((author) => ({
     url: author.url,
     title: author.name,

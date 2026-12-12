@@ -104,6 +104,27 @@ export const workshopMetaSchema = z.object({
   description: z.string().default(""),
 });
 
+export const codeNightFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().default(""),
+  authors: z.array(z.string()).default([]),
+  order: z.number().int().nonnegative().default(0),
+  /** Part title from content/data/code-night.ts; empty for the intro. */
+  section: z.string().default(""),
+});
+
+export const codeNightMetaSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().default(""),
+  /** Parts in reading order. Notes name theirs in frontmatter `section`. */
+  sections: z.array(
+    z.object({
+      title: z.string().min(1),
+      description: z.string().default(""),
+    }),
+  ),
+});
+
 export const codenamehSchema = z.object({
   id: z.string().min(1),
   number: z.number().int().positive(),
@@ -128,6 +149,11 @@ export type ArticleFrontmatter = z.infer<typeof articleFrontmatterSchema>;
 export type BlogFrontmatter = z.infer<typeof blogFrontmatterSchema>;
 export type WorkshopFrontmatter = z.infer<typeof workshopFrontmatterSchema>;
 export type WorkshopMeta = z.infer<typeof workshopMetaSchema>;
+export type CodeNightFrontmatter = z.infer<typeof codeNightFrontmatterSchema>;
+export type CodeNightMeta = z.input<typeof codeNightMetaSchema>;
+export type CodeNightSection = z.infer<
+  typeof codeNightMetaSchema
+>["sections"][number];
 export type CodenamehEntry = z.infer<typeof codenamehSchema>;
 
 /**
@@ -203,6 +229,28 @@ export interface Workshop {
   docs: WorkshopDoc[];
 }
 
+export interface CodeNightNote {
+  slug: string;
+  url: string;
+  order: number;
+  /** Position in the series, from 0: note 00 is the intro. */
+  number: number;
+  section: string;
+  title: string;
+  description: string;
+  body: string;
+  readingTime: number;
+  authors: Author[];
+}
+
+export interface CodeNight {
+  title: string;
+  description: string;
+  url: string;
+  sections: CodeNightSection[];
+  notes: CodeNightNote[];
+}
+
 export interface Tag {
   name: string;
   slug: string;
@@ -225,6 +273,7 @@ export interface ContentGraph {
   blogPostsBySlug: Map<string, BlogPost>;
   workshops: readonly Workshop[];
   workshopsBySlug: Map<string, Workshop>;
+  codeNight: CodeNight;
   staff: readonly StaffSection[];
   codenameh: readonly CodenamehEntry[];
 }

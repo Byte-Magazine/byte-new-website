@@ -900,6 +900,11 @@ export const AUTHORS = [
     socials: {},
     role: "professor",
   },
+  {
+    id: "HosseinMirzabeigi",
+    name: "حسین میرزابیگی",
+    socials: {},
+  },
 ] as const satisfies readonly AuthorRecord[];
 
 export type AuthorId = (typeof AUTHORS)[number]["id"];

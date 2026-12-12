@@ -56,6 +56,7 @@ export const NAV_ITEMS = [
   { href: "/codenameh", label: "آرشیو کدنامه" },
   { href: "/workshops", label: "کارگاه‌ها" },
   { href: "/blog", label: "وبلاگ" },
+  { href: "/code-night", label: "کدنایت", featured: true },
   { href: "/bytecast", label: "بایت‌کست", featured: true },
 ] as const;
 

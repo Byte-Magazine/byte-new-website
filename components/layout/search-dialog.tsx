@@ -20,6 +20,7 @@ const GROUP_LABELS: Record<SearchKind, string> = {
   article: "مقاله‌ها",
   blog: "وبلاگ",
   workshop: "کارگاه‌ها",
+  codenight: "کدنایت",
   author: "نویسندگان",
   issue: "شماره‌ها",
   episode: "بایت‌کست",
@@ -30,6 +31,7 @@ const GROUP_ORDER: SearchKind[] = [
   "blog",
   "episode",
   "workshop",
+  "codenight",
   "issue",
   "author",
 ];

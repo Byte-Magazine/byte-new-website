@@ -10,22 +10,23 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const callout = cva(
-  "my-6 rounded-lg border border-s-[3px] px-4 py-3 text-[0.97rem] leading-[1.9] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-  {
-    variants: {
-      type: {
-        note: "border-border border-s-muted-foreground bg-muted/50",
-        info: "border-info/25 border-s-info bg-info/[0.07]",
-        tip: "border-success/25 border-s-success bg-success/[0.07]",
-        warning: "border-warning/30 border-s-warning bg-warning/[0.09]",
-        danger:
-          "border-destructive/25 border-s-destructive bg-destructive/[0.07]",
-      },
+/** Box shape shared by every callout-like block (see components/code-night). */
+export const CALLOUT_BASE =
+  "my-6 rounded-lg border border-s-[3px] px-4 py-3 text-[0.97rem] leading-[1.9] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0";
+
+const callout = cva(CALLOUT_BASE, {
+  variants: {
+    type: {
+      note: "border-border border-s-muted-foreground bg-muted/50",
+      info: "border-info/25 border-s-info bg-info/[0.07]",
+      tip: "border-success/25 border-s-success bg-success/[0.07]",
+      warning: "border-warning/30 border-s-warning bg-warning/[0.09]",
+      danger:
+        "border-destructive/25 border-s-destructive bg-destructive/[0.07]",
     },
-    defaultVariants: { type: "note" },
   },
-);
+  defaultVariants: { type: "note" },
+});
 
 const ICONS = {
   note: StickyNote,

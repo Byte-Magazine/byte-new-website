@@ -1,0 +1,164 @@
+/*
+ * Code Night's look beyond colour (code-night-kit/BRAND_BRIEF.md).
+ *
+ * Colours are not set here: app/code-night/layout.tsx re-maps the design
+ * tokens page-wide from lib/code-night/palette.ts, in every theme mode. These
+ * rules only reshape a few prose elements, scoped to [data-code-night], and
+ * read the palette through its tokens. Syntax colours come from the notes'
+ * own Shiki theme (lib/code-night/shiki-theme.ts) as inline styles.
+ */
+
+/* ---- Code blocks: always a dark card, file name in a quiet title bar ---- */
+[data-code-night] .prose pre {
+  background-color: var(--cn-code-bg);
+  border-color: var(--cn-code-line);
+  color: var(--cn-code-fg);
+}
+
+[data-code-night] figure[data-rehype-pretty-code-figure] {
+  border: 1px solid var(--cn-code-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+[data-code-night] figure[data-rehype-pretty-code-figure] pre {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+
+[data-code-night] [data-rehype-pretty-code-title] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  direction: ltr;
+  padding: 0.45rem 1rem;
+  background-color: var(--cn-code-bar);
+  border-block-end: 1px solid var(--cn-code-line);
+  /* Mono for file names; Persian titles fall through to Pinar. */
+  font-family: var(--font-jetbrains-mono), var(--font-pinar), monospace;
+  font-size: 0.78rem;
+  color: var(--cn-code-muted);
+}
+
+/* Three quiet dots: lavender, gold, dim. */
+[data-code-night] [data-rehype-pretty-code-title]::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 1.6rem;
+  border-radius: 999px;
+  background: var(--cn-code-lavender);
+  box-shadow:
+    0.8rem 0 0 var(--cn-code-gold),
+    1.6rem 0 0 var(--cn-code-dim);
+}
+
+/* Terminal output reads a step darker than source code. */
+[data-code-night] pre[data-language="console"],
+[data-code-night] pre[data-language="text"],
+[data-code-night] pre[data-language="plaintext"] {
+  background-color: var(--cn-code-console);
+}
+
+[data-code-night] code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.25rem;
+  margin-inline-end: 1rem;
+  text-align: end;
+  color: var(--cn-code-dim);
+}
+
+[data-code-night] pre code > [data-highlighted-line] {
+  background-color: color-mix(in oklab, var(--cn-code-gold) 10%, transparent);
+  border-inline-start-color: var(--cn-code-gold);
+}
+
+[data-code-night] .prose :not(pre) > code {
+  background-color: color-mix(in oklab, var(--cn-lavender) 14%, transparent);
+  border-color: color-mix(in oklab, var(--cn-lavender) 22%, transparent);
+  color: var(--foreground);
+}
+
+/* ---- Lesson typography ---- */
+[data-code-night] .prose h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+[data-code-night] .prose h2::before {
+  content: "";
+  flex: none;
+  width: 0.3rem;
+  height: 1.1em;
+  border-radius: 999px;
+  background: var(--cn-lavender);
+}
+
+[data-code-night] .prose h4 {
+  color: var(--cn-lavender);
+  font-size: 1rem;
+}
+
+[data-code-night] .prose li::marker {
+  color: var(--cn-lavender);
+}
+
+[data-code-night] .prose ol > li::marker {
+  font-weight: 700;
+}
+
+/* Callouts, Night Tips and exercises: softer 16px cards. */
+[data-code-night] .prose aside {
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+[data-code-night] .prose aside li + li {
+  margin-block-start: 0.25em;
+}
+
+[data-code-night] .prose table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+[data-code-night] .prose th,
+[data-code-night] .prose td {
+  border: 0;
+  border-block-end: 1px solid var(--border);
+}
+
+[data-code-night] .prose tr:last-child td {
+  border-block-end: 0;
+}
+
+[data-code-night] .prose thead th {
+  background-color: color-mix(in oklab, var(--cn-lavender) 12%, var(--card));
+}
+
+/* Timeline: lavender rail, gold years. */
+[data-code-night] .prose ol.not-prose {
+  border-inline-start-color: color-mix(
+    in oklab,
+    var(--cn-lavender) 35%,
+    transparent
+  );
+}
+
+[data-code-night] .prose ol.not-prose > li > p:first-of-type {
+  color: var(--cn-gold);
+}
+
+/* An LTR year ends on the side where the RTL title starts, keeping the two
+   together. */
+[data-code-night] .prose ol.not-prose > li > p[dir="ltr"] {
+  text-align: end;
+}

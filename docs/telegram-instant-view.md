@@ -7,7 +7,7 @@
 3. Domain level: **byte-mag.ir**
 4. Paste **only** the rules block below into **Rules** (middle panel)
 5. Click **Save** (Cmd/Ctrl+S) — Preview on the right should fill in
-6. **Track Changes** on ~10–15 article / blog / workshop URLs
+6. **Track Changes** on ~10–15 article / blog / workshop / Code Night URLs
 7. **VIEW IN TELEGRAM** to test; later submit for public approval
 
 Until Telegram approves the template, Instant View only works via your personal
@@ -20,7 +20,7 @@ Until Telegram approves the template, Instant View only works via your personal
 ```
 ~version: "2.1"
 
-?path: /mags/[01]{8}/.+|/blog/.+|/workshops/[^/]+/.+
+?path: /mags/[01]{8}/.+|/blog/.+|/workshops/[^/]+/.+|/code-night/.+
 
 site_name: "بایت"
 channel: "@byte_mag"

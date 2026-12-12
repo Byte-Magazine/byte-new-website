@@ -8,17 +8,19 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { getAllEpisodes } from "../lib/bytecast";
-import { getCodeNight } from "../lib/code-night";
 import {
   getAllArticles,
   getAllAuthors,
   getAllBlogPosts,
   getAllIssues,
   getAllWorkshops,
+  getCodeNight,
 } from "../lib/content";
 import type { SearchDoc } from "../lib/search";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+const codeNight = getCodeNight();
 
 const docs: SearchDoc[] = [
   ...getAllArticles().map((article) => ({
@@ -48,11 +50,11 @@ const docs: SearchDoc[] = [
       kind: "workshop" as const,
     })),
   ),
-  ...getCodeNight().notes.map((note) => ({
+  ...codeNight.notes.map((note) => ({
     url: note.url,
     title: note.title,
     description: note.description,
-    tags: [getCodeNight().title],
+    tags: [codeNight.title],
     authors: note.authors.map((a) => a.name),
     kind: "codenight" as const,
   })),

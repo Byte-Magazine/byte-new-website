@@ -12,6 +12,8 @@ import {
   getAllWorkshops,
   getWorkshop,
   getWorkshopDoc,
+  getCodeNight,
+  getCodeNightNote,
   getStaffSections,
   getCodenameh,
   getRelatedArticles,
@@ -149,6 +151,23 @@ describe("content graph", () => {
   it("looks up a workshop doc by workshop and slug", () => {
     const doc = getAllWorkshops()[0].docs[0];
     expect(getWorkshopDoc(doc.workshop, doc.slug)).toBe(doc);
+  });
+
+  it("opens Code Night with the intro as note 00", () => {
+    const [intro] = getCodeNight().notes;
+    expect(intro?.slug).toBe("intro");
+    expect(intro?.number).toBe(0);
+  });
+
+  it("orders Code Night notes and numbers them in that order", () => {
+    const { url, notes } = getCodeNight();
+    const orders = notes.map((note) => note.order);
+    expect([...orders].sort((a, b) => a - b)).toEqual(orders);
+    notes.forEach((note, index) => {
+      expect(note.number).toBe(index);
+      expect(note.url).toBe(`${url}/${note.slug}`);
+      expect(getCodeNightNote(note.slug)).toBe(note);
+    });
   });
 
   it("computes stats from the graph", () => {

@@ -7,10 +7,13 @@ import {
   authorHasEntryYear,
 } from "./author-profile";
 import { mergeArticleAuthorIds } from "./author-credit";
+import { assertCodeNightSections } from "./code-night";
 import {
   readArticles,
   readAuthorRecords,
   readBlogPosts,
+  readCodeNightMeta,
+  readCodeNightNotes,
   readCodenameh,
   readIssueMetas,
   readStaffSections,
@@ -21,6 +24,8 @@ import type {
   Article,
   Author,
   BlogPost,
+  CodeNight,
+  CodeNightNote,
   ContentGraph,
   Issue,
   Tag,
@@ -209,6 +214,37 @@ function buildGraph(): ContentGraph {
   }
   const workshops = [...workshopsBySlug.values()];
 
+  // ---- Code Night ---------------------------------------------------------
+  const codeNightMeta = readCodeNightMeta();
+  const codeNightUrl = "/code-night";
+  const codeNightNotes: CodeNightNote[] = readCodeNightNotes()
+    .sort(
+      (a, b) =>
+        a.frontmatter.order - b.frontmatter.order ||
+        a.slug.localeCompare(b.slug),
+    )
+    .map((raw, number) => ({
+      slug: raw.slug,
+      url: `${codeNightUrl}/${raw.slug}`,
+      order: raw.frontmatter.order,
+      number,
+      section: raw.frontmatter.section,
+      title: raw.frontmatter.title,
+      description: raw.frontmatter.description,
+      body: raw.body,
+      readingTime: readingTimeMinutes(raw.body),
+      authors: resolveAuthors(raw.frontmatter.authors),
+    }));
+  assertCodeNightSections(
+    codeNightNotes,
+    codeNightMeta.sections.map((section) => section.title),
+  );
+  const codeNight: CodeNight = {
+    ...codeNightMeta,
+    url: codeNightUrl,
+    notes: codeNightNotes,
+  };
+
   // ---- Authors: finalize counts and ordering ------------------------------
   for (const author of authorsById.values()) {
     author.articles.sort((a, b) => b.date.localeCompare(a.date));
@@ -285,6 +321,7 @@ function buildGraph(): ContentGraph {
     blogPostsBySlug,
     workshops,
     workshopsBySlug,
+    codeNight,
     staff: staffSections,
     codenameh: readCodenameh(),
   });

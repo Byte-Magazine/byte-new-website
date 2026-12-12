@@ -1,23 +1,16 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Bug,
-  Clock,
-  Info,
-  Microscope,
-  Puzzle,
-  Star,
-  StickyNote,
-} from "lucide-react";
+import { ArrowLeft, Clock, Star } from "lucide-react";
 
-import { CodeNightMark } from "@/components/code-night/blocks";
+import { BOX_KINDS } from "@/components/code-night/boxes";
+import { CodeNightMark } from "@/components/code-night/mark";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Button } from "@/components/ui/button";
-import { groupBySection } from "@/lib/code-night/sections";
-import type { CodeNight, CodeNightNote } from "@/lib/code-night/schema";
+import type { CodeNight, CodeNightNote } from "@/lib/content";
+import { groupBySection } from "@/lib/group-by-section";
 import { toPersianDigits } from "@/lib/persian";
+import { cn } from "@/lib/utils";
 
 const ORDINALS = ["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم"];
 
@@ -32,42 +25,7 @@ function Wordmark({ className }: { className?: string }) {
   );
 }
 
-/** Box kinds as they appear in notes, for the reading guide. */
-const GUIDE = [
-  {
-    icon: Info,
-    label: "مفهوم",
-    className: "text-info border-info/30 bg-info/[0.08]",
-  },
-  {
-    icon: Star,
-    label: "Night Tip",
-    className: "text-warning border-warning/30 bg-warning/[0.08]",
-    latin: true,
-  },
-  {
-    icon: Bug,
-    label: "اشتباه رایج",
-    className: "text-destructive border-destructive/30 bg-destructive/[0.08]",
-  },
-  {
-    icon: Microscope,
-    label: "عمیق‌تر",
-    className: "text-muted-foreground border-border bg-muted/60",
-  },
-  {
-    icon: Puzzle,
-    label: "تمرین",
-    className: "text-issue border-issue/30 bg-issue/[0.08]",
-  },
-  {
-    icon: StickyNote,
-    label: "جمع‌بندی",
-    className: "text-muted-foreground border-border bg-muted/60",
-  },
-];
-
-function NoteCard({ note, number }: { note: CodeNightNote; number: number }) {
+function NoteCard({ note }: { note: CodeNightNote }) {
   return (
     <Link
       href={note.url}
@@ -77,7 +35,7 @@ function NoteCard({ note, number }: { note: CodeNightNote; number: number }) {
         dir="ltr"
         className="grid size-14 shrink-0 place-items-center rounded-2xl bg-issue/15 font-mono text-lg font-bold text-issue"
       >
-        {String(number).padStart(2, "0")}
+        {String(note.number).padStart(2, "0")}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-black leading-8">{note.title}</span>
@@ -106,16 +64,11 @@ function NoteCard({ note, number }: { note: CodeNightNote; number: number }) {
  */
 export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
   const groups = groupBySection(codeNight.notes);
-  const blurbs = new Map(codeNight.sections.map((s) => [s.title, s.description]));
   const first = codeNight.notes[0];
-  // The intro is note 00 and is not counted among the notes.
-  const noteCount =
-    codeNight.notes.length -
-    (codeNight.notes.some((note) => note.slug === "intro") ? 1 : 0);
-  // Part numbers count named sections only, so an intro note can sit
-  // above "بخش اول" without shifting it.
-  const partNumber = (index: number) =>
-    groups.slice(0, index + 1).filter((g) => g.section).length;
+  // The build checks that notes follow the listed parts in order, so a
+  // part's position in that list is its number.
+  const partIndex = (title: string) =>
+    codeNight.sections.findIndex((section) => section.title === title);
 
   return (
     <>
@@ -128,17 +81,7 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-16 md:pt-20 md:pb-20 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1 text-sm font-bold text-secondary-foreground">
-                <Wordmark />
-                <span className="opacity-40">·</span>
-                <span className="font-normal text-muted-foreground">
-                  {toPersianDigits(noteCount)} یادداشت
-                </span>
-              </span>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <h1 className="mt-5 text-4xl font-black leading-[1.35] md:text-6xl">
+              <h1 className="text-4xl font-black leading-[1.35] md:text-6xl">
                 یادداشت‌های شبانه
                 <span className="block text-[var(--cn-lavender)]">
                   از دنیای علوم کامپیوتر
@@ -196,39 +139,38 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
       </section>
 
       {/* ---------- notes by part ---------- */}
-      <section
-        id="notes"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16"
-      >
+      <section id="notes" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
         <h2 className="text-2xl font-black">یادداشت‌ها</h2>
         <div className="mt-10 space-y-14">
-          {groups.map((group, index) => (
-            <Reveal as="section" key={group.start}>
-              {group.section ? (
-                <header className="mb-6">
-                  <p className="flex items-center gap-1.5 text-sm font-bold text-warning">
-                    <Star className="size-3.5 fill-warning" aria-hidden />
-                    بخش{" "}
-                    {ORDINALS[partNumber(index) - 1] ??
-                      toPersianDigits(partNumber(index))}
-                  </p>
-                  <h3 className="mt-1 text-xl font-black">{group.section}</h3>
-                  {blurbs.get(group.section) ? (
-                    <p className="mt-1 text-muted-foreground">
-                      {blurbs.get(group.section)}
+          {groups.map((group) => {
+            const index = partIndex(group.section);
+            const part = codeNight.sections[index];
+            return (
+              <Reveal as="section" key={group.start}>
+                {part ? (
+                  <header className="mb-6">
+                    <p className="flex items-center gap-1.5 text-sm font-bold text-warning">
+                      <Star className="size-3.5 fill-warning" aria-hidden />
+                      بخش {ORDINALS[index] ?? toPersianDigits(index + 1)}
                     </p>
-                  ) : null}
-                </header>
-              ) : null}
-              <ol className="grid gap-4 md:grid-cols-2">
-                {group.items.map((note, i) => (
-                  <li key={note.url}>
-                    <NoteCard note={note} number={group.start + i} />
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          ))}
+                    <h3 className="mt-1 text-xl font-black">{part.title}</h3>
+                    {part.description ? (
+                      <p className="mt-1 text-muted-foreground">
+                        {part.description}
+                      </p>
+                    ) : null}
+                  </header>
+                ) : null}
+                <ol className="grid gap-4 md:grid-cols-2">
+                  {group.items.map((note) => (
+                    <li key={note.url}>
+                      <NoteCard note={note} />
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
@@ -241,27 +183,23 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
             با یک کلیک باز می‌شود.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
-            {GUIDE.map(({ icon: Icon, label, className, latin }) => (
+            {Object.values(BOX_KINDS).map((kind) => (
               <li
-                key={label}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-sm font-bold ${className}`}
+                key={kind.label}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-sm font-bold",
+                  kind.chip,
+                )}
               >
-                <Icon className="size-4" aria-hidden />
-                <span dir={latin ? "ltr" : undefined}>{label}</span>
+                <kind.icon className={cn("size-4", kind.color)} aria-hidden />
+                <span dir={"latin" in kind ? "ltr" : undefined}>
+                  {kind.label}
+                </span>
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t px-4 py-8 text-sm text-muted-foreground">
-        <span dir="ltr" className="flex items-center gap-3">
-          <Wordmark />
-          <span className="font-mono text-xs">
-            Small lessons. Quiet nights. Better code.
-          </span>
-        </span>
-      </footer>
     </>
   );
 }

@@ -29,11 +29,6 @@ export const PROFESSOR_ORDER: string[] = [
 
 export const AUTHORS = [
   {
-    id: "HosseinMirzabeigi",
-    name: "حسین میرزابیگی",
-    socials: {},
-  },
-  {
     id: "AHMZ",
     name: "امیرحسین محمدزاده",
     title: "کارشناسی ۱۴۰۲",
@@ -904,6 +899,11 @@ export const AUTHORS = [
     image: "/img/authors/professors/safari.jpg",
     socials: {},
     role: "professor",
+  },
+  {
+    id: "HosseinMirzabeigi",
+    name: "حسین میرزابیگی",
+    socials: {},
   },
 ] as const satisfies readonly AuthorRecord[];
 

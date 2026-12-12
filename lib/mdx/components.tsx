@@ -12,12 +12,6 @@ import { Timeline, TimelineItem } from "@/components/content/timeline";
 import { AuthorCallout, AuthorChip } from "@/components/content/author-chip";
 import { Mermaid } from "@/components/content/mermaid";
 import { MdxImage } from "@/components/content/mdx-image";
-import {
-  Exercise,
-  NightSignature,
-  NightTip,
-  Solution,
-} from "@/components/code-night/blocks";
 
 /** Internal links route through next/link; external ones open safely. */
 function MdxLink({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
@@ -157,10 +151,6 @@ export function mdxComponents(baseUrl?: string) {
     AuthorCallout,
     AuthorChip,
     Mermaid,
-    NightTip,
-    Exercise,
-    Solution,
-    NightSignature,
     Figure: MdxImage,
     // The legacy theme component; articles that used it just list authors.
     DocItemAuthors: () => null,

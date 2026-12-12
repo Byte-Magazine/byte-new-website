@@ -84,7 +84,7 @@ Expected layout on the CDN:
 app/                 Routes (App Router)
 components/          UI, layout, cards, landing sections, motion, MDX widgets
 content/             Source of truth — MDX + typed data
-content/data/        authors, staff, codenameh, workshops (TypeScript modules)
+content/data/        authors, staff, codenameh, workshops, code-night (TypeScript modules)
 lib/content/         Zod schemas, filesystem reader, resolved content graph
 lib/mdx/             Remark/rehype pipeline + global MDX component map
 lib/persian.ts       Digits, Jalali formatting, search normalization
@@ -175,6 +175,45 @@ Short admonition form is still supported.
 Callout types: `note`, `info`, `tip`, `warning`, `danger`.  
 Math: `$…$` / `$$…$$`. Mermaid: fenced ` ```mermaid ` blocks (lazy-loaded).
 
+### Code Night notes
+
+Code Night (`/code-night`) is a series of short notes for new students, with a
+palette of its own. Each note is `content/code-night/<slug>/index.mdx`:
+
+```yaml
+---
+title: عنوان یادداشت
+description: One-line summary
+authors: [AuthorId] # optional
+order: 3 # reading order; the intro is 0 and shows as note 00
+section: مبانی # a part listed in content/data/code-night.ts; omit for the intro
+---
+```
+
+Parts (title + blurb) live in `content/data/code-night.ts`, in reading order.
+The build fails if a note names an unlisted part, if parts appear out of that
+order, or if a note without a part comes after the first part.
+
+Code Night notes get extra boxes on top of the global components (they do not
+exist in other documents). The landing page's reading guide is generated from
+the same list, in `components/code-night/boxes.tsx`:
+
+```mdx
+<Concept title="…">…</Concept>
+<NightTip title="…">…</NightTip>
+<CommonMistake title="…">…</CommonMistake>
+<DeepDive title="…">…</DeepDive>
+<Exercise title="…">…</Exercise>
+<Solution>…</Solution> {/* right after an Exercise; hidden until opened */}
+<Summary>…</Summary>
+<NightSignature href="https://t.me/…" linkLabel="@…">
+  …
+</NightSignature>
+```
+
+Colours are defined once in `lib/code-night/palette.ts`; the Code Night layout
+applies them page-wide, and code blocks use the series' own Shiki theme.
+
 ### New issue checklist
 
 1. Add `content/issues/<binary>/meta.json` (`number`, `title`, `description`,
@@ -219,6 +258,11 @@ and counts are generated from the graph.
 Dark is the **default**. Visitors can switch to light (or system) via the
 header toggle; the choice is persisted. A blocking head script applies the
 stored theme before first paint to avoid a flash.
+
+The accent follows the newest issue's cover. Sections with an identity of
+their own — ByteCast (base blue) and Code Night (lavender) — are listed in
+`lib/section-accents.ts`: their layouts put their colour back on their pages,
+and their header pills wear it on every page.
 
 ---
 

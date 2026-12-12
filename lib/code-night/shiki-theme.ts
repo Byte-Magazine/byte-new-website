@@ -1,28 +1,22 @@
-/**
- * Shiki theme for the Code Night workshop, built from the series' syntax
- * palette (code-night-kit/palette.json). It is registered as a third theme
- * next to light/dark, so every code token also carries `--shiki-codenight`;
- * only pages inside `[data-code-night]` read it.
- */
-const KEYWORD = "#B5A4F5";
-const STRING = "#A8D8B9";
-const NUMBER = "#F4D99F";
-const FUNCTION = "#90C8F6";
-const COMMENT = "#8792AC";
-const DEFAULT = "#F5F3FF";
+import { CODE_NIGHT_SYNTAX as C } from "./palette";
 
-export const codeNightTheme = {
+/**
+ * Shiki theme for Code Night notes. Notes compile with this as their only
+ * theme, so tokens carry plain inline colours: the rest of the site's code
+ * blocks are not touched and do not grow a third set of theme variables.
+ */
+export const codeNightShikiTheme = {
   name: "code-night",
   type: "dark",
   colors: {
-    "editor.background": "#171E34",
-    "editor.foreground": DEFAULT,
+    "editor.background": C.background,
+    "editor.foreground": C.text,
   },
   tokenColors: [
-    { settings: { foreground: DEFAULT } },
+    { settings: { foreground: C.text } },
     {
       scope: ["comment", "punctuation.definition.comment"],
-      settings: { foreground: COMMENT, fontStyle: "italic" },
+      settings: { foreground: C.comment, fontStyle: "italic" },
     },
     {
       scope: [
@@ -31,11 +25,11 @@ export const codeNightTheme = {
         "constant.character",
         "constant.character.escape",
       ],
-      settings: { foreground: STRING },
+      settings: { foreground: C.string },
     },
     {
       scope: ["constant.numeric", "constant.language"],
-      settings: { foreground: NUMBER },
+      settings: { foreground: C.number },
     },
     {
       // Keywords are bold as well, so colour is never the only cue.
@@ -51,20 +45,20 @@ export const codeNightTheme = {
         "entity.name.type",
         "support.type",
       ],
-      settings: { foreground: KEYWORD, fontStyle: "bold" },
+      settings: { foreground: C.keyword, fontStyle: "bold" },
     },
     {
       scope: ["keyword.operator", "punctuation"],
-      settings: { foreground: DEFAULT },
+      settings: { foreground: C.text },
     },
     {
       scope: ["entity.name.function", "support.function", "meta.function-call"],
-      settings: { foreground: FUNCTION },
+      settings: { foreground: C.function },
     },
     {
       // Prompt and command in ```console blocks.
       scope: ["punctuation.definition.prompt", "comment.prompt"],
-      settings: { foreground: NUMBER },
+      settings: { foreground: C.number },
     },
   ],
 };

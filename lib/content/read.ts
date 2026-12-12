@@ -3,6 +3,7 @@ import { join } from "node:path";
 import matter from "gray-matter";
 
 import { AUTHORS } from "@/content/data/authors";
+import { CODE_NIGHT } from "@/content/data/code-night";
 import { CODENAMEH } from "@/content/data/codenameh";
 import { STAFF_SECTIONS } from "@/content/data/staff";
 import { WORKSHOPS } from "@/content/data/workshops";
@@ -10,11 +11,14 @@ import { WORKSHOPS } from "@/content/data/workshops";
 import {
   articleFrontmatterSchema,
   blogFrontmatterSchema,
+  codeNightFrontmatterSchema,
+  codeNightMetaSchema,
   issueMetaSchema,
   workshopFrontmatterSchema,
   type ArticleFrontmatter,
   type AuthorRecord,
   type BlogFrontmatter,
+  type CodeNightFrontmatter,
   type CodenamehEntry,
   type IssueMeta,
   type StaffSection,
@@ -122,6 +126,25 @@ export function readWorkshopDocs(): RawDoc<WorkshopFrontmatter>[] {
       );
       out.push({ frontmatter, body, slug });
     }
+  }
+  return out;
+}
+
+export function readCodeNightMeta() {
+  return codeNightMetaSchema.parse(CODE_NIGHT);
+}
+
+export function readCodeNightNotes(): RawDoc<CodeNightFrontmatter>[] {
+  const root = join(CONTENT_DIR, "code-night");
+  const out: RawDoc<CodeNightFrontmatter>[] = [];
+
+  for (const slug of listDirs(root)) {
+    const file = join(root, slug, "index.mdx");
+    if (!existsSync(file)) continue;
+    const { frontmatter, body } = readDoc(file, (d) =>
+      codeNightFrontmatterSchema.parse(d),
+    );
+    out.push({ frontmatter, body, slug });
   }
   return out;
 }

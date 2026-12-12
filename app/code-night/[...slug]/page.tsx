@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { CodeNightNoteView } from "@/components/code-night/note-view";
-import { getCodeNight, getCodeNightNote } from "@/lib/code-night";
+import { codeNightMdxComponents } from "@/components/code-night/boxes";
+import { adjacent, DocPage } from "@/components/content/doc-page";
+import { DocSidebar } from "@/components/content/doc-sidebar";
+import { codeNightShikiTheme } from "@/lib/code-night/shiki-theme";
+import { getCodeNight, getCodeNightNote } from "@/lib/content";
 import { metaDescription } from "@/lib/description";
 import { buildMetadata } from "@/lib/seo";
 
@@ -37,5 +40,50 @@ export default async function CodeNightNotePage({
   const note = getCodeNightNote(slug.join("/"));
   if (!note) notFound();
 
-  return <CodeNightNoteView codeNight={getCodeNight()} note={note} />;
+  const codeNight = getCodeNight();
+  const { prev, next } = adjacent(codeNight.notes, note);
+
+  return (
+    <DocPage
+      doc={note}
+      crumbs={[{ name: codeNight.title, url: codeNight.url }]}
+      kicker={codeNight.title}
+      eyebrow={
+        <>
+          {note.section ? (
+            <span className="font-bold text-issue">{note.section}</span>
+          ) : null}
+          <span dir="ltr" className="font-mono text-xs text-muted-foreground">
+            <span className="text-warning" aria-hidden>
+              ★
+            </span>{" "}
+            night {String(note.number).padStart(2, "0")}
+          </span>
+        </>
+      }
+      sidebarLabel={`یادداشت‌های ${codeNight.title}`}
+      sidebar={
+        <DocSidebar
+          title={codeNight.title}
+          ariaLabel={`یادداشت‌های ${codeNight.title}`}
+          firstNumber={0}
+          items={codeNight.notes.map((item) => ({
+            url: item.url,
+            title: item.title,
+            section: item.section,
+          }))}
+        />
+      }
+      prev={prev}
+      next={next}
+      pager={{
+        prev: "یادداشت قبل",
+        next: "یادداشت بعد",
+        ariaLabel: `یادداشت‌های ${codeNight.title}`,
+      }}
+      baseUrl={`/content/code-night/${note.slug}`}
+      codeTheme={codeNightShikiTheme}
+      components={codeNightMdxComponents}
+    />
+  );
 }

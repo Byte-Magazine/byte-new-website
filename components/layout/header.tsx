@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, type ComponentType, type SVGProps } from "react";
+import {
+  useState,
+  type ComponentType,
+  type CSSProperties,
+  type SVGProps,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Headphones, Menu } from "lucide-react";
 
+import { CodeNightMark } from "@/components/code-night/mark";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,6 +18,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { accentVars } from "@/lib/brand-color";
+import { SECTION_ACCENTS } from "@/lib/section-accents";
 import {
   ALL_NAV_ITEMS,
   NAV_ITEMS,
@@ -19,8 +27,6 @@ import {
   SITE,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-import { CodeNightMark } from "@/components/code-night/blocks";
 
 import { Logo } from "./logo";
 import { SearchDialog } from "./search-dialog";
@@ -34,10 +40,16 @@ const NAV_ICONS: Partial<Record<string, NavIcon>> = {
   "/code-night": CodeNightMark,
 };
 
-/** Per-route classes: the Code Night pill wears its own palette. */
-const NAV_CLASSES: Partial<Record<string, string>> = {
-  "/code-night": "cn-accent",
-};
+/**
+ * Sections with an identity of their own wear their accent in the header on
+ * every page, instead of the newest issue's colour.
+ */
+const NAV_STYLES: Partial<Record<string, CSSProperties>> = Object.fromEntries(
+  Object.entries(SECTION_ACCENTS).map(([href, accent]) => [
+    href,
+    accentVars(accent) as CSSProperties,
+  ]),
+);
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -54,6 +66,7 @@ function NavLink({
   pathname,
   onNavigate,
   className,
+  style,
   featured = false,
   icon: Icon,
 }: {
@@ -62,6 +75,7 @@ function NavLink({
   pathname: string;
   onNavigate?: () => void;
   className?: string;
+  style?: CSSProperties;
   featured?: boolean;
   icon?: NavIcon;
 }) {
@@ -72,13 +86,16 @@ function NavLink({
       href={href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
+      style={style}
       className={cn(
         "relative rounded-md px-2.5 py-1.5 text-sm transition-colors",
         featured
           ? cn(
               "inline-flex items-center gap-1.5 font-semibold",
               active
-                ? "bg-accent text-accent-foreground"
+                ? // On the accent fill, multi-colour icons draw their accent
+                  // parts in the text colour so they stay visible.
+                  "bg-accent text-accent-foreground [--mark-moon:currentColor]"
                 : "bg-accent/15 text-accent hover:bg-accent/25",
             )
           : active
@@ -117,7 +134,7 @@ export function Header({ binary }: { binary?: string }) {
               featured={isFeatured(item)}
               icon={NAV_ICONS[item.href]}
               pathname={pathname}
-              className={NAV_CLASSES[item.href]}
+              style={NAV_STYLES[item.href]}
             />
           ))}
         </nav>
@@ -169,10 +186,10 @@ export function Header({ binary }: { binary?: string }) {
                     icon={NAV_ICONS[item.href]}
                     pathname={pathname}
                     onNavigate={() => setMenuOpen(false)}
+                    style={NAV_STYLES[item.href]}
                     className={cn(
                       "py-2.5 text-base",
                       isFeatured(item) && "justify-start",
-                      NAV_CLASSES[item.href],
                     )}
                   />
                 ))}

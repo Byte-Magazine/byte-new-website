@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { groupBySection } from "./sections";
+import { groupBySection } from "./group-by-section";
 
 describe("groupBySection", () => {
   it("keeps a flat list as one unnamed group", () => {

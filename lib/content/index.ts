@@ -7,6 +7,8 @@ import type {
   Article,
   Author,
   BlogPost,
+  CodeNight,
+  CodeNightNote,
   CodenamehEntry,
   Issue,
   StaffSection,
@@ -134,6 +136,14 @@ export function getWorkshopDoc(
   return getGraph()
     .workshopsBySlug.get(workshop)
     ?.docs.find((doc) => doc.slug === slug);
+}
+
+export function getCodeNight(): CodeNight {
+  return getGraph().codeNight;
+}
+
+export function getCodeNightNote(slug: string): CodeNightNote | undefined {
+  return getGraph().codeNight.notes.find((note) => note.slug === slug);
 }
 
 export function getStaffSections(): readonly StaffSection[] {

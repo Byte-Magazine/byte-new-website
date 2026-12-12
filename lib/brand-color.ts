@@ -181,60 +181,94 @@ export function issueAccentValue(themeColor: string): string {
 }
 
 /**
+ * Inline CSS variables that tint a subtree with one accent in both themes.
+ * `light-dark()` follows the page's `color-scheme`, so a single inline style
+ * serves light, dark and "system" alike.
+ */
+export function accentVars(accent: BrandAccent): Record<string, string> {
+  const readable = `light-dark(${accent.light}, ${accent.dark})`;
+  const on = `light-dark(${accent.onLight}, ${accent.onDark})`;
+  return {
+    "--accent": readable,
+    "--accent-foreground": on,
+    "--accent-soft": `light-dark(${accent.softLight}, ${accent.softDark})`,
+    "--primary": readable,
+    "--primary-foreground": on,
+    "--ring": readable,
+  };
+}
+
+/**
  * Inline CSS variables that retint a subtree to one issue's colour.
  *
  * `--issue-accent` matches `--primary` / the PDF button.
  */
 export function issueAccentVars(themeColor: string): Record<string, string> {
-  const accent = accentFromColor(themeColor);
-  const readable = issueAccentValue(themeColor);
   return {
-    "--issue-accent": readable,
-    "--accent": readable,
-    "--accent-foreground": `light-dark(${accent.onLight}, ${accent.onDark})`,
-    "--accent-soft": `light-dark(${accent.softLight}, ${accent.softDark})`,
-    "--primary": readable,
-    "--primary-foreground": `light-dark(${accent.onLight}, ${accent.onDark})`,
-    "--ring": readable,
+    "--issue-accent": issueAccentValue(themeColor),
+    ...accentVars(accentFromColor(themeColor)),
+  };
+}
+
+/** Design-token overrides, one map per theme. */
+export interface ThemeTokens {
+  dark: Record<string, string>;
+  light: Record<string, string>;
+}
+
+function declarations(tokens: Record<string, string>): string {
+  return Object.entries(tokens)
+    .map(([name, value]) => `  ${name}: ${value};`)
+    .join("\n");
+}
+
+/**
+ * A stylesheet that overrides design tokens page-wide, following the same
+ * theme resolution as app/globals.css: dark by default, a light OS when the
+ * choice is "system", and an explicit `.dark` / `.light` on <html>.
+ *
+ * The selectors match globals.css one for one, so the override wins by
+ * coming later in the document. Render it from a route's layout and it is
+ * removed again when the visitor leaves that route.
+ */
+export function tokenStyleTag({ dark, light }: ThemeTokens): string {
+  return `
+:root {
+${declarations(dark)}
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+${declarations(light)}
+  }
+}
+.dark {
+${declarations(dark)}
+}
+.light {
+${declarations(light)}
+}
+`.trim();
+}
+
+function accentTokens(
+  color: string,
+  on: string,
+  soft: string,
+): Record<string, string> {
+  return {
+    "--accent": color,
+    "--accent-foreground": on,
+    "--accent-soft": soft,
+    "--primary": color,
+    "--primary-foreground": on,
+    "--ring": color,
   };
 }
 
 /** CSS custom properties that override the static accent tokens. */
 export function accentStyleTag(accent: BrandAccent): string {
-  return `
-:root {
-  --accent: ${accent.dark};
-  --accent-foreground: ${accent.onDark};
-  --accent-soft: ${accent.softDark};
-  --primary: ${accent.dark};
-  --primary-foreground: ${accent.onDark};
-  --ring: ${accent.dark};
-}
-@media (prefers-color-scheme: light) {
-  :root:not(.dark) {
-    --accent: ${accent.light};
-    --accent-foreground: ${accent.onLight};
-    --accent-soft: ${accent.softLight};
-    --primary: ${accent.light};
-    --primary-foreground: ${accent.onLight};
-    --ring: ${accent.light};
-  }
-}
-.dark {
-  --accent: ${accent.dark};
-  --accent-foreground: ${accent.onDark};
-  --accent-soft: ${accent.softDark};
-  --primary: ${accent.dark};
-  --primary-foreground: ${accent.onDark};
-  --ring: ${accent.dark};
-}
-.light {
-  --accent: ${accent.light};
-  --accent-foreground: ${accent.onLight};
-  --accent-soft: ${accent.softLight};
-  --primary: ${accent.light};
-  --primary-foreground: ${accent.onLight};
-  --ring: ${accent.light};
-}
-`.trim();
+  return tokenStyleTag({
+    dark: accentTokens(accent.dark, accent.onDark, accent.softDark),
+    light: accentTokens(accent.light, accent.onLight, accent.softLight),
+  });
 }

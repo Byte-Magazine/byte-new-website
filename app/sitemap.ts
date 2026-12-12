@@ -7,10 +7,10 @@ import {
   getAllIssues,
   getAllTags,
   getAllWorkshops,
+  getCodeNight,
   isIndexableTag,
 } from "@/lib/content";
 import { getAllEpisodes, getEpisodesForAuthor } from "@/lib/bytecast";
-import { getCodeNight } from "@/lib/code-night";
 import { pageUrl } from "@/lib/seo";
 
 // Required for output: "export" — the route is generated once at build time.

@@ -1,8 +1,9 @@
-import type { CodeNightMeta } from "@/lib/code-night/schema";
+import type { CodeNightMeta } from "@/lib/content/schema";
 
 /**
- * Code Night's title, blurb and parts. The notes themselves are MDX files in
- * content/code-night/<slug>/index.mdx.
+ * Code Night's title, blurb and parts, in reading order. The notes are MDX
+ * files in content/code-night/<slug>/index.mdx and name their part in
+ * frontmatter `section`; the build fails on a name that is not listed here.
  */
 export const CODE_NIGHT: CodeNightMeta = {
   title: "کدنایت",
@@ -16,8 +17,7 @@ export const CODE_NIGHT: CodeNightMeta = {
     },
     {
       title: "سواد عمومی علوم کامپیوتر",
-      description:
-        "کدی که می‌نویسیم چطور به برنامه‌ای قابل اجرا تبدیل می‌شود.",
+      description: "کدی که می‌نویسیم چطور به برنامه‌ای قابل اجرا تبدیل می‌شود.",
     },
   ],
 };

@@ -135,6 +135,7 @@ export function Header({ binary }: { binary?: string }) {
               icon={NAV_ICONS[item.href]}
               pathname={pathname}
               style={NAV_STYLES[item.href]}
+              className={isFeatured(item) ? "mx-1.5" : undefined}
             />
           ))}
         </nav>

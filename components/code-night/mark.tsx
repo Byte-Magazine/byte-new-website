@@ -17,7 +17,13 @@ export function CodeNightMark({
   const moon = `var(--mark-moon, ${CODE_NIGHT_MARK.moon})`;
 
   return (
-    <svg viewBox="104 14 132 150" aria-hidden className={className} {...props}>
+    <svg
+      viewBox="94 14 146 150"
+      overflow="visible"
+      aria-hidden
+      className={className}
+      {...props}
+    >
       <path
         d="M189 36 A64 64 0 1 0 189 156 A55 55 0 0 1 189 36Z"
         style={{ fill: moon }}

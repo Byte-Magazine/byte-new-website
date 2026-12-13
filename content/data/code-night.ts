@@ -8,7 +8,7 @@ import type { CodeNightMeta } from "@/lib/content/schema";
 export const CODE_NIGHT: CodeNightMeta = {
   title: "کدنایت",
   description:
-    "کمی علوم کامپیوتر قبل از خواب؛ یادداشت‌های کوتاه برای شما ورودی‌ها.",
+  "هر شب، کشف گوشه‌ای تازه از دنیای کامپیوتر",
   sections: [
     {
       title: "مبانی",

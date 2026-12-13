@@ -84,7 +84,7 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
               <h1 className="text-4xl font-black leading-[1.35] md:text-6xl">
                 یادداشت‌های شبانه
                 <span className="block text-[var(--cn-lavender)]">
-                  از دنیای علوم کامپیوتر
+                  از دنیای کامپیوتر
                 </span>
               </h1>
             </Reveal>
@@ -130,7 +130,7 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
                   dir="ltr"
                   className="font-mono text-sm tracking-wide text-muted-foreground"
                 >
-                  A little CS before you sleep.
+                  codenight; a byte a night.
                 </p>
               </div>
             </TiltCard>

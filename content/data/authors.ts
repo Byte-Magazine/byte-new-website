@@ -817,6 +817,14 @@ export const AUTHORS = [
     image: "/img/authors/FarzamZohdiNasab.webp",
     socials: {},
   },
+  {
+    id: "HosseinMirzabeigi",
+    name: "حسین میرزابیگی",
+    title: "کارشناسی ۱۴۰۴",
+    socials: {
+      github: "https://github.com/hossein-72",
+    },
+  },
 
   // اساتید همراه — role: "professor" keeps them out of the main grid and
   // homepage marquee; they get their own section on /authors instead.
@@ -899,11 +907,6 @@ export const AUTHORS = [
     image: "/img/authors/professors/safari.jpg",
     socials: {},
     role: "professor",
-  },
-  {
-    id: "HosseinMirzabeigi",
-    name: "حسین میرزابیگی",
-    socials: {},
   },
 ] as const satisfies readonly AuthorRecord[];
 

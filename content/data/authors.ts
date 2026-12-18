@@ -835,6 +835,16 @@ export const AUTHORS = [
       github: "https://github.com/ali9810260160-stack",
     },
   },
+  {
+    id: "YousofRahimzadeh",
+    name: "یوسف رحیم زاده",
+    title: "کارشناسی ۱۴۰۴",
+    image: "/img/authors/YousofRahimzadeh.jpg",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/yousof-rahimzadeh-897633266",
+      github: "https://github.com/YousofRahimzadeh",
+    },
+  },
 
   // اساتید همراه — role: "professor" keeps them out of the main grid and
   // homepage marquee; they get their own section on /authors instead.

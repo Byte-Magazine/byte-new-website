@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { ArrowLeft, Clock, Star } from "lucide-react";
+import { ArrowLeft, Clock, Sparkles } from "lucide-react";
 
 import { BOX_KINDS } from "@/components/code-night/boxes";
 import { CodeNightMark } from "@/components/code-night/mark";
+import {
+  nightNumber,
+  PartLabel,
+  type NoteCardData,
+} from "@/components/code-night/note-card";
+import { CodeNightTimeline } from "@/components/code-night/timeline";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Button } from "@/components/ui/button";
 import type { CodeNight, CodeNightNote } from "@/lib/content";
-import { groupBySection } from "@/lib/group-by-section";
 import { toPersianDigits } from "@/lib/persian";
 import { cn } from "@/lib/utils";
-
-const ORDINALS = ["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم"];
 
 function Wordmark({ className }: { className?: string }) {
   return (
@@ -25,50 +28,80 @@ function Wordmark({ className }: { className?: string }) {
   );
 }
 
-function NoteCard({ note }: { note: CodeNightNote }) {
+function toCard(note: CodeNightNote): NoteCardData {
+  return {
+    url: note.url,
+    title: note.title,
+    description: note.description,
+    number: note.number,
+    section: note.section,
+    readingTime: note.readingTime,
+  };
+}
+
+/** The newest note, larger and lit up, so a returning reader sees it first. */
+function LatestNote({ note }: { note: CodeNightNote }) {
   return (
     <Link
       href={note.url}
-      className="group flex h-full gap-4 rounded-2xl border bg-card p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-issue"
+      className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-issue/40 bg-card p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-issue sm:flex-row sm:items-center md:p-8"
     >
       <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_100%_0%,color-mix(in_oklab,var(--cn-lavender)_18%,transparent),transparent)]"
+      />
+      <span
         dir="ltr"
-        className="grid size-14 shrink-0 place-items-center rounded-2xl bg-issue/15 font-mono text-lg font-bold text-issue"
+        className="relative grid size-20 shrink-0 place-items-center rounded-3xl bg-issue/15 font-mono text-3xl font-bold text-issue"
       >
-        {String(note.number).padStart(2, "0")}
+        {nightNumber(note.number)}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-lg font-black leading-8">{note.title}</span>
-        {note.description ? (
-          <span className="mt-1 block text-sm leading-7 text-muted-foreground">
-            {note.description}
+      <span className="relative min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1 rounded-full bg-warning/15 px-2.5 py-0.5 font-bold text-warning">
+            <Sparkles className="size-3" aria-hidden />
+            تازه‌ترین یادداشت
           </span>
-        ) : null}
-        <span className="mt-3 flex flex-wrap gap-2 text-xs">
+          <PartLabel section={note.section} />
           <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-secondary-foreground">
             <Clock className="size-3" aria-hidden />
             {toPersianDigits(note.readingTime)} دقیقه
           </span>
         </span>
+        <span className="mt-3 block text-2xl font-black leading-10 md:text-3xl md:leading-[3rem]">
+          {note.title}
+        </span>
+        {note.description ? (
+          <span className="mt-2 block leading-8 text-muted-foreground">
+            {note.description}
+          </span>
+        ) : null}
       </span>
-      <ArrowLeft className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-1 group-hover:text-issue" />
+      <span className="relative inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-bold text-issue sm:self-center">
+        خواندن
+        <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+      </span>
     </Link>
   );
 }
 
 /**
- * Code Night landing page: the series' mark and slogan, then the notes
- * grouped by part. Built only from the site's own pieces (Button, Reveal,
- * Magnetic, TiltCard) and tokens, so it reads as part of Byte while wearing
- * the Code Night palette.
+ * Code Night landing page: the series' mark and slogan, the newest note, then
+ * a newest-first timeline of every note with a filter per part. Notes come out
+ * in any order, so parts can interleave. Built only from the site's own pieces
+ * (Button, Reveal, Magnetic, TiltCard) and tokens, so it reads as part of Byte
+ * while wearing the Code Night palette.
  */
 export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
-  const groups = groupBySection(codeNight.notes);
+  // Notes arrive sorted by `order`: the first is the intro, the last is the
+  // newest release.
   const first = codeNight.notes[0];
-  // The build checks that notes follow the listed parts in order, so a
-  // part's position in that list is its number.
-  const partIndex = (title: string) =>
-    codeNight.sections.findIndex((section) => section.title === title);
+  const latest = codeNight.notes.at(-1);
+  const timeline = codeNight.notes.map(toCard).reverse();
+  const parts = codeNight.sections.map((section) => ({
+    title: section.title,
+    description: section.description,
+  }));
 
   return (
     <>
@@ -138,39 +171,23 @@ export function CodeNightLanding({ codeNight }: { codeNight: CodeNight }) {
         </div>
       </section>
 
-      {/* ---------- notes by part ---------- */}
+      {/* ---------- newest note ---------- */}
+      {latest ? (
+        <section className="mx-auto max-w-6xl px-4 pt-16">
+          <Reveal>
+            <LatestNote note={latest} />
+          </Reveal>
+        </section>
+      ) : null}
+
+      {/* ---------- timeline ---------- */}
       <section id="notes" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
         <h2 className="text-2xl font-black">یادداشت‌ها</h2>
-        <div className="mt-10 space-y-14">
-          {groups.map((group) => {
-            const index = partIndex(group.section);
-            const part = codeNight.sections[index];
-            return (
-              <Reveal as="section" key={group.start}>
-                {part ? (
-                  <header className="mb-6">
-                    <p className="flex items-center gap-1.5 text-sm font-bold text-warning">
-                      <Star className="size-3.5 fill-warning" aria-hidden />
-                      بخش {ORDINALS[index] ?? toPersianDigits(index + 1)}
-                    </p>
-                    <h3 className="mt-1 text-xl font-black">{part.title}</h3>
-                    {part.description ? (
-                      <p className="mt-1 text-muted-foreground">
-                        {part.description}
-                      </p>
-                    ) : null}
-                  </header>
-                ) : null}
-                <ol className="grid gap-4 md:grid-cols-2">
-                  {group.items.map((note) => (
-                    <li key={note.url}>
-                      <NoteCard note={note} />
-                    </li>
-                  ))}
-                </ol>
-              </Reveal>
-            );
-          })}
+        <p className="mt-2 text-muted-foreground">
+          همهٔ یادداشت‌ها، از تازه‌ترین تا مقدمه.
+        </p>
+        <div className="mt-8">
+          <CodeNightTimeline notes={timeline} parts={parts} />
         </div>
       </section>
 

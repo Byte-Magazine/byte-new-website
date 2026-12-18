@@ -185,14 +185,15 @@ palette of its own. Each note is `content/code-night/<slug>/index.mdx`:
 title: عنوان یادداشت
 description: One-line summary
 authors: [AuthorId] # optional
-order: 3 # reading order; the intro is 0 and shows as note 00
+order: 3 # release order; the intro is 0 and shows as note 00
 section: مبانی # a part listed in content/data/code-night.ts; omit for the intro
 ---
 ```
 
-Parts (title + blurb) live in `content/data/code-night.ts`, in reading order.
-The build fails if a note names an unlisted part, if parts appear out of that
-order, or if a note without a part comes after the first part.
+Parts (title + blurb) live in `content/data/code-night.ts`. Notes come out in
+any order, whatever their part: the landing page shows the newest note on top,
+then every note newest first, with a filter per part. The build fails only if a
+note names an unlisted part.
 
 Code Night notes get extra boxes on top of the global components (they do not
 exist in other documents). The landing page's reading guide is generated from

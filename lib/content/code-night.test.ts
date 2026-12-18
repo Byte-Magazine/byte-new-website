@@ -15,21 +15,24 @@ describe("assertCodeNightSections", () => {
     ).not.toThrow();
   });
 
-  it("rejects a section that is not listed", () => {
-    expect(() => assertCodeNightSections([note("x", "c")], SECTIONS)).toThrow(
-      /unknown section "c"/,
-    );
-  });
-
-  it("rejects parts out of order or split", () => {
+  it("accepts parts released out of order and interleaved", () => {
     expect(() =>
-      assertCodeNightSections([note("x", "b"), note("y", "a")], SECTIONS),
-    ).toThrow(/"y"/);
+      assertCodeNightSections(
+        [note("x", "b"), note("y", "a"), note("z", "b"), note("w", "a")],
+        SECTIONS,
+      ),
+    ).not.toThrow();
   });
 
-  it("rejects an unsectioned note after the first part", () => {
+  it("accepts an unsectioned note after a part", () => {
     expect(() =>
       assertCodeNightSections([note("x", "a"), note("y")], SECTIONS),
-    ).toThrow(/"y" has no section/);
+    ).not.toThrow();
+  });
+
+  it("rejects a section that is not listed", () => {
+    expect(() =>
+      assertCodeNightSections([note("ok", "a"), note("x", "c")], SECTIONS),
+    ).toThrow(/"x" names unknown section "c"/);
   });
 });

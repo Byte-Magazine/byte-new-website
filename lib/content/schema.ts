@@ -116,7 +116,7 @@ export const codeNightFrontmatterSchema = z.object({
 export const codeNightMetaSchema = z.object({
   title: z.string().min(1),
   description: z.string().default(""),
-  /** Parts in reading order. Notes name theirs in frontmatter `section`. */
+  /** Parts, in filter order. Notes name theirs in frontmatter `section`. */
   sections: z.array(
     z.object({
       title: z.string().min(1),

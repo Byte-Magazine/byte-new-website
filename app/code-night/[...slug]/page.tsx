@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { codeNightMdxComponents } from "@/components/code-night/boxes";
+import { LearnWithAi } from "@/components/code-night/learn-with-ai";
 import { adjacent, DocPage } from "@/components/content/doc-page";
 import { DocSidebar } from "@/components/content/doc-sidebar";
+import { aiActions, fullPrompt, shortPrompt } from "@/lib/code-night/ai";
 import { codeNightShikiTheme } from "@/lib/code-night/shiki-theme";
 import { getCodeNight, getCodeNightNote } from "@/lib/content";
 import { metaDescription } from "@/lib/description";
@@ -60,6 +62,12 @@ export default async function CodeNightNotePage({
             night {String(note.number).padStart(2, "0")}
           </span>
         </>
+      }
+      actions={
+        <LearnWithAi
+          prompt={fullPrompt(note, codeNight.aiTutor, codeNight.title)}
+          actions={aiActions(shortPrompt(note, codeNight.aiTutor))}
+        />
       }
       sidebarLabel={`یادداشت‌های ${codeNight.title}`}
       sidebar={

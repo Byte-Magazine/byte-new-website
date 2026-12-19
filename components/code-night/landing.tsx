@@ -42,44 +42,45 @@ function toCard(note: CodeNightNote): NoteCardData {
 /** The newest note, larger and lit up, so a returning reader sees it first. */
 function LatestNote({ note }: { note: CodeNightNote }) {
   return (
-    <Link
-      href={note.url}
-      className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-issue/40 bg-card p-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-issue sm:flex-row sm:items-center md:p-8"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_100%_0%,color-mix(in_oklab,var(--cn-lavender)_18%,transparent),transparent)]"
-      />
-      <span
-        dir="ltr"
-        className="relative grid size-20 shrink-0 place-items-center rounded-3xl bg-issue/15 font-mono text-3xl font-bold text-issue"
-      >
-        {nightNumber(note.number)}
-      </span>
-      <span className="relative min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 rounded-full bg-warning/15 px-2.5 py-0.5 font-bold text-warning">
-            <Sparkles className="size-3" aria-hidden />
-            تازه‌ترین یادداشت
-          </span>
-          <PartLabel section={note.section} />
-          <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-secondary-foreground">
-            <Clock className="size-3" aria-hidden />
-            {toPersianDigits(note.readingTime)} دقیقه
-          </span>
+    // The link keeps a fixed hit area and only the inner card lifts, so a
+    // cursor resting on the card's edge doesn't lose hover and make it shake.
+    <Link href={note.url} className="group block rounded-3xl">
+      <span className="relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-issue/40 bg-card p-6 transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-issue sm:flex-row sm:items-center md:p-8">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_100%_0%,color-mix(in_oklab,var(--cn-lavender)_18%,transparent),transparent)]"
+        />
+        <span
+          dir="ltr"
+          className="relative grid size-20 shrink-0 place-items-center rounded-3xl bg-issue/15 font-mono text-3xl font-bold text-issue"
+        >
+          {nightNumber(note.number)}
         </span>
-        <span className="mt-3 block text-2xl font-black leading-10 md:text-3xl md:leading-[3rem]">
-          {note.title}
-        </span>
-        {note.description ? (
-          <span className="mt-2 block leading-8 text-muted-foreground">
-            {note.description}
+        <span className="relative min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-warning/15 px-2.5 py-0.5 font-bold text-warning">
+              <Sparkles className="size-3" aria-hidden />
+              تازه‌ترین یادداشت
+            </span>
+            <PartLabel section={note.section} />
+            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 text-secondary-foreground">
+              <Clock className="size-3" aria-hidden />
+              {toPersianDigits(note.readingTime)} دقیقه
+            </span>
           </span>
-        ) : null}
-      </span>
-      <span className="relative inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-bold text-issue sm:self-center">
-        خواندن
-        <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+          <span className="mt-3 block text-2xl font-black leading-10 md:text-3xl md:leading-[3rem]">
+            {note.title}
+          </span>
+          {note.description ? (
+            <span className="mt-2 block leading-8 text-muted-foreground">
+              {note.description}
+            </span>
+          ) : null}
+        </span>
+        <span className="relative inline-flex shrink-0 items-center gap-1.5 self-start text-sm font-bold text-issue sm:self-center">
+          خواندن
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+        </span>
       </span>
     </Link>
   );

@@ -72,8 +72,7 @@ export function getEpisodeBySeasonAndNumber(
 /** Episodes where this author is host or guest, newest first. */
 export function getEpisodesForAuthor(authorId: string): Episode[] {
   return getAllEpisodes().filter(
-    (episode) =>
-      episode.hostId === authorId || episode.guestId === authorId,
+    (episode) => episode.hostId === authorId || episode.guestId === authorId,
   );
 }
 
@@ -81,9 +80,9 @@ export function getLatestEpisode(): Episode | undefined {
   return getAllEpisodes()[0];
 }
 
-/** The episodes of one season, in listening order. */
+/** The episodes of one season, newest first. */
 export function getSeasonEpisodes(season: number): Episode[] {
   return getAllEpisodes()
     .filter((episode) => episode.season === season)
-    .sort((a, b) => a.number - b.number);
+    .sort((a, b) => b.number - a.number);
 }

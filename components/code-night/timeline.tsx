@@ -38,7 +38,12 @@ export function CodeNightTimeline({
     : notes;
 
   const options = [
-    { label: "همه", index: -1, count: notes.length },
+    // The intro has no part and is not counted, so the parts add up to "All".
+    {
+      label: "همه",
+      index: -1,
+      count: notes.filter((note) => note.section).length,
+    },
     ...parts.map((item, index) => ({
       label: item.title,
       index,

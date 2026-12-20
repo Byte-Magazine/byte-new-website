@@ -9,10 +9,9 @@ import type { CodeNightMeta } from "@/lib/content/schema";
 export const CODE_NIGHT: CodeNightMeta = {
   title: "کدنایت",
   description: "هر شب، کشف گوشه‌ای تازه از دنیای کامپیوتر",
-  // What "learn this note with AI" tells the AI before the note. Kept short:
-  // ChatGPT, Grok and Perplexity get it inside a link, where every Persian
-  // letter takes six characters. A note can add to it with frontmatter
-  // `aiPrompt`; lib/code-night/ai.ts assembles the rest.
+  // What "learn this note with AI" tells the AI before the whole note. A note
+  // can add to it with frontmatter `aiPrompt`; lib/code-night/ai.ts assembles
+  // the prompt.
   aiTutor: [
     "تو معلم صبور برنامه‌نویسی هستی و به یک دانشجوی تازه‌وارد مهندسی کامپیوتر کمک می‌کنی یادداشت زیر از «کدنایت»، مجموعه‌ی آموزشی نشریه‌ی بایت، را یاد بگیرد.",
     "- به همان زبانی جواب بده که دانشجو می‌نویسد؛ اگر معلوم نبود، فارسی.",

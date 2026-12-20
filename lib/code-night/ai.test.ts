@@ -5,19 +5,13 @@ import { getCodeNight } from "@/lib/content";
 
 import {
   AI_BOX_LABELS,
-  AI_PROVIDERS,
-  aiActions,
+  AI_CHATS,
   fullPrompt,
-  MAX_PREFILL_URL,
-  noteText,
-  noteTextPath,
   noteToPlainText,
-  shortPrompt,
   type AiNote,
 } from "./ai";
 
 const note = (overrides: Partial<AiNote> = {}): AiNote => ({
-  slug: "hello-world",
   url: "/code-night/hello-world",
   number: 2,
   title: "سلام دنیا",
@@ -89,57 +83,39 @@ describe("prompts", () => {
   });
 
   it("adds a note's own instructions after the shared ones", () => {
-    const prompt = shortPrompt(
+    const prompt = fullPrompt(
       note({ aiPrompt: "روی printf تاکید کن." }),
       tutor,
+      "کدنایت",
     );
     expect(prompt).toMatch(
       /^معلم باش\.\n- برای این یادداشت: روی printf تاکید کن\./,
     );
   });
 
-  it("links the plain-text copy instead of including the note", () => {
-    const prompt = shortPrompt(note({ body: "بدنهٔ طولانی" }), tutor);
-    expect(prompt).toContain(
-      "https://byte-mag.ir/ai/code-night/hello-world.txt",
-    );
-    expect(prompt).not.toContain("بدنهٔ طولانی");
-    expect(noteTextPath("io")).toBe("/ai/code-night/io.txt");
+  it("carries every real note whole, without the sign-off", () => {
+    const codeNight = getCodeNight();
+    for (const item of codeNight.notes) {
+      const prompt = fullPrompt(item, codeNight.aiTutor, codeNight.title);
+      expect(prompt.startsWith(codeNight.aiTutor)).toBe(true);
+      expect(prompt).toContain(`# ${item.title}`);
+      expect(prompt).not.toMatch(/<NightSignature/);
+    }
   });
 });
 
-describe("aiActions", () => {
-  it("prefills where a chat takes it and copies elsewhere", () => {
-    const actions = aiActions("سلام");
-    const byId = Object.fromEntries(actions.map((a) => [a.id, a]));
-    expect(actions).toHaveLength(AI_PROVIDERS.length);
-    expect(byId.chatgpt).toEqual({
-      id: "chatgpt",
-      name: "ChatGPT",
-      href: `https://chatgpt.com/?q=${encodeURIComponent("سلام")}`,
-      copy: false,
-    });
-    expect(byId.claude.copy).toBe(true);
-    expect(byId.claude.href).toBe("https://claude.ai/new");
-  });
-
-  it("falls back to copying when the address would be too long", () => {
-    const actions = aiActions("ی".repeat(MAX_PREFILL_URL));
-    expect(actions.every((a) => a.copy)).toBe(true);
-    expect(actions.find((a) => a.id === "chatgpt")?.href).toBe(
-      "https://chatgpt.com/",
-    );
-  });
-
-  it("keeps every real note's links short enough to prefill", () => {
-    const codeNight = getCodeNight();
-    for (const item of codeNight.notes) {
-      const actions = aiActions(shortPrompt(item, codeNight.aiTutor));
-      for (const action of actions) {
-        expect(action.href.length).toBeLessThanOrEqual(MAX_PREFILL_URL);
-      }
-      expect(actions.find((a) => a.id === "chatgpt")?.copy).toBe(false);
-      expect(noteText(item, codeNight.title)).not.toMatch(/<NightSignature/);
+describe("AI_CHATS", () => {
+  it("opens each chat at its own https address", () => {
+    expect(AI_CHATS.map((chat) => chat.name)).toEqual([
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "Grok",
+      "Perplexity",
+      "DeepSeek",
+    ]);
+    for (const chat of AI_CHATS) {
+      expect(new URL(chat.href).protocol).toBe("https:");
     }
   });
 });

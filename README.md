@@ -220,21 +220,16 @@ applies them page-wide, and code blocks use the series' own Shiki theme.
 
 Every note has a "learn this note with AI" menu under its title. There is no
 AI call of our own (the site is static); the menu hands the note to the
-student's own AI chat:
-
-- **ChatGPT, Grok, Perplexity** open with the prompt already typed in. A whole
-  note does not fit in a link, so the prompt links the note's plain-text copy
-  at `/ai/code-night/<slug>.txt`, written at build time.
-- **Claude, Gemini, DeepSeek** take no prompt in their address, so the menu
-  copies the full prompt (instructions and the whole note) and opens the chat
-  for the student to paste.
-- **Copy** copies the same full prompt for any other AI.
+student's own AI chat. Every item (ChatGPT, Claude, Gemini, Grok, Perplexity,
+DeepSeek) copies the full prompt, meaning the tutor instructions and the whole
+note, then opens that chat for the student to paste into. "Copy" does the same
+for any other AI. The prompt never goes in a chat's address: a whole Persian
+note is 12,000 to 60,000 characters once encoded for a link.
 
 The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
-and a note can add its own with frontmatter `aiPrompt`. Keep both short: they
-travel inside the link. The chats, the prompts and the MDX-to-text conversion
-live in `lib/code-night/ai.ts`; a new box in `components/code-night/boxes.tsx`
-needs a label there too (a test checks this).
+and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt
+and the MDX-to-text conversion live in `lib/code-night/ai.ts`; a new box in
+`components/code-night/boxes.tsx` needs a label there too (a test checks this).
 
 ### New issue checklist
 

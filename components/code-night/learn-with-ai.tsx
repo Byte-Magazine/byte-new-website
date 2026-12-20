@@ -18,20 +18,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { AiAction } from "@/lib/code-night/ai";
+import { AI_CHATS, type AiChat } from "@/lib/code-night/ai";
 
 /**
- * "Learn this note with AI": opens the student's chosen AI chat with the
- * note and the tutor prompt (see lib/code-night/ai.ts), or copies the prompt
- * for any other AI.
+ * "Learn this note with AI": copies the tutor prompt and the whole note (see
+ * lib/code-night/ai.ts), then opens the student's chosen AI chat to paste it
+ * into, or just copies it for any other AI.
  */
 export function LearnWithAi({
   prompt,
-  actions,
 }: {
   /** Tutor instructions and the whole note, for pasting. */
   prompt: string;
-  actions: AiAction[];
 }) {
   const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
@@ -56,13 +54,11 @@ export function LearnWithAi({
     );
   };
 
-  const open = (action: AiAction) => {
-    if (action.copy) {
-      copy(
-        `متن یادداشت و دستورها کپی شد؛ در ${action.name} paste کن (Ctrl+V) و بفرست.`,
-      );
-    }
-    window.open(action.href, "_blank", "noopener,noreferrer");
+  const open = (chat: AiChat) => {
+    copy(
+      `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
+    );
+    window.open(chat.href, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -79,21 +75,16 @@ export function LearnWithAi({
         />
         <DropdownMenuContent align="start" className="w-auto min-w-64">
           <DropdownMenuLabel>
-            گفت‌وگو دربارهٔ این یادداشت با یک دستیار هوش مصنوعی
+            متن یادداشت کپی می‌شه؛ در گفت‌وگوی تازه paste کن
           </DropdownMenuLabel>
-          {actions.map((action) => (
+          {AI_CHATS.map((chat) => (
             <DropdownMenuItem
-              key={action.id}
-              onClick={() => open(action)}
+              key={chat.id}
+              onClick={() => open(chat)}
               className="text-sm"
             >
               <ExternalLink className="text-muted-foreground" />
-              <span dir="ltr">{action.name}</span>
-              {action.copy ? (
-                <span className="ms-auto ps-4 text-xs text-muted-foreground">
-                  کپی و paste
-                </span>
-              ) : null}
+              <span dir="ltr">{chat.name}</span>
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />

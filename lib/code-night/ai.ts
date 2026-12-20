@@ -1,17 +1,13 @@
 /**
- * "Learn this note with AI": the prompts a Code Night note hands to an AI
+ * "Learn this note with AI": the prompt a Code Night note hands to an AI
  * chat, and the chats it can open.
  *
- * The site is a static export, so there is no AI call of our own. Instead the
- * note page opens the student's chosen AI with a prompt:
- *
- * - Chats that read a prompt from their address (with `prefill`) open with the
- *   short prompt: the tutor instructions and a link to the note as plain
- *   text (app/ai/code-night/[file]/route.ts). A whole note does not fit in an
- *   address, because each Persian letter becomes six characters there.
- * - The rest open empty, after the full prompt (instructions and
- *   the whole note) is copied for the student to paste.
- * - "Copy prompt" copies the full prompt for any other AI.
+ * The site is a static export, so there is no AI call of our own. Every item
+ * in the note page's menu copies the full prompt (the tutor instructions and
+ * the whole note) and opens the chosen chat for the student to paste into.
+ * The prompt does not go in the chat's address: a whole Persian note is
+ * 12,000 to 60,000 characters once encoded for a link, far past what chat
+ * sites accept.
  *
  * Everything here is pure string work, safe on the server and the client.
  */
@@ -122,18 +118,12 @@ export function noteToPlainText(body: string): string {
 }
 
 export interface AiNote {
-  slug: string;
   url: string;
   number: number;
   title: string;
   section: string;
   body: string;
   aiPrompt: string;
-}
-
-/** Site-relative path of a note's plain-text copy. */
-export function noteTextPath(slug: string): string {
-  return `/ai/code-night/${slug}.txt`;
 }
 
 function absolute(path: string): string {
@@ -165,74 +155,19 @@ export function fullPrompt(
   return `${instructions(tutor, note)}\n\n---\n\n${noteText(note, seriesTitle)}`;
 }
 
-/** Instructions and a link to the note, short enough for an address. */
-export function shortPrompt(note: AiNote, tutor: string): string {
-  return [
-    instructions(tutor, note),
-    "",
-    `یادداشت «${note.title}» را از این نشانی بخوان و از همان شروع کن: ${absolute(noteTextPath(note.slug))}`,
-    "اگر نتوانستی نشانی را باز کنی، بگو تا متن یادداشت را برایت بفرستم.",
-  ].join("\n");
-}
-
-export interface AiProvider {
+export interface AiChat {
   id: string;
   name: string;
-  /** Where the chat starts empty, for the student to paste into. */
-  home: string;
-  /** The chat's address with a prompt already typed in, where it takes one. */
-  prefill?: (prompt: string) => string;
-}
-
-/**
- * The chats in the menu. Claude's `?q=` stopped working in October 2025, so
- * Claude, Gemini and DeepSeek get the prompt by paste.
- */
-export const AI_PROVIDERS: readonly AiProvider[] = [
-  {
-    id: "chatgpt",
-    name: "ChatGPT",
-    home: "https://chatgpt.com/",
-    prefill: (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`,
-  },
-  { id: "claude", name: "Claude", home: "https://claude.ai/new" },
-  { id: "gemini", name: "Gemini", home: "https://gemini.google.com/app" },
-  {
-    id: "grok",
-    name: "Grok",
-    home: "https://grok.com/",
-    prefill: (prompt) => `https://grok.com/?q=${encodeURIComponent(prompt)}`,
-  },
-  {
-    id: "perplexity",
-    name: "Perplexity",
-    home: "https://www.perplexity.ai/",
-    prefill: (prompt) =>
-      `https://www.perplexity.ai/search/?q=${encodeURIComponent(prompt)}`,
-  },
-  { id: "deepseek", name: "DeepSeek", home: "https://chat.deepseek.com/" },
-];
-
-/**
- * Longest address we hand a browser. Past this a prefill chat falls back to
- * paste, so a long per-note prompt never makes a broken link.
- */
-export const MAX_PREFILL_URL = 8000;
-
-export interface AiAction {
-  id: string;
-  name: string;
+  /** Where a new chat starts, for the student to paste into. */
   href: string;
-  /** Copy the full prompt before opening, for the student to paste. */
-  copy: boolean;
 }
 
-/** What each chat in the menu does for a note with this short prompt. */
-export function aiActions(short: string): AiAction[] {
-  return AI_PROVIDERS.map(({ id, name, home, prefill }) => {
-    const href = prefill?.(short);
-    return href && href.length <= MAX_PREFILL_URL
-      ? { id, name, href, copy: false }
-      : { id, name, href: home, copy: true };
-  });
-}
+/** The chats in the menu, each opened empty for the student to paste. */
+export const AI_CHATS: readonly AiChat[] = [
+  { id: "chatgpt", name: "ChatGPT", href: "https://chatgpt.com/" },
+  { id: "claude", name: "Claude", href: "https://claude.ai/new" },
+  { id: "gemini", name: "Gemini", href: "https://gemini.google.com/app" },
+  { id: "grok", name: "Grok", href: "https://grok.com/" },
+  { id: "perplexity", name: "Perplexity", href: "https://www.perplexity.ai/" },
+  { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
+];

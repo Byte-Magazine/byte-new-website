@@ -845,6 +845,15 @@ export const AUTHORS = [
       github: "https://github.com/YousofRahimzadeh",
     },
   },
+  {
+    id: "AmirhosseinJafari",
+    name: "سیدامیرحسین جعفری",
+    title: "کارشناسی ۱۴۰۴",
+    image: "/img/authors/AmirhosseinJafari.jpg",
+    socials: {
+      github: "https://github.com/s-a-jafari",
+    },
+  },
 
   // اساتید همراه — role: "professor" keeps them out of the main grid and
   // homepage marquee; they get their own section on /authors instead.

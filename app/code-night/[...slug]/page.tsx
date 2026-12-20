@@ -67,10 +67,11 @@ export default async function CodeNightNotePage({
           title={codeNight.title}
           ariaLabel={`یادداشت‌های ${codeNight.title}`}
           firstNumber={0}
+          // One list in release order, with no part headings: notes come out
+          // in any order, so grouping by part would repeat a part's heading.
           items={codeNight.notes.map((item) => ({
             url: item.url,
             title: item.title,
-            section: item.section,
           }))}
         />
       }

@@ -95,11 +95,17 @@ function NoteBox({ kind, title, children }: BoxProps & { kind: BoxKindName }) {
 
   return (
     <aside className={cn(CALLOUT_BASE, box)}>
-      <p className="mb-1.5 flex items-center gap-2 font-bold">
+      <p
+        dir={latin ? "ltr" : undefined}
+        className="mb-1.5 flex items-center gap-2 font-bold"
+      >
         <Icon className={cn("size-4 shrink-0", color)} aria-hidden />
-        <span dir={latin ? "ltr" : undefined}>{label}</span>
+        <span>{label}</span>
         {title ? (
-          <span className="font-normal text-muted-foreground">· {title}</span>
+          <span className="flex items-center gap-2 font-normal text-muted-foreground">
+            <span aria-hidden>·</span>
+            <span dir="auto">{title}</span>
+          </span>
         ) : null}
       </p>
       <div className="text-foreground/90">{children}</div>

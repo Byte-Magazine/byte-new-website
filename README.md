@@ -52,17 +52,17 @@ search index, and regenerates Open Graph images.
 
 ### Scripts
 
-| Script                | What it does                         |
-| --------------------- | ------------------------------------ |
-| `pnpm dev`            | Dev server                           |
-| `pnpm build`          | Static export → `out/`               |
-| `pnpm test`           | Vitest                               |
-| `pnpm typecheck`      | `tsc --noEmit`                       |
-| `pnpm lint`           | ESLint                               |
-| `pnpm prettier`       | Format the repo (`*.mdx` is ignored) |
-| `pnpm prettier:check` | Prettier check only                  |
-| `pnpm sync:assets`    | Copy content images into `public/`   |
-| `pnpm generate:og`    | Regenerate OG images                 |
+| Script                | What it does                                           |
+| --------------------- | ------------------------------------------------------ |
+| `pnpm dev`            | Dev server                                             |
+| `pnpm build`          | Static export → `out/`                                 |
+| `pnpm test`           | Vitest                                                 |
+| `pnpm typecheck`      | `tsc --noEmit`                                         |
+| `pnpm lint`           | ESLint                                                 |
+| `pnpm prettier`       | Format the repo (`*.mdx` is ignored)                   |
+| `pnpm prettier:check` | Prettier check only                                    |
+| `pnpm sync:assets`    | Copy content images into `public/` (auto on dev/build) |
+| `pnpm generate:og`    | Regenerate OG images                                   |
 
 ### Environment
 

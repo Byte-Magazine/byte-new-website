@@ -185,7 +185,9 @@ export function authorDescription(author: {
   }
   const episodes = author.episodes ?? [];
   if (episodes.length > 0) {
-    roles.push(`مهمان یا میزبان ${toPersianDigits(episodes.length)} قسمت بایت‌کست`);
+    roles.push(
+      `مهمان یا میزبان ${toPersianDigits(episodes.length)} قسمت بایت‌کست`,
+    );
   }
   const lead = roles.length
     ? `${parts}؛ ${roles.join("، ")} در نشریه‌ی بایت`
@@ -193,10 +195,8 @@ export function authorDescription(author: {
   return withTitles(
     lead,
     ": ",
-    [
-      ...author.articles,
-      ...author.blogPosts,
-      ...episodes,
-    ].map((item) => item.title),
+    [...author.articles, ...author.blogPosts, ...episodes].map(
+      (item) => item.title,
+    ),
   );
 }

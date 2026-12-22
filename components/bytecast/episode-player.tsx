@@ -205,9 +205,7 @@ export function EpisodePlayer({ episode }: { episode: PlayerEpisode }) {
     >
       <audio ref={audioRef} src={episode.audioUrl} preload="none" playsInline />
 
-      <p
-        className="flex items-center justify-end gap-2.5 font-mono text-xs text-muted-foreground"
-      >
+      <p className="flex items-center justify-end gap-2.5 font-mono text-xs text-muted-foreground">
         <span>{episode.code}</span>
         <span>·</span>
         <span className="font-semibold text-foreground">BYTECAST</span>
@@ -277,7 +275,7 @@ export function EpisodePlayer({ episode }: { episode: PlayerEpisode }) {
             </h2>
           </div>
           <p className="text-sm text-muted-foreground">
-          {episode.seasonTitle} · {episode.label}
+            {episode.seasonTitle} · {episode.label}
           </p>
         </div>
 

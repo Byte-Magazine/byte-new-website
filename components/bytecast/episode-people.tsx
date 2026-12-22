@@ -39,7 +39,9 @@ export function EpisodePeople({
               ) : null}
             </span>
             <span className="min-w-0 leading-6">
-              <span className="block text-xs text-muted-foreground">{role}</span>
+              <span className="block text-xs text-muted-foreground">
+                {role}
+              </span>
               <span className="block truncate text-sm font-bold transition-colors group-hover:text-accent">
                 {person.name}
               </span>

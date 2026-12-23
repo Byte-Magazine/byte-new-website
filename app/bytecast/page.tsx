@@ -11,7 +11,7 @@ import {
 import { buildMetadata, JsonLd, podcastSeriesJsonLd } from "@/lib/seo";
 
 const FEED = "/bytecast/feed.xml";
-const cover = getLatestEpisode()?.cover ?? "";
+const cover = getLatestEpisode()?.artwork ?? "";
 
 export const metadata: Metadata = (() => {
   const base = buildMetadata({

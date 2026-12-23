@@ -56,7 +56,7 @@ export async function generateMetadata({
     title: `${episodeLabel(episode.number)} بایت‌کست: ${episode.title}`,
     description: episode.description,
     path: episode.url,
-    image: episode.cover,
+    image: episode.artwork,
   });
   return {
     ...base,
@@ -100,7 +100,7 @@ export default async function EpisodePage({
           episodeNumber: episode.number,
           seasonNumber: episode.season,
           duration: isoDuration(episode.audio.duration),
-          image: episode.cover,
+          image: episode.artwork,
           audioUrl: episode.audioUrl,
           audioMime: episode.audio.mime,
           audioBytes: episode.audio.bytes,

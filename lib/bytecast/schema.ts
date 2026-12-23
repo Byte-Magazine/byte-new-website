@@ -31,8 +31,13 @@ export const episodeRecordSchema = z
       /** Seconds, so the UI is right before the file's metadata loads. */
       duration: z.number().positive(),
     }),
-    /** Site-relative square cover (one JPEG: site, podcast apps and link previews). */
-    cover: z.string().min(1),
+    /** Site-relative square cover shown on the site (cards, player, media session): WebP. */
+    cover: z.string().regex(/\.webp$/, "cover must be a .webp file"),
+    /**
+     * The same cover as JPEG, for everything read outside the site: the RSS
+     * feed (Apple Podcasts accepts only JPEG/PNG), link previews and JSON-LD.
+     */
+    artwork: z.string().regex(/\.jpe?g$/, "artwork must be a .jpg file"),
     /** Author ids: name, title, photo and profile page all come from content/data/authors.ts. */
     hostId: z.string().min(1),
     guestId: z.string().min(1),

@@ -120,7 +120,7 @@ export function EpisodePlayer({ episode }: { episode: PlayerEpisode }) {
     artist: episode.guest.name,
     album: `بایت‌کست · ${episode.seasonTitle}`,
     artwork: useMemo(
-      () => [{ src: episode.cover, sizes: "1400x1400", type: "image/jpeg" }],
+      () => [{ src: episode.cover, sizes: "1400x1400", type: "image/webp" }],
       [episode.cover],
     ),
     playing: state.playing,

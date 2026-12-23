@@ -12,7 +12,7 @@ export function GET() {
     description: SHOW.description,
     link: pageUrl("/bytecast"),
     selfUrl: absoluteUrl("/bytecast/feed.xml"),
-    image: absoluteUrl(getLatestEpisode()?.cover ?? ""),
+    image: absoluteUrl(getLatestEpisode()?.artwork ?? ""),
     author: SITE.name,
     email: SITE.email,
     language: SHOW.language,
@@ -27,7 +27,7 @@ export function GET() {
       audioUrl: episode.audioUrl,
       audioBytes: episode.audio.bytes,
       audioMime: episode.audio.mime,
-      image: absoluteUrl(episode.cover),
+      image: absoluteUrl(episode.artwork),
       guid: `bytecast-${episode.slug}`,
     })),
   });

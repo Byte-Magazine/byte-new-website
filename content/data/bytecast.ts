@@ -5,7 +5,7 @@ export const SHOW = {
   name: "بایت‌کست",
   latinName: "ByteCast",
   description:
-    "بایت‌کست، پادکست نشریه‌ی علمی فرهنگی بایت؛ گفت‌وگو با اساتید دانشکده‌ی مهندسی کامپیوتر دانشگاه صنعتی شریف دربارهٔ مسیر پژوهش، آموزش، صنعت و تجربهٔ دانشجویی",
+    "بایت‌کست، پادکست نشریه‌ی علمی فرهنگی بایت؛ گفت‌وگو با استادهای دانشکده‌ی مهندسی کامپیوتر دانشگاه صنعتی شریف دربارهٔ مسیر پژوهش، آموزش، صنعت و تجربهٔ دانشجویی",
   language: "fa",
 } as const;
 
@@ -13,7 +13,7 @@ export const SEASONS = [
   {
     number: 1,
     title: "فصل اول",
-    tagline: "گفت‌وگو با اساتید دانشکده‌ی مهندسی کامپیوتر",
+    tagline: "گفت‌وگو با استادهای دانشکده‌ی مهندسی کامپیوتر",
   },
 ] as const;
 
@@ -41,7 +41,8 @@ export const EPISODES: EpisodeRecord[] = [
       bytes: 15667337,
       duration: 1300.38,
     },
-    cover: "/img/bytecast/s01e01-cover.jpg",
+    cover: "/img/bytecast/s01e01-cover.webp",
+    artwork: "/img/bytecast/s01e01-cover.jpg",
     hostId: "nilaKeshavarz",
     guestId: "ShahinHessabi",
     voiceOffset: 10,
@@ -119,7 +120,8 @@ export const EPISODES: EpisodeRecord[] = [
       bytes: 28949776,
       duration: 2407.31,
     },
-    cover: "/img/bytecast/s01e02-cover.jpg",
+    cover: "/img/bytecast/s01e02-cover.webp",
+    artwork: "/img/bytecast/s01e02-cover.jpg",
     hostId: "AmirHosseinSouri",
     guestId: "MaryamRamezani",
     voiceOffset: 10,
@@ -247,7 +249,8 @@ export const EPISODES: EpisodeRecord[] = [
       bytes: 28209491,
       duration: 2345.46,
     },
-    cover: "/img/bytecast/s01e03-cover.jpg",
+    cover: "/img/bytecast/s01e03-cover.webp",
+    artwork: "/img/bytecast/s01e03-cover.jpg",
     hostId: "ErfanTeymouri",
     guestId: "HosseinAsadi",
     voiceOffset: 10,
@@ -360,7 +363,8 @@ export const EPISODES: EpisodeRecord[] = [
       bytes: 30399119,
       duration: 2528.0,
     },
-    cover: "/img/bytecast/s01e04-cover.jpg",
+    cover: "/img/bytecast/s01e04-cover.webp",
+    artwork: "/img/bytecast/s01e04-cover.jpg",
     hostId: "AmirHosseinSouri",
     guestId: "MohammadAliAbam",
     voiceOffset: 10,

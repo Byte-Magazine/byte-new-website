@@ -864,6 +864,16 @@ export const AUTHORS = [
       github: "https://github.com/mahdyarEn",
     },
   },
+  {
+    id: "ShayanSalehe",
+    name: "شایان صالحه",
+    title: "کارشناسی ۱۴۰۴",
+    image: "/img/authors/ShayanSalehe.jpg",
+    socials: {
+      linkedin: "https://www.linkedin.com/in/shayan-salehe-186648249/",
+      github: "https://github.com/shayan15sa",
+    },
+  },
 
   // اساتید همراه — role: "professor" keeps them out of the main grid and
   // homepage marquee; they get their own section on /authors instead.

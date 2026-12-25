@@ -222,9 +222,14 @@ Every note has a "learn this note with AI" menu under its title. There is no
 AI call of our own (the site is static); the menu hands the note to the
 student's own AI chat. Every item (ChatGPT, Claude, Gemini, Grok, Perplexity,
 DeepSeek) copies the full prompt, meaning the tutor instructions and the whole
-note, then opens that chat for the student to paste into. "Copy" does the same
-for any other AI. The prompt never goes in a chat's address: a whole Persian
-note is 12,000 to 60,000 characters once encoded for a link.
+note, then opens that chat. "Copy" does the same for any other AI.
+
+ChatGPT opens with the prompt already in its box, so the student only presses
+Send. A whole Persian note is 12,000 to 60,000 characters once encoded, too
+long for `?q=`, so the link puts it after `#` (`chatgpt.com/#?q=…`), which the
+browser never sends to the server. The copied text is the backup if ChatGPT
+opens empty. The other chats take no prompt from their address, so students
+paste there. DeepSeek has no such link at all, only through add-ons.
 
 The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
 and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt

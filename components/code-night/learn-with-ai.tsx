@@ -18,12 +18,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { AI_CHATS, type AiChat } from "@/lib/code-night/ai";
+import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
 
 /**
  * "Learn this note with AI": copies the tutor prompt and the whole note (see
- * lib/code-night/ai.ts), then opens the student's chosen AI chat to paste it
- * into, or just copies it for any other AI.
+ * lib/code-night/ai.ts) and opens the student's chosen AI chat, already
+ * filled where the chat allows it (ChatGPT), or just copies it for any other
+ * AI.
  */
 export function LearnWithAi({
   prompt,
@@ -55,10 +56,14 @@ export function LearnWithAi({
   };
 
   const open = (chat: AiChat) => {
+    // The copy is the backup for a chat that fills its own box, in case it
+    // ever opens empty.
     copy(
-      `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
+      chat.prefill
+        ? `متن در ${chat.name} آماده‌ست؛ فقط بفرست. اگه خالی بود، paste کن (Ctrl+V).`
+        : `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
     );
-    window.open(chat.href, "_blank", "noopener,noreferrer");
+    window.open(chatLink(chat, prompt), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -89,7 +94,8 @@ export function LearnWithAi({
         >
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2.5 pt-2 pb-2.5 leading-6">
-              متن یادداشت کپی می‌شه و گفت‌وگوی تازه باز می‌شه؛ فقط paste کن.
+              ChatGPT با متن آماده باز می‌شه؛ بقیه رو کافیه paste کنی، چون متن
+              کپی می‌شه.
             </DropdownMenuLabel>
             {AI_CHATS.map((chat) => (
               <DropdownMenuItem
@@ -106,6 +112,11 @@ export function LearnWithAi({
                 <span dir="ltr" className="font-medium">
                   {chat.name}
                 </span>
+                {chat.prefill ? (
+                  <span className="rounded-full bg-issue/12 px-2 py-0.5 text-[0.7rem] font-semibold text-issue">
+                    بدون paste
+                  </span>
+                ) : null}
                 <ArrowUpLeft className="ms-auto text-muted-foreground" />
               </DropdownMenuItem>
             ))}

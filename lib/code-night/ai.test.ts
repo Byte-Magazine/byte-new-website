@@ -6,6 +6,7 @@ import { getCodeNight } from "@/lib/content";
 import {
   AI_BOX_LABELS,
   AI_CHATS,
+  chatLink,
   fullPrompt,
   noteToPlainText,
   type AiNote,
@@ -116,6 +117,26 @@ describe("AI_CHATS", () => {
     ]);
     for (const chat of AI_CHATS) {
       expect(new URL(chat.href).protocol).toBe("https:");
+    }
+  });
+});
+
+describe("chatLink", () => {
+  const prompt = "معلم باش.\n# سلام دنیا\n#include <stdio.h> & 100%";
+
+  it("puts the whole prompt in ChatGPT's fragment, never its query", () => {
+    const chatgpt = AI_CHATS.find((chat) => chat.id === "chatgpt")!;
+    const link = new URL(chatLink(chatgpt, prompt));
+    expect(link.origin + link.pathname).toBe("https://chatgpt.com/");
+    expect(link.search).toBe("");
+    expect(link.hash.startsWith("#?q=")).toBe(true);
+    expect(decodeURIComponent(link.hash.slice("#?q=".length))).toBe(prompt);
+  });
+
+  it("opens the other chats empty, for pasting", () => {
+    for (const chat of AI_CHATS.filter((item) => item.id !== "chatgpt")) {
+      expect(chat.prefill).toBeUndefined();
+      expect(chatLink(chat, prompt)).toBe(chat.href);
     }
   });
 });

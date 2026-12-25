@@ -4,10 +4,14 @@
  *
  * The site is a static export, so there is no AI call of our own. Every item
  * in the note page's menu copies the full prompt (the tutor instructions and
- * the whole note) and opens the chosen chat for the student to paste into.
- * The prompt does not go in the chat's address: a whole Persian note is
- * 12,000 to 60,000 characters once encoded for a link, far past what chat
- * sites accept.
+ * the whole note) and opens the chosen chat.
+ *
+ * ChatGPT also gets the prompt in its address, so its box opens filled and
+ * the student only presses Send. A whole Persian note is 12,000 to 60,000
+ * characters once encoded, too long for a query string (`?q=`), so it goes in
+ * the fragment (`#?q=`), which the browser never sends to the server; the
+ * copied text is the backup if ChatGPT ever opens empty. The other chats take
+ * no prompt from their address, so their students paste.
  *
  * Everything here is pure string work, safe on the server and the client.
  */
@@ -160,14 +164,27 @@ export interface AiChat {
   name: string;
   /** Where a new chat starts, for the student to paste into. */
   href: string;
+  /** The chat's address with the prompt already in its box, where it takes one. */
+  prefill?: (prompt: string) => string;
 }
 
-/** The chats in the menu, each opened empty for the student to paste. */
+/** The chats in the menu. Only ChatGPT fills its box from the address. */
 export const AI_CHATS: readonly AiChat[] = [
-  { id: "chatgpt", name: "ChatGPT", href: "https://chatgpt.com/" },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    href: "https://chatgpt.com/",
+    prefill: (prompt) =>
+      `https://chatgpt.com/#?q=${encodeURIComponent(prompt)}`,
+  },
   { id: "claude", name: "Claude", href: "https://claude.ai/new" },
   { id: "gemini", name: "Gemini", href: "https://gemini.google.com/app" },
   { id: "grok", name: "Grok", href: "https://grok.com/" },
   { id: "perplexity", name: "Perplexity", href: "https://www.perplexity.ai/" },
   { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
 ];
+
+/** Where a chat item opens: filled with the prompt where the chat allows it. */
+export function chatLink(chat: AiChat, prompt: string): string {
+  return chat.prefill ? chat.prefill(prompt) : chat.href;
+}

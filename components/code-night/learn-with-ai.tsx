@@ -23,7 +23,7 @@ import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
 
 /** The pop-ups' frame: the site's font at reading size, round and soft. */
 const POPUP =
-  "gap-0 overflow-hidden rounded-3xl border border-border/60 p-0 font-sans text-sm shadow-[0_24px_64px_-24px_rgb(0_0_0/0.55)] ring-0 sm:max-w-md";
+  "gap-0 overflow-hidden rounded-3xl border border-border/60 p-0 font-sans text-sm shadow-[0_24px_64px_-24px_rgb(0_0_0/0.55)] ring-0 sm:max-w-md [&_[data-slot=dialog-close]]:cursor-pointer";
 
 /**
  * A menu row. The shared menu item turns everything inside it the accent's
@@ -224,7 +224,7 @@ export function LearnWithAi({
               <button
                 type="button"
                 onClick={agree}
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] text-base font-bold text-background shadow-[0_8px_24px_-10px_var(--cn-lavender)] transition-[filter,translate] hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
+                className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] text-base font-bold text-background shadow-[0_8px_24px_-10px_var(--cn-lavender)] transition-[filter,translate] hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
               >
                 موافقم
                 {stuck ? null : (
@@ -236,7 +236,7 @@ export function LearnWithAi({
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="h-12 flex-1 rounded-full border border-border bg-background/60 text-base font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue"
+                className="h-12 flex-1 cursor-pointer rounded-full border border-border bg-background/60 text-base font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue"
               >
                 مخالفم
               </button>

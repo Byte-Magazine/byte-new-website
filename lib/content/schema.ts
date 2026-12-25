@@ -111,11 +111,18 @@ export const codeNightFrontmatterSchema = z.object({
   order: z.number().int().nonnegative().default(0),
   /** Part title from content/data/code-night.ts; empty for the intro. */
   section: z.string().default(""),
+  /**
+   * Extra instructions for the AI tutor on this note only, added after the
+   * shared tutor prompt in content/data/code-night.ts (e.g. what to stress).
+   */
+  aiPrompt: z.string().default(""),
 });
 
 export const codeNightMetaSchema = z.object({
   title: z.string().min(1),
   description: z.string().default(""),
+  /** Shared instructions for "learn this note with AI"; see lib/code-night/ai.ts. */
+  aiTutor: z.string().min(1),
   /** Parts, in filter order. Notes name theirs in frontmatter `section`. */
   sections: z.array(
     z.object({
@@ -239,6 +246,8 @@ export interface CodeNightNote {
   title: string;
   description: string;
   body: string;
+  /** Per-note AI tutor instructions from frontmatter; may be empty. */
+  aiPrompt: string;
   readingTime: number;
   authors: Author[];
 }
@@ -246,6 +255,7 @@ export interface CodeNightNote {
 export interface CodeNight {
   title: string;
   description: string;
+  aiTutor: string;
   url: string;
   sections: CodeNightSection[];
   notes: CodeNightNote[];

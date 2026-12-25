@@ -232,6 +232,7 @@ function buildGraph(): ContentGraph {
       title: raw.frontmatter.title,
       description: raw.frontmatter.description,
       body: raw.body,
+      aiPrompt: raw.frontmatter.aiPrompt,
       readingTime: readingTimeMinutes(raw.body),
       authors: resolveAuthors(raw.frontmatter.authors),
     }));

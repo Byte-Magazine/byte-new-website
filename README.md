@@ -187,6 +187,7 @@ description: One-line summary
 authors: [AuthorId] # optional
 order: 3 # release order; the intro is 0 and shows as note 00
 section: مبانی # a part listed in content/data/code-night.ts; omit for the intro
+aiPrompt: روی printf تاکید کن # optional; extra instructions for the AI tutor
 ---
 ```
 
@@ -214,6 +215,30 @@ the same list, in `components/code-night/boxes.tsx`:
 
 Colours are defined once in `lib/code-night/palette.ts`; the Code Night layout
 applies them page-wide, and code blocks use the series' own Shiki theme.
+
+#### Learn a note with AI
+
+Every note has a "learn this note with AI" menu under its title. There is no
+AI call of our own (the site is static); the menu hands the note to the
+student's own AI chat, in this order: ChatGPT (tagged as recommended), Gemini,
+Claude, DeepSeek, Grok, Perplexity, then "copy" for any other AI.
+
+- **ChatGPT** opens straight away with the tutor prompt and the whole note in
+  its box, so the student only presses Send. A whole Persian note is 12,000 to
+  60,000 characters once encoded, too long for `?q=`, so the link puts it
+  after `#` (`chatgpt.com/#?q=…`), which the browser never sends to the
+  server.
+- **The others** take no prompt from their address. Choosing one shows a
+  pop-up that says to paste; "agree" copies the prompt and opens the chat, and
+  runs by itself after 15 seconds unless the student presses "disagree".
+  Without a click, browsers may refuse to copy (the pop-up then stays and asks
+  for a press) and usually refuse a new tab (the chat then opens in the same
+  tab).
+
+The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
+and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt
+and the MDX-to-text conversion live in `lib/code-night/ai.ts`; a new box in
+`components/code-night/boxes.tsx` needs a label there too (a test checks this).
 
 ### New issue checklist
 

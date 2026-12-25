@@ -30,6 +30,8 @@ export interface DocPageProps {
   sidebarLabel: string;
   /** Line above the title (series part, note number). */
   eyebrow?: ReactNode;
+  /** Controls under the title and authors, such as Code Night's AI menu. */
+  actions?: ReactNode;
   prev?: DocLink;
   next?: DocLink;
   pager: { prev: string; next: string; ariaLabel: string };
@@ -53,6 +55,7 @@ export function DocPage({
   sidebar,
   sidebarLabel,
   eyebrow,
+  actions,
   prev,
   next,
   pager,
@@ -138,6 +141,7 @@ export function DocPage({
                 <AuthorList authors={doc.authors} />
               </div>
             ) : null}
+            {actions ? <div className="mt-6">{actions}</div> : null}
           </header>
 
           {/* Both rails collapse into disclosures on small screens. */}

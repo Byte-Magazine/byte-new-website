@@ -187,6 +187,7 @@ description: One-line summary
 authors: [AuthorId] # optional
 order: 3 # release order; the intro is 0 and shows as note 00
 section: مبانی # a part listed in content/data/code-night.ts; omit for the intro
+aiPrompt: روی printf تاکید کن # optional; extra instructions for the AI tutor
 ---
 ```
 
@@ -214,6 +215,21 @@ the same list, in `components/code-night/boxes.tsx`:
 
 Colours are defined once in `lib/code-night/palette.ts`; the Code Night layout
 applies them page-wide, and code blocks use the series' own Shiki theme.
+
+#### Learn a note with AI
+
+Every note has a "learn this note with AI" menu under its title. There is no
+AI call of our own (the site is static); the menu hands the note to the
+student's own AI chat. Every item (ChatGPT, Claude, Gemini, Grok, Perplexity,
+DeepSeek) copies the full prompt, meaning the tutor instructions and the whole
+note, then opens that chat for the student to paste into. "Copy" does the same
+for any other AI. The prompt never goes in a chat's address: a whole Persian
+note is 12,000 to 60,000 characters once encoded for a link.
+
+The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
+and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt
+and the MDX-to-text conversion live in `lib/code-night/ai.ts`; a new box in
+`components/code-night/boxes.tsx` needs a label there too (a test checks this).
 
 ### New issue checklist
 

@@ -224,14 +224,18 @@ student's own AI chat. Every item (ChatGPT, Claude, Gemini, Grok, Perplexity,
 DeepSeek) copies the full prompt, meaning the tutor instructions and the whole
 note, then opens that chat. "Copy" does the same for any other AI.
 
-ChatGPT, Grok and Perplexity open with the prompt already in their box, so the
-student only presses Send. A whole Persian note is 12,000 to 60,000 characters
-once encoded, too long for `?q=`, so a long prompt goes after `#`
-(`chatgpt.com/#?q=…`), which the browser never sends to the server. ChatGPT is
-known to read that; Grok and Perplexity are known to read `?q=` only, which
-short prompts still use. The copied text is the backup whenever a chat opens
-empty. Claude, Gemini and DeepSeek take no prompt from their address, so
-students paste there.
+Some chats open with the prompt already in their box, so the student only
+presses Send. A whole Persian note is 12,000 to 60,000 characters once encoded:
+
+- **ChatGPT** reads the prompt after `#` (`chatgpt.com/#?q=…`), which the
+  browser never sends to the server, so it gets the whole note at any length.
+- **Grok, Perplexity** read only `?q=`, which servers refuse past a few
+  thousand characters (Grok shows "This page doesn't work"), and ignore `#`.
+  They get the whole prompt when its link fits in 8,000 characters, and
+  otherwise only the tutor instructions; the note is copied for the student
+  to paste as the next message.
+- **Claude, Gemini, DeepSeek** take no prompt from their address, so students
+  paste the copied prompt.
 
 The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
 and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt

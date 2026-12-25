@@ -18,7 +18,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
+import {
+  AI_CHATS,
+  chatLink,
+  type AiChat,
+  type AiPrompts,
+} from "@/lib/code-night/ai";
 
 /**
  * "Learn this note with AI": copies the tutor prompt and the whole note (see
@@ -26,12 +31,7 @@ import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
  * filled where the chat allows it (ChatGPT, Grok, Perplexity), or just
  * copies it for any other AI.
  */
-export function LearnWithAi({
-  prompt,
-}: {
-  /** Tutor instructions and the whole note, for pasting. */
-  prompt: string;
-}) {
+export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
   const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -44,26 +44,36 @@ export function LearnWithAi({
 
   // Started inside the click so the browser still counts it as the user's
   // action; a refusal falls back to a box the student can copy from.
-  const copy = (done: string) => {
+  const copy = (text: string, done: string) => {
     if (!navigator.clipboard?.writeText) {
       setManual(true);
       return;
     }
-    navigator.clipboard.writeText(prompt).then(
+    navigator.clipboard.writeText(text).then(
       () => announce(done),
       () => setManual(true),
     );
   };
 
   const open = (chat: AiChat) => {
-    // The copy is the backup for a chat that fills its own box, in case it
-    // ever opens empty.
-    copy(
-      chat.prefill
-        ? `متن در ${chat.name} آماده‌ست؛ فقط بفرست. اگه خالی بود، paste کن (Ctrl+V).`
-        : `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
-    );
-    window.open(chatLink(chat, prompt), "_blank", "noopener,noreferrer");
+    const { href, filled } = chatLink(chat, prompts);
+    // Copy whatever the chat doesn't already have: the note after a chat
+    // that took only the instructions, otherwise the whole prompt (the
+    // backup for a chat that fills its own box, in case it opens empty).
+    if (filled === "intro") {
+      copy(
+        prompts.note,
+        `دستورها در ${chat.name} آماده‌ست؛ بفرست، بعد متن یادداشت رو که کپی شده paste کن (Ctrl+V).`,
+      );
+    } else {
+      copy(
+        prompts.full,
+        filled === "full"
+          ? `متن در ${chat.name} آماده‌ست؛ فقط بفرست. اگه خالی بود، paste کن (Ctrl+V).`
+          : `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
+      );
+    }
+    window.open(href, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -119,7 +129,10 @@ export function LearnWithAi({
           <DropdownMenuSeparator className="my-1.5" />
           <DropdownMenuItem
             onClick={() =>
-              copy("متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.")
+              copy(
+                prompts.full,
+                "متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.",
+              )
             }
             className="rounded-xl px-2.5 py-2 text-sm"
           >
@@ -155,7 +168,7 @@ export function LearnWithAi({
           </DialogDescription>
           <textarea
             readOnly
-            value={prompt}
+            value={prompts.full}
             onFocus={(event) => event.currentTarget.select()}
             className="h-64 w-full resize-none border bg-muted/40 p-3 text-sm leading-7"
           />

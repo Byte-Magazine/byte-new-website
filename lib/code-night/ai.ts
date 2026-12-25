@@ -6,13 +6,18 @@
  * in the note page's menu copies the full prompt (the tutor instructions and
  * the whole note) and opens the chosen chat.
  *
- * ChatGPT, Grok and Perplexity also get the prompt in their address, so their
- * box opens filled and the student only presses Send. A whole Persian note is
- * 12,000 to 60,000 characters once encoded, so a long prompt goes after `#`
- * (`#?q=`), which the browser never sends to the server, instead of in the
- * query (`?q=`), which servers cut off. The copied text is the backup if a
- * chat opens empty. Claude, Gemini and DeepSeek take no prompt from their
- * address, so their students paste.
+ * Some chats also take a prompt from their address, so their box opens filled
+ * and the student only presses Send. A whole Persian note is 12,000 to 60,000
+ * characters once encoded:
+ *
+ * - ChatGPT reads it after `#` (`#?q=`), which the browser never sends to the
+ *   server, so it gets the whole note at any length.
+ * - Grok and Perplexity read only `?q=`, which servers refuse past a few
+ *   thousand characters (Grok shows "This page doesn't work"), and ignore
+ *   `#`. They get the whole prompt when it fits, and otherwise just the
+ *   tutor instructions, with the note copied for the student to paste next.
+ * - Claude, Gemini and DeepSeek take no prompt from their address; the
+ *   student pastes the copy.
  *
  * Everything here is pure string work, safe on the server and the client.
  */
@@ -160,40 +165,57 @@ export function fullPrompt(
   return `${instructions(tutor, note)}\n\n---\n\n${noteText(note, seriesTitle)}`;
 }
 
+/**
+ * Just the instructions, for a chat whose address can't hold the whole note:
+ * the student sends this, then pastes the note as the next message.
+ */
+export function introPrompt(note: AiNote, tutor: string): string {
+  return `${instructions(tutor, note)}\n\nمتن یادداشت «${note.title}» رو توی پیام بعدی می‌فرستم. تا اون موقع فقط بگو آماده‌ای.`;
+}
+
+/** The texts a note hands the menu. */
+export interface AiPrompts {
+  /** Instructions and the whole note. */
+  full: string;
+  /** Instructions only, for a chat that can't take the whole note. */
+  intro: string;
+  /** The note alone, to paste after `intro`. */
+  note: string;
+}
+
+export function aiPrompts(
+  note: AiNote,
+  tutor: string,
+  seriesTitle: string,
+): AiPrompts {
+  return {
+    full: fullPrompt(note, tutor, seriesTitle),
+    intro: introPrompt(note, tutor),
+    note: noteText(note, seriesTitle),
+  };
+}
+
 export interface AiChat {
   id: string;
   name: string;
   /** Where a new chat starts, for the student to paste into. */
   href: string;
-  /** The chat's address with the prompt already in its box, where it takes one. */
-  prefill?: (prompt: string) => string;
+  /**
+   * How the chat takes a prompt from its address: after `#` at any length
+   * (`fragment`), or in `?q=` up to MAX_QUERY_URL (`query`).
+   */
+  prefill?: { kind: "fragment" | "query"; base: string };
 }
 
-/**
- * Longest address that carries a prompt in its query (`?q=`). Longer prompts
- * go in the fragment, so no server ever sees an address it would refuse.
- */
+/** Longest address we send with a prompt in its query (`?q=`). */
 export const MAX_QUERY_URL = 8000;
 
-/** `base?q=prompt` when it is short enough, otherwise `base#?q=prompt`. */
-function queryOrFragment(base: string, prompt: string): string {
-  const encoded = encodeURIComponent(prompt);
-  const query = `${base}?q=${encoded}`;
-  return query.length <= MAX_QUERY_URL ? query : `${base}#?q=${encoded}`;
-}
-
-/**
- * The chats in the menu. ChatGPT reads `#?q=` for any length. Grok and
- * Perplexity read `?q=`; whether they also read `#?q=` for long notes is not
- * known, and if not they open empty and the student pastes the copy.
- */
 export const AI_CHATS: readonly AiChat[] = [
   {
     id: "chatgpt",
     name: "ChatGPT",
     href: "https://chatgpt.com/",
-    prefill: (prompt) =>
-      `https://chatgpt.com/#?q=${encodeURIComponent(prompt)}`,
+    prefill: { kind: "fragment", base: "https://chatgpt.com/#?q=" },
   },
   { id: "claude", name: "Claude", href: "https://claude.ai/new" },
   { id: "gemini", name: "Gemini", href: "https://gemini.google.com/app" },
@@ -201,18 +223,35 @@ export const AI_CHATS: readonly AiChat[] = [
     id: "grok",
     name: "Grok",
     href: "https://grok.com/",
-    prefill: (prompt) => queryOrFragment("https://grok.com/", prompt),
+    prefill: { kind: "query", base: "https://grok.com/?q=" },
   },
   {
     id: "perplexity",
     name: "Perplexity",
     href: "https://www.perplexity.ai/",
-    prefill: (prompt) => queryOrFragment("https://www.perplexity.ai/", prompt),
+    prefill: { kind: "query", base: "https://www.perplexity.ai/search/?q=" },
   },
   { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
 ];
 
-/** Where a chat item opens: filled with the prompt where the chat allows it. */
-export function chatLink(chat: AiChat, prompt: string): string {
-  return chat.prefill ? chat.prefill(prompt) : chat.href;
+export interface ChatOpen {
+  href: string;
+  /** What the chat opens with: the whole prompt, the instructions only, or nothing. */
+  filled: "full" | "intro" | "none";
+}
+
+/** Where a chat item opens, and how much of the prompt is already in its box. */
+export function chatLink(chat: AiChat, prompts: AiPrompts): ChatOpen {
+  const prefill = chat.prefill;
+  if (!prefill) return { href: chat.href, filled: "none" };
+
+  const link = (text: string) => prefill.base + encodeURIComponent(text);
+  if (prefill.kind === "fragment") {
+    return { href: link(prompts.full), filled: "full" };
+  }
+  for (const filled of ["full", "intro"] as const) {
+    const href = link(prompts[filled]);
+    if (href.length <= MAX_QUERY_URL) return { href, filled };
+  }
+  return { href: chat.href, filled: "none" };
 }

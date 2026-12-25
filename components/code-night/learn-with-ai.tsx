@@ -19,6 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { AI_LOGOS } from "@/components/code-night/ai-logos";
 import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
 
 /** The pop-ups' frame: the site's font at reading size, round and soft. */
@@ -32,6 +33,19 @@ const POPUP =
  */
 const MENU_ITEM =
   "cursor-pointer rounded-xl px-2.5 py-2 text-sm focus:bg-issue/10 focus:text-foreground not-data-[variant=destructive]:focus:**:text-issue";
+
+/** A chat's logo in a small rounded tile, tinted with its row on hover. */
+function ChatLogo({ id }: { id: string }) {
+  const Logo = AI_LOGOS[id];
+  return (
+    <span
+      aria-hidden
+      className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-foreground group-focus/dropdown-menu-item:bg-issue/15"
+    >
+      {Logo ? <Logo className="size-4" /> : null}
+    </span>
+  );
+}
 
 /** Seconds before "agree" runs by itself. */
 const AGREE_AFTER = 15;
@@ -168,12 +182,7 @@ export function LearnWithAi({
                 onClick={() => choose(chat)}
                 className={MENU_ITEM}
               >
-                <span
-                  aria-hidden
-                  className="grid size-7 place-items-center rounded-lg bg-issue/12 font-mono text-xs font-bold text-issue"
-                >
-                  {chat.name[0]}
-                </span>
+                <ChatLogo id={chat.id} />
                 <span dir="ltr" className="font-medium">
                   {chat.name}
                 </span>

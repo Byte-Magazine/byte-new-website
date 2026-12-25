@@ -23,8 +23,8 @@ import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
 /**
  * "Learn this note with AI": copies the tutor prompt and the whole note (see
  * lib/code-night/ai.ts) and opens the student's chosen AI chat, already
- * filled where the chat allows it (ChatGPT), or just copies it for any other
- * AI.
+ * filled where the chat allows it (ChatGPT, Grok, Perplexity), or just
+ * copies it for any other AI.
  */
 export function LearnWithAi({
   prompt,
@@ -112,11 +112,6 @@ export function LearnWithAi({
                 <span dir="ltr" className="font-medium">
                   {chat.name}
                 </span>
-                {chat.prefill ? (
-                  <span className="rounded-full bg-issue/12 px-2 py-0.5 text-[0.7rem] font-semibold text-issue">
-                    بدون paste
-                  </span>
-                ) : null}
                 <ArrowUpLeft className="ms-auto text-muted-foreground" />
               </DropdownMenuItem>
             ))}

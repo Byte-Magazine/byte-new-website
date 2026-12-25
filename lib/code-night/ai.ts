@@ -6,12 +6,13 @@
  * in the note page's menu copies the full prompt (the tutor instructions and
  * the whole note) and opens the chosen chat.
  *
- * ChatGPT also gets the prompt in its address, so its box opens filled and
- * the student only presses Send. A whole Persian note is 12,000 to 60,000
- * characters once encoded, too long for a query string (`?q=`), so it goes in
- * the fragment (`#?q=`), which the browser never sends to the server; the
- * copied text is the backup if ChatGPT ever opens empty. The other chats take
- * no prompt from their address, so their students paste.
+ * ChatGPT, Grok and Perplexity also get the prompt in their address, so their
+ * box opens filled and the student only presses Send. A whole Persian note is
+ * 12,000 to 60,000 characters once encoded, so a long prompt goes after `#`
+ * (`#?q=`), which the browser never sends to the server, instead of in the
+ * query (`?q=`), which servers cut off. The copied text is the backup if a
+ * chat opens empty. Claude, Gemini and DeepSeek take no prompt from their
+ * address, so their students paste.
  *
  * Everything here is pure string work, safe on the server and the client.
  */
@@ -168,7 +169,24 @@ export interface AiChat {
   prefill?: (prompt: string) => string;
 }
 
-/** The chats in the menu. Only ChatGPT fills its box from the address. */
+/**
+ * Longest address that carries a prompt in its query (`?q=`). Longer prompts
+ * go in the fragment, so no server ever sees an address it would refuse.
+ */
+export const MAX_QUERY_URL = 8000;
+
+/** `base?q=prompt` when it is short enough, otherwise `base#?q=prompt`. */
+function queryOrFragment(base: string, prompt: string): string {
+  const encoded = encodeURIComponent(prompt);
+  const query = `${base}?q=${encoded}`;
+  return query.length <= MAX_QUERY_URL ? query : `${base}#?q=${encoded}`;
+}
+
+/**
+ * The chats in the menu. ChatGPT reads `#?q=` for any length. Grok and
+ * Perplexity read `?q=`; whether they also read `#?q=` for long notes is not
+ * known, and if not they open empty and the student pastes the copy.
+ */
 export const AI_CHATS: readonly AiChat[] = [
   {
     id: "chatgpt",
@@ -179,8 +197,18 @@ export const AI_CHATS: readonly AiChat[] = [
   },
   { id: "claude", name: "Claude", href: "https://claude.ai/new" },
   { id: "gemini", name: "Gemini", href: "https://gemini.google.com/app" },
-  { id: "grok", name: "Grok", href: "https://grok.com/" },
-  { id: "perplexity", name: "Perplexity", href: "https://www.perplexity.ai/" },
+  {
+    id: "grok",
+    name: "Grok",
+    href: "https://grok.com/",
+    prefill: (prompt) => queryOrFragment("https://grok.com/", prompt),
+  },
+  {
+    id: "perplexity",
+    name: "Perplexity",
+    href: "https://www.perplexity.ai/",
+    prefill: (prompt) => queryOrFragment("https://www.perplexity.ai/", prompt),
+  },
   { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
 ];
 

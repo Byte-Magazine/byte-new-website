@@ -7,6 +7,7 @@ import {
   AI_BOX_LABELS,
   AI_CHATS,
   chatLink,
+  MAX_QUERY_URL,
   fullPrompt,
   noteToPlainText,
   type AiNote,
@@ -122,21 +123,39 @@ describe("AI_CHATS", () => {
 });
 
 describe("chatLink", () => {
+  const chat = (id: string) => AI_CHATS.find((item) => item.id === id)!;
   const prompt = "معلم باش.\n# سلام دنیا\n#include <stdio.h> & 100%";
 
   it("puts the whole prompt in ChatGPT's fragment, never its query", () => {
-    const chatgpt = AI_CHATS.find((chat) => chat.id === "chatgpt")!;
-    const link = new URL(chatLink(chatgpt, prompt));
+    const link = new URL(chatLink(chat("chatgpt"), prompt));
     expect(link.origin + link.pathname).toBe("https://chatgpt.com/");
     expect(link.search).toBe("");
     expect(link.hash.startsWith("#?q=")).toBe(true);
     expect(decodeURIComponent(link.hash.slice("#?q=".length))).toBe(prompt);
   });
 
-  it("opens the other chats empty, for pasting", () => {
-    for (const chat of AI_CHATS.filter((item) => item.id !== "chatgpt")) {
-      expect(chat.prefill).toBeUndefined();
-      expect(chatLink(chat, prompt)).toBe(chat.href);
+  it("puts a short prompt in the query for Grok and Perplexity", () => {
+    expect(chatLink(chat("grok"), "سلام")).toBe(
+      `https://grok.com/?q=${encodeURIComponent("سلام")}`,
+    );
+    expect(chatLink(chat("perplexity"), "سلام")).toBe(
+      `https://www.perplexity.ai/?q=${encodeURIComponent("سلام")}`,
+    );
+  });
+
+  it("moves a long prompt to the fragment for Grok and Perplexity", () => {
+    const long = "ی".repeat(MAX_QUERY_URL);
+    for (const id of ["grok", "perplexity"]) {
+      const link = new URL(chatLink(chat(id), long));
+      expect(link.search).toBe("");
+      expect(decodeURIComponent(link.hash.slice("#?q=".length))).toBe(long);
+    }
+  });
+
+  it("opens Claude, Gemini and DeepSeek empty, for pasting", () => {
+    for (const id of ["claude", "gemini", "deepseek"]) {
+      expect(chat(id).prefill).toBeUndefined();
+      expect(chatLink(chat(id), prompt)).toBe(chat(id).href);
     }
   });
 });

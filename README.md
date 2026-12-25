@@ -231,9 +231,14 @@ Claude, DeepSeek, Grok, Perplexity, then "copy" for any other AI.
 - **The others** take no prompt from their address. Choosing one shows a
   pop-up that says to paste; "agree" copies the prompt and opens the chat, and
   runs by itself after 15 seconds unless the student presses "disagree".
-  Without a click, browsers may refuse to copy (the pop-up then stays and asks
-  for a press) and usually refuse a new tab (the chat then opens in the same
-  tab).
+  Without a click, browsers may refuse to copy (the pop-up then stays and a
+  toast asks for a press) and usually refuse a new tab (the chat then opens in
+  the same tab).
+
+Status messages ("copied, paste it in …", "the browser refused the copy") are
+toasts from [sonner](https://sonner.emilkowal.ski), mounted once in
+`app/layout.tsx` through `components/ui/sonner.tsx`; call `toast()` from
+`sonner` anywhere on the site.
 
 The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
 and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt

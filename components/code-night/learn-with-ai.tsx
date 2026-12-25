@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpLeft, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpLeft, ChevronDown, Copy, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 
 import {
   Dialog,
@@ -54,23 +55,17 @@ export function LearnWithAi({
   /** Tutor instructions and the whole note. */
   prompt: string;
 }) {
-  const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
   const [pending, setPending] = useState<AiChat | null>(null);
   const [seconds, setSeconds] = useState(AGREE_AFTER);
   const [stuck, setStuck] = useState(false);
-  const noticeTimer = useRef<number | undefined>(undefined);
-
-  const announce = useCallback((message: string) => {
-    window.clearTimeout(noticeTimer.current);
-    setNotice(message);
-    noticeTimer.current = window.setTimeout(() => setNotice(""), 8000);
-  }, []);
 
   const copyOnly = () => {
     writeClipboard(prompt).then(
       () =>
-        announce("متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن."),
+        toast.success(
+          "متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.",
+        ),
       () => setManual(true),
     );
   };
@@ -92,7 +87,7 @@ export function LearnWithAi({
     if (!chat) return;
     setPending(null);
     writeClipboard(prompt).then(
-      () => announce(pasted(chat)),
+      () => toast.success(pasted(chat)),
       () => setManual(true),
     );
     window.open(chat.href, "_blank", "noopener,noreferrer");
@@ -114,18 +109,22 @@ export function LearnWithAi({
       () => {
         if (cancelled) return;
         setPending(null);
-        announce(pasted(chat));
+        toast.success(pasted(chat));
         const tab = window.open(chat.href, "_blank", "noopener,noreferrer");
         if (!tab) window.location.assign(chat.href);
       },
       () => {
-        if (!cancelled) setStuck(true);
+        if (cancelled) return;
+        setStuck(true);
+        toast.warning(
+          "مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.",
+        );
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [pending, seconds, stuck, prompt, announce]);
+  }, [pending, seconds, stuck, prompt]);
 
   return (
     <div data-iv="ignore" className="flex flex-wrap items-center gap-3">
@@ -197,18 +196,6 @@ export function LearnWithAi({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <p
-        aria-live="polite"
-        className="flex items-center gap-1.5 text-sm text-muted-foreground"
-      >
-        {notice ? (
-          <>
-            <Check className="size-4 text-issue" />
-            {notice}
-          </>
-        ) : null}
-      </p>
-
       <Dialog
         open={pending !== null}
         onOpenChange={(open) => {
@@ -230,14 +217,6 @@ export function LearnWithAi({
               کپی شده را در چت paste کنید و بر روی ارسال کلیک کنید. پس از این
               مرحله هوش مصنوعی آماده گفت و گوست.
             </DialogDescription>
-            {stuck ? (
-              <p
-                role="alert"
-                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm leading-7 text-destructive"
-              >
-                مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.
-              </p>
-            ) : null}
             <div className="flex gap-3">
               <button
                 type="button"

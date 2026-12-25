@@ -221,7 +221,7 @@ applies them page-wide, and code blocks use the series' own Shiki theme.
 Every note has a "learn this note with AI" menu under its title. There is no
 AI call of our own (the site is static); the menu hands the note to the
 student's own AI chat, in this order: ChatGPT (tagged as recommended), Gemini,
-Claude, DeepSeek, Grok, Perplexity, then "copy" for any other AI.
+Claude, DeepSeek, Grok, then "copy" for any other AI.
 
 - **ChatGPT** opens straight away with the tutor prompt and the whole note in
   its box, so the student only presses Send. A whole Persian note is 12,000 to
@@ -231,9 +231,14 @@ Claude, DeepSeek, Grok, Perplexity, then "copy" for any other AI.
 - **The others** take no prompt from their address. Choosing one shows a
   pop-up that says to paste; "agree" copies the prompt and opens the chat, and
   runs by itself after 15 seconds unless the student presses "disagree".
-  Without a click, browsers may refuse to copy (the pop-up then stays and asks
-  for a press) and usually refuse a new tab (the chat then opens in the same
-  tab).
+  Without a click, browsers may refuse to copy (the pop-up then stays and a
+  toast asks for a press) and usually refuse a new tab (the chat then opens in
+  the same tab).
+
+Status messages ("copied, paste it in …", "the browser refused the copy") are
+toasts from [sonner](https://sonner.emilkowal.ski), mounted once in
+`app/layout.tsx` through `components/ui/sonner.tsx`; call `toast()` from
+`sonner` anywhere on the site.
 
 The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
 and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt

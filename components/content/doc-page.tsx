@@ -30,7 +30,7 @@ export interface DocPageProps {
   sidebarLabel: string;
   /** Line above the title (series part, note number). */
   eyebrow?: ReactNode;
-  /** Controls under the title and authors, such as Code Night's AI menu. */
+  /** Controls on the byline's row, at its end, such as Code Night's AI menu. */
   actions?: ReactNode;
   prev?: DocLink;
   next?: DocLink;
@@ -136,12 +136,14 @@ export function DocPage({
                 {doc.description}
               </p>
             ) : null}
-            {doc.authors.length > 0 ? (
-              <div className="mt-6">
+            {doc.authors.length > 0 || actions ? (
+              // Byline at the start of the line, actions at its end (left in
+              // RTL); they wrap onto two lines when the row is too narrow.
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
                 <AuthorList authors={doc.authors} />
+                {actions ? <div className="ms-auto">{actions}</div> : null}
               </div>
             ) : null}
-            {actions ? <div className="mt-6">{actions}</div> : null}
           </header>
 
           {/* Both rails collapse into disclosures on small screens. */}

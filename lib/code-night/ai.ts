@@ -179,7 +179,6 @@ export const AI_CHATS: readonly AiChat[] = [
   { id: "claude", name: "Claude", href: "https://claude.ai/new" },
   { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
   { id: "grok", name: "Grok", href: "https://grok.com/" },
-  { id: "perplexity", name: "Perplexity", href: "https://www.perplexity.ai/" },
 ];
 
 /** Where a chat item opens: filled with the prompt where the chat allows it. */

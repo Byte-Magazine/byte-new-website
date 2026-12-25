@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpLeft, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpLeft, ChevronDown, Copy, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 
 import {
   Dialog,
@@ -22,7 +23,15 @@ import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
 
 /** The pop-ups' frame: the site's font at reading size, round and soft. */
 const POPUP =
-  "gap-0 overflow-hidden rounded-3xl border border-border/60 p-0 font-sans text-sm shadow-[0_24px_64px_-24px_rgb(0_0_0/0.55)] ring-0 sm:max-w-md";
+  "gap-0 overflow-hidden rounded-3xl border border-border/60 p-0 font-sans text-sm shadow-[0_24px_64px_-24px_rgb(0_0_0/0.55)] ring-0 sm:max-w-md [&_[data-slot=dialog-close]]:cursor-pointer";
+
+/**
+ * A menu row. The shared menu item turns everything inside it the accent's
+ * text colour on hover, which washed out the badges and the copy icon; here a
+ * row tints to the series colour instead, badges and icons included.
+ */
+const MENU_ITEM =
+  "cursor-pointer rounded-xl px-2.5 py-2 text-sm focus:bg-issue/10 focus:text-foreground not-data-[variant=destructive]:focus:**:text-issue";
 
 /** Seconds before "agree" runs by itself. */
 const AGREE_AFTER = 15;
@@ -54,23 +63,17 @@ export function LearnWithAi({
   /** Tutor instructions and the whole note. */
   prompt: string;
 }) {
-  const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
   const [pending, setPending] = useState<AiChat | null>(null);
   const [seconds, setSeconds] = useState(AGREE_AFTER);
   const [stuck, setStuck] = useState(false);
-  const noticeTimer = useRef<number | undefined>(undefined);
-
-  const announce = useCallback((message: string) => {
-    window.clearTimeout(noticeTimer.current);
-    setNotice(message);
-    noticeTimer.current = window.setTimeout(() => setNotice(""), 8000);
-  }, []);
 
   const copyOnly = () => {
     writeClipboard(prompt).then(
       () =>
-        announce("متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن."),
+        toast.success(
+          "متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.",
+        ),
       () => setManual(true),
     );
   };
@@ -92,7 +95,7 @@ export function LearnWithAi({
     if (!chat) return;
     setPending(null);
     writeClipboard(prompt).then(
-      () => announce(pasted(chat)),
+      () => toast.success(pasted(chat)),
       () => setManual(true),
     );
     window.open(chat.href, "_blank", "noopener,noreferrer");
@@ -114,18 +117,22 @@ export function LearnWithAi({
       () => {
         if (cancelled) return;
         setPending(null);
-        announce(pasted(chat));
+        toast.success(pasted(chat));
         const tab = window.open(chat.href, "_blank", "noopener,noreferrer");
         if (!tab) window.location.assign(chat.href);
       },
       () => {
-        if (!cancelled) setStuck(true);
+        if (cancelled) return;
+        setStuck(true);
+        toast.warning(
+          "مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.",
+        );
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [pending, seconds, stuck, prompt, announce]);
+  }, [pending, seconds, stuck, prompt]);
 
   return (
     <div data-iv="ignore" className="flex flex-wrap items-center gap-3">
@@ -134,15 +141,13 @@ export function LearnWithAi({
           render={
             <button
               type="button"
-              className="group rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] p-px shadow-[0_6px_24px_-10px_var(--cn-lavender)] transition-[box-shadow,translate] duration-200 hover:-translate-y-px hover:shadow-[0_10px_32px_-10px_var(--cn-lavender)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
+              className="group cursor-pointer rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] p-px shadow-[0_0_22px_-6px_var(--cn-lavender)] transition-[box-shadow,translate] duration-200 hover:-translate-y-px hover:shadow-[0_0_30px_-4px_var(--cn-lavender)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
             >
               <span className="flex items-center gap-3 rounded-full bg-background py-1.5 ps-1.5 pe-4 transition-colors group-hover:bg-background/85">
                 <span className="grid size-8 place-items-center rounded-full bg-[linear-gradient(135deg,var(--cn-lavender),var(--cn-gold))] text-background">
                   <Sparkles className="size-4" />
                 </span>
-                <span className="text-sm font-bold">
-                  یادگیری این یادداشت با هوش مصنوعی
-                </span>
+                <span className="text-sm font-bold">یادگیری با AI</span>
                 <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-aria-expanded:rotate-180" />
               </span>
             </button>
@@ -151,7 +156,7 @@ export function LearnWithAi({
         <DropdownMenuContent
           align="start"
           sideOffset={8}
-          className="w-auto min-w-72 rounded-2xl p-1.5 shadow-lg"
+          className="w-auto min-w-72 rounded-2xl p-1.5 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2.5 pt-2 pb-2.5 leading-6">
@@ -161,7 +166,7 @@ export function LearnWithAi({
               <DropdownMenuItem
                 key={chat.id}
                 onClick={() => choose(chat)}
-                className="rounded-xl px-2.5 py-2 text-sm"
+                className={MENU_ITEM}
               >
                 <span
                   aria-hidden
@@ -182,13 +187,10 @@ export function LearnWithAi({
             ))}
           </DropdownMenuGroup>
           <DropdownMenuSeparator className="my-1.5" />
-          <DropdownMenuItem
-            onClick={copyOnly}
-            className="rounded-xl px-2.5 py-2 text-sm"
-          >
+          <DropdownMenuItem onClick={copyOnly} className={MENU_ITEM}>
             <span
               aria-hidden
-              className="grid size-7 place-items-center rounded-lg bg-muted text-muted-foreground"
+              className="grid size-7 place-items-center rounded-lg bg-muted text-muted-foreground group-focus/dropdown-menu-item:bg-issue/15"
             >
               <Copy className="size-3.5" />
             </span>
@@ -196,18 +198,6 @@ export function LearnWithAi({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <p
-        aria-live="polite"
-        className="flex items-center gap-1.5 text-sm text-muted-foreground"
-      >
-        {notice ? (
-          <>
-            <Check className="size-4 text-issue" />
-            {notice}
-          </>
-        ) : null}
-      </p>
 
       <Dialog
         open={pending !== null}
@@ -230,19 +220,11 @@ export function LearnWithAi({
               کپی شده را در چت paste کنید و بر روی ارسال کلیک کنید. پس از این
               مرحله هوش مصنوعی آماده گفت و گوست.
             </DialogDescription>
-            {stuck ? (
-              <p
-                role="alert"
-                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm leading-7 text-destructive"
-              >
-                مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.
-              </p>
-            ) : null}
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={agree}
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] text-base font-bold text-background shadow-[0_8px_24px_-10px_var(--cn-lavender)] transition-[filter,translate] hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
+                className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] text-base font-bold text-background shadow-[0_8px_24px_-10px_var(--cn-lavender)] transition-[filter,translate] hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
               >
                 موافقم
                 {stuck ? null : (
@@ -254,7 +236,7 @@ export function LearnWithAi({
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="h-12 flex-1 rounded-full border border-border bg-background/60 text-base font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue"
+                className="h-12 flex-1 cursor-pointer rounded-full border border-border bg-background/60 text-base font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue"
               >
                 مخالفم
               </button>

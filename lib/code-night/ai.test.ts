@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { AI_LOGOS } from "@/components/code-night/ai-logos";
 import { codeNightMdxComponents } from "@/components/code-night/boxes";
 import { getCodeNight } from "@/lib/content";
 
@@ -116,6 +117,7 @@ describe("AI_CHATS", () => {
     ]);
     for (const chat of AI_CHATS) {
       expect(new URL(chat.href).protocol).toBe("https:");
+      expect(AI_LOGOS[chat.id], `${chat.id} has a logo`).toBeDefined();
     }
   });
 });

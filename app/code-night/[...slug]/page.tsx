@@ -5,7 +5,7 @@ import { codeNightMdxComponents } from "@/components/code-night/boxes";
 import { LearnWithAi } from "@/components/code-night/learn-with-ai";
 import { adjacent, DocPage } from "@/components/content/doc-page";
 import { DocSidebar } from "@/components/content/doc-sidebar";
-import { aiPrompts } from "@/lib/code-night/ai";
+import { fullPrompt } from "@/lib/code-night/ai";
 import { codeNightShikiTheme } from "@/lib/code-night/shiki-theme";
 import { getCodeNight, getCodeNightNote } from "@/lib/content";
 import { metaDescription } from "@/lib/description";
@@ -65,7 +65,7 @@ export default async function CodeNightNotePage({
       }
       actions={
         <LearnWithAi
-          prompts={aiPrompts(note, codeNight.aiTutor, codeNight.title)}
+          prompt={fullPrompt(note, codeNight.aiTutor, codeNight.title)}
         />
       }
       sidebarLabel={`یادداشت‌های ${codeNight.title}`}

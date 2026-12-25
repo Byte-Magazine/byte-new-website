@@ -6,13 +6,10 @@ import { getCodeNight } from "@/lib/content";
 import {
   AI_BOX_LABELS,
   AI_CHATS,
-  aiPrompts,
   chatLink,
-  MAX_QUERY_URL,
   fullPrompt,
   noteToPlainText,
   type AiNote,
-  type AiPrompts,
 } from "./ai";
 
 const note = (overrides: Partial<AiNote> = {}): AiNote => ({
@@ -112,11 +109,11 @@ describe("AI_CHATS", () => {
   it("opens each chat at its own https address", () => {
     expect(AI_CHATS.map((chat) => chat.name)).toEqual([
       "ChatGPT",
-      "Claude",
       "Gemini",
+      "Claude",
+      "DeepSeek",
       "Grok",
       "Perplexity",
-      "DeepSeek",
     ]);
     for (const chat of AI_CHATS) {
       expect(new URL(chat.href).protocol).toBe("https:");
@@ -126,65 +123,21 @@ describe("AI_CHATS", () => {
 
 describe("chatLink", () => {
   const chat = (id: string) => AI_CHATS.find((item) => item.id === id)!;
-  const prompts = (full: string): AiPrompts => ({
-    full,
-    intro: "معلم باش. متن رو بعداً می‌فرستم.",
-    note: "# سلام دنیا",
-  });
-  const short = prompts("معلم باش.\n# سلام دنیا\n#include <stdio.h> & 100%");
-  const long = prompts("ی".repeat(MAX_QUERY_URL));
+  const prompt = "معلم باش.\n# سلام دنیا\n#include <stdio.h> & 100%";
 
   it("puts the whole prompt in ChatGPT's fragment, at any length", () => {
-    for (const p of [short, long]) {
-      const open = chatLink(chat("chatgpt"), p);
-      const link = new URL(open.href);
-      expect(open.filled).toBe("full");
+    for (const text of [prompt, "ی".repeat(20000)]) {
+      const link = new URL(chatLink(chat("chatgpt"), text));
       expect(link.origin + link.pathname).toBe("https://chatgpt.com/");
       expect(link.search).toBe("");
-      expect(decodeURIComponent(link.hash.slice("#?q=".length))).toBe(p.full);
+      expect(decodeURIComponent(link.hash.slice("#?q=".length))).toBe(text);
     }
   });
 
-  it("puts a short prompt whole in the query for Grok and Perplexity", () => {
-    expect(chatLink(chat("grok"), short)).toEqual({
-      href: `https://grok.com/?q=${encodeURIComponent(short.full)}`,
-      filled: "full",
-    });
-    expect(chatLink(chat("perplexity"), short).href).toBe(
-      `https://www.perplexity.ai/search/?q=${encodeURIComponent(short.full)}`,
-    );
-  });
-
-  it("sends only the instructions when the whole note won't fit", () => {
-    for (const id of ["grok", "perplexity"]) {
-      const open = chatLink(chat(id), long);
-      expect(open.filled).toBe("intro");
-      expect(open.href.length).toBeLessThanOrEqual(MAX_QUERY_URL);
-      expect(open.href).not.toContain("#");
-      expect(decodeURIComponent(new URL(open.href).search.slice(3))).toBe(
-        long.intro,
-      );
-    }
-  });
-
-  it("opens Claude, Gemini and DeepSeek empty, for pasting", () => {
-    for (const id of ["claude", "gemini", "deepseek"]) {
-      expect(chatLink(chat(id), short)).toEqual({
-        href: chat(id).href,
-        filled: "none",
-      });
-    }
-  });
-
-  it("fits every real note's Grok link, whole or as instructions", () => {
-    const codeNight = getCodeNight();
-    for (const item of codeNight.notes) {
-      const p = aiPrompts(item, codeNight.aiTutor, codeNight.title);
-      const open = chatLink(chat("grok"), p);
-      expect(open.filled).not.toBe("none");
-      expect(open.href.length).toBeLessThanOrEqual(MAX_QUERY_URL);
-      expect(p.full.endsWith(p.note)).toBe(true);
-      expect(p.intro).toContain(`«${item.title}»`);
+  it("opens every other chat empty, for pasting", () => {
+    for (const item of AI_CHATS.filter((other) => other.id !== "chatgpt")) {
+      expect(item.prefill).toBeUndefined();
+      expect(chatLink(item, prompt)).toBe(item.href);
     }
   });
 });

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpLeft, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -18,63 +19,110 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  AI_CHATS,
-  chatLink,
-  type AiChat,
-  type AiPrompts,
-} from "@/lib/code-night/ai";
+import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
+
+/** Seconds before "agree" runs by itself. */
+const AGREE_AFTER = 15;
+
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const faNumber = (value: number) =>
+  String(value).replace(/\d/g, (digit) => FA_DIGITS[Number(digit)]);
+
+const writeClipboard = (text: string): Promise<void> =>
+  navigator.clipboard?.writeText
+    ? navigator.clipboard.writeText(text)
+    : Promise.reject(new Error("no clipboard"));
+
+const pasted = (chat: AiChat) =>
+  `متن کپی شد؛ در ${chat.name} paste کن و ارسال رو بزن.`;
 
 /**
- * "Learn this note with AI": copies the tutor prompt and the whole note (see
- * lib/code-night/ai.ts) and opens the student's chosen AI chat, already
- * filled where the chat allows it (ChatGPT, Grok, Perplexity), or just
- * copies it for any other AI.
+ * "Learn this note with AI" (see lib/code-night/ai.ts).
+ *
+ * ChatGPT opens straight away with the tutor prompt and the whole note in its
+ * box. Every other chat first shows a pop-up that says to paste; "agree"
+ * copies the prompt and opens the chat, and runs by itself after
+ * AGREE_AFTER seconds unless the student presses "disagree". "Copy" copies
+ * the prompt for any other AI.
  */
-export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
+export function LearnWithAi({
+  prompt,
+}: {
+  /** Tutor instructions and the whole note. */
+  prompt: string;
+}) {
   const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
+  const [pending, setPending] = useState<AiChat | null>(null);
+  const [seconds, setSeconds] = useState(AGREE_AFTER);
+  const [stuck, setStuck] = useState(false);
+  const noticeTimer = useRef<number | undefined>(undefined);
 
-  const announce = (message: string) => {
-    window.clearTimeout(timer.current);
+  const announce = useCallback((message: string) => {
+    window.clearTimeout(noticeTimer.current);
     setNotice(message);
-    timer.current = window.setTimeout(() => setNotice(""), 8000);
-  };
+    noticeTimer.current = window.setTimeout(() => setNotice(""), 8000);
+  }, []);
 
-  // Started inside the click so the browser still counts it as the user's
-  // action; a refusal falls back to a box the student can copy from.
-  const copy = (text: string, done: string) => {
-    if (!navigator.clipboard?.writeText) {
-      setManual(true);
-      return;
-    }
-    navigator.clipboard.writeText(text).then(
-      () => announce(done),
+  const copyOnly = () => {
+    writeClipboard(prompt).then(
+      () =>
+        announce("متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن."),
       () => setManual(true),
     );
   };
 
-  const open = (chat: AiChat) => {
-    const { href, filled } = chatLink(chat, prompts);
-    // Copy whatever the chat doesn't already have: the note after a chat
-    // that took only the instructions, otherwise the whole prompt (the
-    // backup for a chat that fills its own box, in case it opens empty).
-    if (filled === "intro") {
-      copy(
-        prompts.note,
-        `دستورها در ${chat.name} آماده‌ست؛ بفرست، بعد متن یادداشت رو که کپی شده paste کن (Ctrl+V).`,
-      );
-    } else {
-      copy(
-        prompts.full,
-        filled === "full"
-          ? `متن در ${chat.name} آماده‌ست؛ فقط بفرست. اگه خالی بود، paste کن (Ctrl+V).`
-          : `متن یادداشت و دستورها کپی شد؛ در ${chat.name} paste کن (Ctrl+V) و بفرست.`,
-      );
+  const choose = (chat: AiChat) => {
+    if (chat.prefill) {
+      window.open(chatLink(chat, prompt), "_blank", "noopener,noreferrer");
+      return;
     }
-    window.open(href, "_blank", "noopener,noreferrer");
+    setStuck(false);
+    setSeconds(AGREE_AFTER);
+    setPending(chat);
   };
+
+  // A press of "agree": both start inside the click, so the browser lets the
+  // page copy and open a tab.
+  const agree = () => {
+    const chat = pending;
+    if (!chat) return;
+    setPending(null);
+    writeClipboard(prompt).then(
+      () => announce(pasted(chat)),
+      () => setManual(true),
+    );
+    window.open(chat.href, "_blank", "noopener,noreferrer");
+  };
+
+  // The countdown, then "agree" by itself. Without a click, browsers may
+  // refuse to copy (Safari, Firefox) and usually refuse a new tab. If the copy
+  // fails, the pop-up stays and asks for a press; if only the tab is refused,
+  // the chat opens in this tab instead.
+  useEffect(() => {
+    if (!pending || stuck) return;
+    if (seconds > 0) {
+      const tick = window.setTimeout(() => setSeconds((s) => s - 1), 1000);
+      return () => window.clearTimeout(tick);
+    }
+    const chat = pending;
+    let cancelled = false;
+    writeClipboard(prompt).then(
+      () => {
+        if (cancelled) return;
+        setPending(null);
+        announce(pasted(chat));
+        const tab = window.open(chat.href, "_blank", "noopener,noreferrer");
+        if (!tab) window.location.assign(chat.href);
+      },
+      () => {
+        if (!cancelled) setStuck(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [pending, seconds, stuck, prompt, announce]);
 
   return (
     <div data-iv="ignore" className="flex flex-wrap items-center gap-3">
@@ -104,13 +152,12 @@ export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
         >
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2.5 pt-2 pb-2.5 leading-6">
-              ChatGPT با متن آماده باز می‌شه؛ بقیه رو کافیه paste کنی، چون متن
-              کپی می‌شه.
+              با کدوم هوش مصنوعی می‌خوای این یادداشت رو یاد بگیری؟
             </DropdownMenuLabel>
             {AI_CHATS.map((chat) => (
               <DropdownMenuItem
                 key={chat.id}
-                onClick={() => open(chat)}
+                onClick={() => choose(chat)}
                 className="rounded-xl px-2.5 py-2 text-sm"
               >
                 <span
@@ -122,18 +169,18 @@ export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
                 <span dir="ltr" className="font-medium">
                   {chat.name}
                 </span>
+                {chat.prefill ? (
+                  <span className="rounded-full bg-issue/12 px-2 py-0.5 text-[0.7rem] font-semibold text-issue">
+                    پیشنهادی
+                  </span>
+                ) : null}
                 <ArrowUpLeft className="ms-auto text-muted-foreground" />
               </DropdownMenuItem>
             ))}
           </DropdownMenuGroup>
           <DropdownMenuSeparator className="my-1.5" />
           <DropdownMenuItem
-            onClick={() =>
-              copy(
-                prompts.full,
-                "متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.",
-              )
-            }
+            onClick={copyOnly}
             className="rounded-xl px-2.5 py-2 text-sm"
           >
             <span
@@ -159,6 +206,47 @@ export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
         ) : null}
       </p>
 
+      <Dialog
+        open={pending !== null}
+        onOpenChange={(open) => {
+          if (!open) setPending(null);
+        }}
+      >
+        <DialogContent showCloseButton={false} className="sm:max-w-md">
+          <DialogTitle>
+            ادامه در <span dir="ltr">{pending?.name}</span>
+          </DialogTitle>
+          <DialogDescription className="leading-8">
+            شما به صفحه هوش مصنوعی هدایت خواهید شد. پس از باز شدن وبسایت متن کپی
+            شده را در چت paste کنید و بر روی ارسال کلیک کنید. پس از این مرحله
+            هوش مصنوعی آماده گفت و گوست.
+          </DialogDescription>
+          {stuck ? (
+            <p role="alert" className="text-sm text-destructive">
+              مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.
+            </p>
+          ) : null}
+          <div className="mt-2 flex gap-2">
+            <Button size="lg" className="flex-1" onClick={agree}>
+              موافقم
+              {stuck ? null : (
+                <span className="font-mono tabular-nums opacity-80">
+                  ({faNumber(seconds)})
+                </span>
+              )}
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="flex-1"
+              onClick={() => setPending(null)}
+            >
+              مخالفم
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={manual} onOpenChange={setManual}>
         <DialogContent className="sm:max-w-2xl">
           <DialogTitle>متن را خودت کپی کن</DialogTitle>
@@ -168,7 +256,7 @@ export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
           </DialogDescription>
           <textarea
             readOnly
-            value={prompts.full}
+            value={prompt}
             onFocus={(event) => event.currentTarget.select()}
             className="h-64 w-full resize-none border bg-muted/40 p-3 text-sm leading-7"
           />

@@ -7,6 +7,7 @@ import { ThemeScript } from "@/components/layout/theme-script";
 import { DynamicFavicon } from "@/components/layout/dynamic-favicon";
 import { accentStyleTag, siteAccent } from "@/lib/brand";
 import { getLatestIssue } from "@/lib/content";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { fontVariables } from "@/lib/fonts";
 import { ogImage, ogImageEntry } from "@/lib/seo";
@@ -89,6 +90,7 @@ export default function RootLayout({
           <div id="main">{children}</div>
           <Footer />
         </TooltipProvider>
+        <Toaster />
         <DynamicFavicon />
         <Analytics />
       </body>

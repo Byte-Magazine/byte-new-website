@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpLeft, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -20,6 +19,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
+
+/** The pop-ups' frame: the site's font at reading size, round and soft. */
+const POPUP =
+  "gap-0 overflow-hidden rounded-3xl border border-border/60 p-0 font-sans text-sm shadow-[0_24px_64px_-24px_rgb(0_0_0/0.55)] ring-0 sm:max-w-md";
 
 /** Seconds before "agree" runs by itself. */
 const AGREE_AFTER = 15;
@@ -212,54 +215,79 @@ export function LearnWithAi({
           if (!open) setPending(null);
         }}
       >
-        <DialogContent showCloseButton={false} className="sm:max-w-md">
-          <DialogTitle>
-            ادامه در <span dir="ltr">{pending?.name}</span>
-          </DialogTitle>
-          <DialogDescription className="leading-8">
-            شما به صفحه هوش مصنوعی هدایت خواهید شد. پس از باز شدن وبسایت متن کپی
-            شده را در چت paste کنید و بر روی ارسال کلیک کنید. پس از این مرحله
-            هوش مصنوعی آماده گفت و گوست.
-          </DialogDescription>
-          {stuck ? (
-            <p role="alert" className="text-sm text-destructive">
-              مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.
-            </p>
-          ) : null}
-          <div className="mt-2 flex gap-2">
-            <Button size="lg" className="flex-1" onClick={agree}>
-              موافقم
-              {stuck ? null : (
-                <span className="font-mono tabular-nums opacity-80">
-                  ({faNumber(seconds)})
-                </span>
-              )}
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="flex-1"
-              onClick={() => setPending(null)}
-            >
-              مخالفم
-            </Button>
+        <DialogContent showCloseButton={false} className={POPUP}>
+          <div className="flex items-center gap-3 bg-[linear-gradient(135deg,color-mix(in_oklab,var(--cn-lavender)_22%,transparent),color-mix(in_oklab,var(--cn-gold)_12%,transparent))] px-6 pt-6 pb-5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--cn-lavender),var(--cn-gold))] text-background shadow-[0_6px_18px_-8px_var(--cn-lavender)]">
+              <Sparkles className="size-5" />
+            </span>
+            <DialogTitle className="text-lg font-black leading-8">
+              ادامه در <span dir="ltr">{pending?.name}</span>
+            </DialogTitle>
           </div>
+          <div className="grid gap-5 px-6 pt-1 pb-6">
+            <DialogDescription className="text-[0.95rem] leading-8 text-foreground/80">
+              شما به صفحه هوش مصنوعی هدایت خواهید شد. پس از باز شدن وبسایت متن
+              کپی شده را در چت paste کنید و بر روی ارسال کلیک کنید. پس از این
+              مرحله هوش مصنوعی آماده گفت و گوست.
+            </DialogDescription>
+            {stuck ? (
+              <p
+                role="alert"
+                className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm leading-7 text-destructive"
+              >
+                مرورگر اجازهٔ کپی خودکار نداد؛ برای ادامه روی «موافقم» بزنید.
+              </p>
+            ) : null}
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={agree}
+                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] text-base font-bold text-background shadow-[0_8px_24px_-10px_var(--cn-lavender)] transition-[filter,translate] hover:-translate-y-px hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
+              >
+                موافقم
+                {stuck ? null : (
+                  <span className="grid min-w-7 place-items-center rounded-full bg-background/25 px-1.5 text-sm tabular-nums">
+                    {faNumber(seconds)}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPending(null)}
+                className="h-12 flex-1 rounded-full border border-border bg-background/60 text-base font-semibold text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue"
+              >
+                مخالفم
+              </button>
+            </div>
+          </div>
+          {stuck ? null : (
+            <div aria-hidden className="h-1 bg-muted">
+              <div
+                className="h-full bg-[linear-gradient(90deg,var(--cn-lavender),var(--cn-gold))] transition-[width] duration-1000 ease-linear"
+                style={{ width: `${(seconds / AGREE_AFTER) * 100}%` }}
+              />
+            </div>
+          )}
         </DialogContent>
       </Dialog>
 
       <Dialog open={manual} onOpenChange={setManual}>
-        <DialogContent className="sm:max-w-2xl">
-          <DialogTitle>متن را خودت کپی کن</DialogTitle>
-          <DialogDescription>
-            مرورگر اجازهٔ کپی خودکار نداد. همهٔ متن زیر را انتخاب و کپی کن و در
-            گفت‌وگو با هوش مصنوعی paste کن.
-          </DialogDescription>
-          <textarea
-            readOnly
-            value={prompt}
-            onFocus={(event) => event.currentTarget.select()}
-            className="h-64 w-full resize-none border bg-muted/40 p-3 text-sm leading-7"
-          />
+        <DialogContent className={`${POPUP} sm:max-w-2xl`}>
+          <div className="grid gap-4 p-6">
+            <DialogTitle className="text-lg font-black leading-8">
+              متن را خودت کپی کن
+            </DialogTitle>
+            <DialogDescription className="text-[0.95rem] leading-8 text-foreground/80">
+              مرورگر اجازهٔ کپی خودکار نداد. همهٔ متن زیر را انتخاب و کپی کن و
+              در گفت‌وگو با هوش مصنوعی paste کن.
+            </DialogDescription>
+            <textarea
+              readOnly
+              value={prompt}
+              onFocus={(event) => event.currentTarget.select()}
+              className="h-64 w-full resize-none rounded-2xl border bg-muted/40 p-4 text-sm leading-7"
+            />
+          </div>
         </DialogContent>
       </Dialog>
     </div>

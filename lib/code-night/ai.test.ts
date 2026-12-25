@@ -113,7 +113,6 @@ describe("AI_CHATS", () => {
       "Claude",
       "DeepSeek",
       "Grok",
-      "Perplexity",
     ]);
     for (const chat of AI_CHATS) {
       expect(new URL(chat.href).protocol).toBe("https:");

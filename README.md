@@ -221,7 +221,7 @@ applies them page-wide, and code blocks use the series' own Shiki theme.
 Every note has a "learn this note with AI" menu under its title. There is no
 AI call of our own (the site is static); the menu hands the note to the
 student's own AI chat, in this order: ChatGPT (tagged as recommended), Gemini,
-Claude, DeepSeek, Grok, Perplexity, then "copy" for any other AI.
+Claude, DeepSeek, Grok, then "copy" for any other AI.
 
 - **ChatGPT** opens straight away with the tutor prompt and the whole note in
   its box, so the student only presses Send. A whole Persian note is 12,000 to

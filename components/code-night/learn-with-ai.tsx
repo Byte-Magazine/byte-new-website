@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, ChevronDown, Copy, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowUpLeft, Check, ChevronDown, Copy, Sparkles } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,6 +12,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -66,35 +66,63 @@ export function LearnWithAi({
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button variant="outline" size="lg">
-              <Sparkles className="size-4 text-issue" />
-              یادگیری این یادداشت با هوش مصنوعی
-              <ChevronDown className="size-4 text-muted-foreground" />
-            </Button>
+            <button
+              type="button"
+              className="group rounded-full bg-[linear-gradient(120deg,var(--cn-lavender),var(--cn-gold))] p-px shadow-[0_6px_24px_-10px_var(--cn-lavender)] transition-[box-shadow,translate] duration-200 hover:-translate-y-px hover:shadow-[0_10px_32px_-10px_var(--cn-lavender)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-issue active:translate-y-0"
+            >
+              <span className="flex items-center gap-3 rounded-full bg-background py-1.5 ps-1.5 pe-4 transition-colors group-hover:bg-background/85">
+                <span className="grid size-8 place-items-center rounded-full bg-[linear-gradient(135deg,var(--cn-lavender),var(--cn-gold))] text-background">
+                  <Sparkles className="size-4" />
+                </span>
+                <span className="text-sm font-bold">
+                  یادگیری این یادداشت با هوش مصنوعی
+                </span>
+                <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-aria-expanded:rotate-180" />
+              </span>
+            </button>
           }
         />
-        <DropdownMenuContent align="start" className="w-auto min-w-64">
-          <DropdownMenuLabel>
-            متن یادداشت کپی می‌شه؛ در گفت‌وگوی تازه paste کن
-          </DropdownMenuLabel>
-          {AI_CHATS.map((chat) => (
-            <DropdownMenuItem
-              key={chat.id}
-              onClick={() => open(chat)}
-              className="text-sm"
-            >
-              <ExternalLink className="text-muted-foreground" />
-              <span dir="ltr">{chat.name}</span>
-            </DropdownMenuItem>
-          ))}
-          <DropdownMenuSeparator />
+        <DropdownMenuContent
+          align="start"
+          sideOffset={8}
+          className="w-auto min-w-72 rounded-2xl p-1.5 shadow-lg"
+        >
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="px-2.5 pt-2 pb-2.5 leading-6">
+              متن یادداشت کپی می‌شه و گفت‌وگوی تازه باز می‌شه؛ فقط paste کن.
+            </DropdownMenuLabel>
+            {AI_CHATS.map((chat) => (
+              <DropdownMenuItem
+                key={chat.id}
+                onClick={() => open(chat)}
+                className="rounded-xl px-2.5 py-2 text-sm"
+              >
+                <span
+                  aria-hidden
+                  className="grid size-7 place-items-center rounded-lg bg-issue/12 font-mono text-xs font-bold text-issue"
+                >
+                  {chat.name[0]}
+                </span>
+                <span dir="ltr" className="font-medium">
+                  {chat.name}
+                </span>
+                <ArrowUpLeft className="ms-auto text-muted-foreground" />
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator className="my-1.5" />
           <DropdownMenuItem
             onClick={() =>
               copy("متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.")
             }
-            className="text-sm"
+            className="rounded-xl px-2.5 py-2 text-sm"
           >
-            <Copy className="text-muted-foreground" />
+            <span
+              aria-hidden
+              className="grid size-7 place-items-center rounded-lg bg-muted text-muted-foreground"
+            >
+              <Copy className="size-3.5" />
+            </span>
             کپی متن برای هوش مصنوعی دیگر
           </DropdownMenuItem>
         </DropdownMenuContent>

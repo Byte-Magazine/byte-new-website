@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { CodeNightMark } from "@/components/code-night/mark";
+import { CopyPrompt, ImageAlbum } from "@/components/code-night/note-tools";
 import { CALLOUT_BASE } from "@/components/content/callout";
 import { cn } from "@/lib/utils";
 
@@ -180,6 +181,8 @@ export function NightSignature({
  * <MdxContent> on Code Night pages only.
  */
 export const codeNightMdxComponents = {
+  CopyPrompt,
+  ImageAlbum,
   Concept: box("concept"),
   NightTip: box("tip"),
   CommonMistake: box("mistake"),

@@ -878,7 +878,7 @@ export const AUTHORS = [
     id: "AliEsmatparast",
     name: "علی عصمت پرست",
     title: "کارشناسی ۱۴۰۴",
-    image: "/img/authors/noone.svg",
+    image: "/img/authors/AliEsmatparast.png",
     socials: {
       linkedin: "https://www.linkedin.com/in/ali-esmatparast-479052218/",
       github: "https://github.com/alies85/",

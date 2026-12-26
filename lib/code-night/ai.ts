@@ -31,6 +31,8 @@ function faNumber(value: number): string {
  * checks this), so a new box is never passed to the AI as a bare tag.
  */
 export const AI_BOX_LABELS = {
+  CopyPrompt: "پرامپت",
+  ImageAlbum: "آلبوم تصاویر",
   Concept: "مفهوم",
   NightTip: "نکته",
   CommonMistake: "اشتباه رایج",

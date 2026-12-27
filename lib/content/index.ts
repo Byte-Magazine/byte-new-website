@@ -146,6 +146,13 @@ export function getCodeNightNote(slug: string): CodeNightNote | undefined {
   return getGraph().codeNight.notes.find((note) => note.slug === slug);
 }
 
+/** Code Night notes this author wrote or co-wrote, in series order. */
+export function getCodeNightNotesForAuthor(authorId: string): CodeNightNote[] {
+  return getGraph().codeNight.notes.filter((note) =>
+    note.authors.some((author) => author.id === authorId),
+  );
+}
+
 export function getStaffSections(): readonly StaffSection[] {
   return getGraph().staff;
 }

@@ -14,6 +14,7 @@ import {
   getWorkshopDoc,
   getCodeNight,
   getCodeNightNote,
+  getCodeNightNotesForAuthor,
   getStaffSections,
   getCodenameh,
   getRelatedArticles,
@@ -168,6 +169,17 @@ describe("content graph", () => {
       expect(note.url).toBe(`${url}/${note.slug}`);
       expect(getCodeNightNote(note.slug)).toBe(note);
     });
+  });
+
+  it("finds an author's Code Night notes", () => {
+    const { notes } = getCodeNight();
+    const author = notes.find((note) => note.authors.length > 0)!.authors[0];
+    const own = getCodeNightNotesForAuthor(author.id);
+    expect(own.length).toBeGreaterThan(0);
+    expect(own).toEqual(
+      notes.filter((note) => note.authors.some((a) => a.id === author.id)),
+    );
+    expect(getCodeNightNotesForAuthor("no-such-author")).toEqual([]);
   });
 
   it("computes stats from the graph", () => {

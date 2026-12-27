@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { EpisodeCard } from "@/components/bytecast/episode-card";
 import { ArticleCard } from "@/components/cards/article-card";
+import { CodeNightNoteCard } from "@/components/cards/code-night-note-card";
 import { SocialLinks } from "@/components/cards/person-card";
 import { MetaLine } from "@/components/content/meta-line";
 import { getEpisodesForAuthor } from "@/lib/bytecast";
@@ -182,21 +183,10 @@ export default async function AuthorPage({
       {codeNightNotes.length > 0 ? (
         <section className="mt-14">
           <h2 className="mb-6 text-xl font-bold">کدنایت</h2>
-          <ul className="divide-y border-y">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {codeNightNotes.map((note) => (
               <li key={note.url}>
-                <Link
-                  href={note.url}
-                  className="group block py-4 transition-colors hover:bg-muted/40"
-                >
-                  <span className="block font-bold leading-8 group-hover:underline">
-                    {note.title}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {`شب ${toPersianDigits(String(note.number).padStart(2, "0"))}`}
-                    {note.section ? ` · ${note.section}` : null}
-                  </span>
-                </Link>
+                <CodeNightNoteCard note={note} />
               </li>
             ))}
           </ul>

@@ -28,6 +28,7 @@ import type {
   CodeNightNote,
   ContentGraph,
   Issue,
+  StaffSection,
   Tag,
   Workshop,
   WorkshopDoc,
@@ -45,9 +46,41 @@ export function tagSlug(name: string): string {
   return transliterate(name) || "tag";
 }
 
+/** Staff section whose members are the Code Night note authors. */
+export const CODE_NIGHT_STAFF_SECTION = "کدنایت";
+
+/**
+ * Fills the staff roster's Code Night section with the note authors, in
+ * series order and without repeats. Ids with no author record are skipped,
+ * as they are on the notes themselves.
+ */
+export function withCodeNightStaff(
+  sections: readonly StaffSection[],
+  noteAuthorIds: readonly string[],
+  knownAuthorIds: ReadonlySet<string>,
+): StaffSection[] {
+  const ids = [...new Set(noteAuthorIds)].filter((id) =>
+    knownAuthorIds.has(id),
+  ) as StaffSection["members"][number]["authorId"][];
+  return sections.map((section) =>
+    section.name === CODE_NIGHT_STAFF_SECTION
+      ? { ...section, members: ids.map((authorId) => ({ authorId })) }
+      : section,
+  );
+}
+
 function buildGraph(): ContentGraph {
   // ---- Authors ------------------------------------------------------------
-  const staffSections = readStaffSections();
+  const authorRecords = readAuthorRecords();
+  const codeNightRaw = readCodeNightNotes().sort(
+    (a, b) =>
+      a.frontmatter.order - b.frontmatter.order || a.slug.localeCompare(b.slug),
+  );
+  const staffSections = withCodeNightStaff(
+    readStaffSections(),
+    codeNightRaw.flatMap((raw) => raw.frontmatter.authors),
+    new Set(authorRecords.map((record) => record.id)),
+  );
   const staffByAuthorId = new Map<string, string[]>();
   for (const section of staffSections) {
     for (const member of section.members) {
@@ -58,7 +91,7 @@ function buildGraph(): ContentGraph {
   }
 
   const authorsById = new Map<string, Author>();
-  for (const record of readAuthorRecords()) {
+  for (const record of authorRecords) {
     const staffSectionNames = staffByAuthorId.get(record.id) ?? [];
     authorsById.set(record.id, {
       ...record,
@@ -217,25 +250,19 @@ function buildGraph(): ContentGraph {
   // ---- Code Night ---------------------------------------------------------
   const codeNightMeta = readCodeNightMeta();
   const codeNightUrl = "/code-night";
-  const codeNightNotes: CodeNightNote[] = readCodeNightNotes()
-    .sort(
-      (a, b) =>
-        a.frontmatter.order - b.frontmatter.order ||
-        a.slug.localeCompare(b.slug),
-    )
-    .map((raw, number) => ({
-      slug: raw.slug,
-      url: `${codeNightUrl}/${raw.slug}`,
-      order: raw.frontmatter.order,
-      number,
-      section: raw.frontmatter.section,
-      title: raw.frontmatter.title,
-      description: raw.frontmatter.description,
-      body: raw.body,
-      aiPrompt: raw.frontmatter.aiPrompt,
-      readingTime: readingTimeMinutes(raw.body),
-      authors: resolveAuthors(raw.frontmatter.authors),
-    }));
+  const codeNightNotes: CodeNightNote[] = codeNightRaw.map((raw, number) => ({
+    slug: raw.slug,
+    url: `${codeNightUrl}/${raw.slug}`,
+    order: raw.frontmatter.order,
+    number,
+    section: raw.frontmatter.section,
+    title: raw.frontmatter.title,
+    description: raw.frontmatter.description,
+    body: raw.body,
+    aiPrompt: raw.frontmatter.aiPrompt,
+    readingTime: readingTimeMinutes(raw.body),
+    authors: resolveAuthors(raw.frontmatter.authors),
+  }));
   assertCodeNightSections(
     codeNightNotes,
     codeNightMeta.sections.map((section) => section.title),

@@ -54,18 +54,10 @@ export const STAFF_SECTIONS: StaffSection[] = [
     ],
   },
   {
-    // Everyone who wrote a Code Night note, in series order (a test checks
-    // that no note author is missing).
+    // Filled in lib/content/graph.ts with everyone who wrote a Code Night
+    // note, in series order, so new note authors show up by themselves.
     name: "کدنایت",
-    members: [
-      { authorId: "HosseinMirzabeigi" },
-      { authorId: "AliAmirabadizadeh" },
-      { authorId: "MahdiBahramian" },
-      { authorId: "YousofRahimzadeh" },
-      { authorId: "AmirhosseinJafari" },
-      { authorId: "MahdyarEntezami" },
-      { authorId: "ShayanSalehe" },
-    ],
+    members: [],
   },
   {
     name: "فنی",

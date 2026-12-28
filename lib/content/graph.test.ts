@@ -21,6 +21,8 @@ import {
   getAdjacentArticles,
   getStats,
 } from "./index";
+import { withCodeNightStaff } from "./graph";
+import type { StaffSection } from "./schema";
 
 describe("content graph", () => {
   it("loads all 12 issues", () => {
@@ -327,5 +329,22 @@ describe("topic hubs", () => {
   it("return nothing for an uncurated tag", async () => {
     const { getTopic } = await import("./index");
     expect(getTopic({ name: "__none__" })).toBeUndefined();
+  });
+});
+
+describe("withCodeNightStaff", () => {
+  it("fills only the Code Night section, once per author, skipping unknown ids", () => {
+    const sections = [
+      { name: "فنی", members: [{ authorId: "Moeein" }] },
+      { name: "کدنایت", members: [] },
+    ] as unknown as StaffSection[];
+    const out = withCodeNightStaff(
+      sections,
+      ["Moeein", "ghost", "aj", "Moeein"],
+      new Set(["Moeein", "aj"]),
+    );
+    expect(out[0]).toBe(sections[0]);
+    expect(out[1].members.map((m) => m.authorId)).toEqual(["Moeein", "aj"]);
+    expect(sections[1].members).toEqual([]);
   });
 });

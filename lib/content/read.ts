@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import { AUTHORS } from "@/content/data/authors";
 import { CODE_NIGHT } from "@/content/data/code-night";
 import { CODENAMEH } from "@/content/data/codenameh";
-import { STAFF_SECTIONS } from "@/content/data/staff";
+import { CODE_NIGHT_STAFF, STAFF_SECTIONS } from "@/content/data/staff";
 import { WORKSHOPS } from "@/content/data/workshops";
 
 import {
@@ -155,6 +155,10 @@ export function readAuthorRecords(): readonly AuthorRecord[] {
 
 export function readStaffSections(): readonly StaffSection[] {
   return STAFF_SECTIONS;
+}
+
+export function readCodeNightStaff(): readonly string[] {
+  return CODE_NIGHT_STAFF;
 }
 
 export function readCodenameh(): readonly CodenamehEntry[] {

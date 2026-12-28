@@ -14,12 +14,16 @@ import {
   getWorkshopDoc,
   getCodeNight,
   getCodeNightNote,
+  getCodeNightNotesForAuthor,
   getStaffSections,
   getCodenameh,
   getRelatedArticles,
   getAdjacentArticles,
   getStats,
 } from "./index";
+import { CODE_NIGHT_STAFF } from "@/content/data/staff";
+import { withCodeNightStaff } from "./graph";
+import type { StaffSection } from "./schema";
 
 describe("content graph", () => {
   it("loads all 12 issues", () => {
@@ -137,7 +141,7 @@ describe("content graph", () => {
     expect(getAllWorkshops()).toHaveLength(2);
     expect(getWorkshop("git")?.docs.length).toBe(6);
     expect(getWorkshop("laptop")?.docs.length).toBe(7);
-    expect(getStaffSections()).toHaveLength(7);
+    expect(getStaffSections()).toHaveLength(8);
     expect(getCodenameh()).toHaveLength(13);
   });
 
@@ -168,6 +172,25 @@ describe("content graph", () => {
       expect(note.url).toBe(`${url}/${note.slug}`);
       expect(getCodeNightNote(note.slug)).toBe(note);
     });
+  });
+
+  it("finds an author's Code Night notes", () => {
+    const { notes } = getCodeNight();
+    const author = notes.find((note) => note.authors.length > 0)!.authors[0];
+    const own = getCodeNightNotesForAuthor(author.id);
+    expect(own.length).toBeGreaterThan(0);
+    expect(own).toEqual(
+      notes.filter((note) => note.authors.some((a) => a.id === author.id)),
+    );
+    expect(getCodeNightNotesForAuthor("no-such-author")).toEqual([]);
+  });
+
+  it("lists the chosen Code Night authors, in order, in the staff page's کدنایت section", () => {
+    const section = getStaffSections().find((s) => s.name === "کدنایت");
+    expect(section?.members.map((m) => m.authorId)).toEqual(
+      CODE_NIGHT_STAFF.filter((id) => getAuthor(id)),
+    );
+    expect(section?.members.length).toBeGreaterThan(0);
   });
 
   it("computes stats from the graph", () => {
@@ -306,5 +329,22 @@ describe("topic hubs", () => {
   it("return nothing for an uncurated tag", async () => {
     const { getTopic } = await import("./index");
     expect(getTopic({ name: "__none__" })).toBeUndefined();
+  });
+});
+
+describe("withCodeNightStaff", () => {
+  it("fills only the Code Night section, once per author, skipping unknown ids", () => {
+    const sections = [
+      { name: "فنی", members: [{ authorId: "Moeein" }] },
+      { name: "کدنایت", members: [] },
+    ] as unknown as StaffSection[];
+    const out = withCodeNightStaff(
+      sections,
+      ["Moeein", "ghost", "aj", "Moeein"],
+      new Set(["Moeein", "aj"]),
+    );
+    expect(out[0]).toBe(sections[0]);
+    expect(out[1].members.map((m) => m.authorId)).toEqual(["Moeein", "aj"]);
+    expect(sections[1].members).toEqual([]);
   });
 });

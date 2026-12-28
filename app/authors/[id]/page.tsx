@@ -5,10 +5,15 @@ import { notFound } from "next/navigation";
 
 import { EpisodeCard } from "@/components/bytecast/episode-card";
 import { ArticleCard } from "@/components/cards/article-card";
+import { CodeNightNoteCard } from "@/components/cards/code-night-note-card";
 import { SocialLinks } from "@/components/cards/person-card";
 import { MetaLine } from "@/components/content/meta-line";
 import { getEpisodesForAuthor } from "@/lib/bytecast";
-import { getAllAuthors, getAuthor } from "@/lib/content";
+import {
+  getAllAuthors,
+  getAuthor,
+  getCodeNightNotesForAuthor,
+} from "@/lib/content";
 import { formatJalali, toPersianDigits } from "@/lib/persian";
 import { authorDescription } from "@/lib/description";
 import {
@@ -55,10 +60,12 @@ export default async function AuthorPage({
   if (!author) notFound();
 
   const episodes = getEpisodesForAuthor(author.id);
+  const codeNightNotes = getCodeNightNotesForAuthor(author.id);
   const hasContent =
     author.articles.length > 0 ||
     author.blogPosts.length > 0 ||
-    episodes.length > 0;
+    episodes.length > 0 ||
+    codeNightNotes.length > 0;
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
@@ -114,6 +121,9 @@ export default async function AuthorPage({
               episodes.length > 0
                 ? `${toPersianDigits(episodes.length)} قسمت بایت‌کست`
                 : null,
+              codeNightNotes.length > 0
+                ? `${toPersianDigits(codeNightNotes.length)} یادداشت کدنایت`
+                : null,
               author.isStaff ? author.staffSections.join("، ") : null,
             ]}
           />
@@ -164,6 +174,19 @@ export default async function AuthorPage({
             {episodes.map((episode) => (
               <li key={episode.slug}>
                 <EpisodeCard episode={episode} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {codeNightNotes.length > 0 ? (
+        <section className="mt-14">
+          <h2 className="mb-6 text-xl font-bold">کدنایت</h2>
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {codeNightNotes.map((note) => (
+              <li key={note.url}>
+                <CodeNightNoteCard note={note} />
               </li>
             ))}
           </ul>

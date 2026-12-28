@@ -138,7 +138,7 @@ describe("content graph", () => {
     expect(getAllWorkshops()).toHaveLength(2);
     expect(getWorkshop("git")?.docs.length).toBe(6);
     expect(getWorkshop("laptop")?.docs.length).toBe(7);
-    expect(getStaffSections()).toHaveLength(7);
+    expect(getStaffSections()).toHaveLength(8);
     expect(getCodenameh()).toHaveLength(13);
   });
 
@@ -180,6 +180,15 @@ describe("content graph", () => {
       notes.filter((note) => note.authors.some((a) => a.id === author.id)),
     );
     expect(getCodeNightNotesForAuthor("no-such-author")).toEqual([]);
+  });
+
+  it("lists every Code Night author in the staff page's کدنایت section", () => {
+    const section = getStaffSections().find((s) => s.name === "کدنایت");
+    const members = section?.members.map((m) => m.authorId) ?? [];
+    const writers = new Set(
+      getCodeNight().notes.flatMap((note) => note.authors.map((a) => a.id)),
+    );
+    expect(new Set(members)).toEqual(writers);
   });
 
   it("computes stats from the graph", () => {

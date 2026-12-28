@@ -54,6 +54,20 @@ export const STAFF_SECTIONS: StaffSection[] = [
     ],
   },
   {
+    // Everyone who wrote a Code Night note, in series order (a test checks
+    // that no note author is missing).
+    name: "کدنایت",
+    members: [
+      { authorId: "HosseinMirzabeigi" },
+      { authorId: "AliAmirabadizadeh" },
+      { authorId: "MahdiBahramian" },
+      { authorId: "YousofRahimzadeh" },
+      { authorId: "AmirhosseinJafari" },
+      { authorId: "MahdyarEntezami" },
+      { authorId: "ShayanSalehe" },
+    ],
+  },
+  {
     name: "فنی",
     members: [{ authorId: "Moeein" }, { authorId: "aj" }],
   },

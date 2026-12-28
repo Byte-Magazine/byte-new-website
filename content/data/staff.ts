@@ -54,8 +54,7 @@ export const STAFF_SECTIONS: StaffSection[] = [
     ],
   },
   {
-    // Filled in lib/content/graph.ts with everyone who wrote a Code Night
-    // note, in series order, so new note authors show up by themselves.
+    // Members come from CODE_NIGHT_STAFF below.
     name: "کدنایت",
     members: [],
   },
@@ -67,4 +66,18 @@ export const STAFF_SECTIONS: StaffSection[] = [
     name: "ارتباط با صنعت",
     members: [{ authorId: "OmidHeydari" }],
   },
+];
+
+/**
+ * The staff page's Code Night section, in this order. Kept apart from
+ * STAFF_SECTIONS because it may name authors this copy of the site has no
+ * record for yet; lib/content/graph.ts skips those instead of failing.
+ */
+export const CODE_NIGHT_STAFF: readonly string[] = [
+  "HosseinMirzabeigi",
+  "MahdyarEntezami",
+  "ShayanSalehe",
+  "YousofRahimzadeh",
+  "AliEsmatparast",
+  "AliAmirabadizadeh",
 ];

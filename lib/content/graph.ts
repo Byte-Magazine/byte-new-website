@@ -14,6 +14,7 @@ import {
   readBlogPosts,
   readCodeNightMeta,
   readCodeNightNotes,
+  readCodeNightStaff,
   readCodenameh,
   readIssueMetas,
   readStaffSections,
@@ -46,20 +47,20 @@ export function tagSlug(name: string): string {
   return transliterate(name) || "tag";
 }
 
-/** Staff section whose members are the Code Night note authors. */
+/** Staff section whose members come from CODE_NIGHT_STAFF. */
 export const CODE_NIGHT_STAFF_SECTION = "کدنایت";
 
 /**
- * Fills the staff roster's Code Night section with the note authors, in
- * series order and without repeats. Ids with no author record are skipped,
- * as they are on the notes themselves.
+ * Fills the staff roster's Code Night section with the given authors, in
+ * that order and without repeats. Ids with no author record are skipped, so
+ * the list can name an author who has not reached this copy of the site.
  */
 export function withCodeNightStaff(
   sections: readonly StaffSection[],
-  noteAuthorIds: readonly string[],
+  authorIds: readonly string[],
   knownAuthorIds: ReadonlySet<string>,
 ): StaffSection[] {
-  const ids = [...new Set(noteAuthorIds)].filter((id) =>
+  const ids = [...new Set(authorIds)].filter((id) =>
     knownAuthorIds.has(id),
   ) as StaffSection["members"][number]["authorId"][];
   return sections.map((section) =>
@@ -78,7 +79,7 @@ function buildGraph(): ContentGraph {
   );
   const staffSections = withCodeNightStaff(
     readStaffSections(),
-    codeNightRaw.flatMap((raw) => raw.frontmatter.authors),
+    readCodeNightStaff(),
     new Set(authorRecords.map((record) => record.id)),
   );
   const staffByAuthorId = new Map<string, string[]>();

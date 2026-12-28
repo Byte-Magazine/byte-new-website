@@ -21,6 +21,7 @@ import {
   getAdjacentArticles,
   getStats,
 } from "./index";
+import { CODE_NIGHT_STAFF } from "@/content/data/staff";
 import { withCodeNightStaff } from "./graph";
 import type { StaffSection } from "./schema";
 
@@ -184,13 +185,12 @@ describe("content graph", () => {
     expect(getCodeNightNotesForAuthor("no-such-author")).toEqual([]);
   });
 
-  it("lists every Code Night author in the staff page's کدنایت section", () => {
+  it("lists the chosen Code Night authors, in order, in the staff page's کدنایت section", () => {
     const section = getStaffSections().find((s) => s.name === "کدنایت");
-    const members = section?.members.map((m) => m.authorId) ?? [];
-    const writers = new Set(
-      getCodeNight().notes.flatMap((note) => note.authors.map((a) => a.id)),
+    expect(section?.members.map((m) => m.authorId)).toEqual(
+      CODE_NIGHT_STAFF.filter((id) => getAuthor(id)),
     );
-    expect(new Set(members)).toEqual(writers);
+    expect(section?.members.length).toBeGreaterThan(0);
   });
 
   it("computes stats from the graph", () => {

@@ -1,0 +1,467 @@
+---
+title: کامپیوتر چطوری عددها رو نشون می‌ده؟
+description: "از شمردن با پنج انگشت تا مکمل دو و BCD: چرا 0.1 + 0.2 دقیقاً 0.3 نمی‌شه؟"
+authors: [YousofRahimzadeh]
+order: 12
+section: مبانی
+---
+
+## فقط صفر و یک
+
+مطمئناً شنیدین که کامپیوتر فقط 0 و 1 می‌فهمه و یه مشت صفر و یک پشت سر هم رو پردازش می‌کنه! برای همین، برای اینکه یه عدد رو نشون بدیم باید با همین 0 و 1 بازی کنیم.
+
+عددهایی که اغلب باهاشون کار می‌کنیم و محاسبات انجام می‌دیم **Decimal** یا ده‌دهی هستن (مثل 1، 2، 4- و 0). ولی کامپیوتر همین‌طوری نمی‌تونه دسیمال رو ذخیره کنه و باید یه جوری با صفر و یک نشونش بدیم.
+
+بیاین ۵ انگشت یه دست رو بیت‌هایی در نظر بگیریم که باز (۱) یا بسته (۰) هستن.
+
+<figure style={{ margin: "20px 0", textAlign: "center" }}>
+  <svg viewBox="0 -44 320 400" role="img" aria-label="هر بیت مال یک انگشت" style={{display: "block", direction: "ltr", width: "100%", maxWidth: "340px", marginInline: "auto"}}>
+    <path d="M84 232L56 150" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+    <path d="M119 216L108 106" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+    <path d="M155 212L160 86" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+    <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+    <path d="M196 282L264 208" fill="none" stroke="#9fd0ff" strokeWidth="39" strokeLinecap="round" />
+    <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M84 232L56 150" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+    <path d="M119 216L108 106" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+    <path d="M155 212L160 86" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+    <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+    <path d="M196 282L264 208" fill="none" strokeWidth="34" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+    <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    <path d="M56 22L56 135" stroke="#6fb4f0" strokeWidth="1.5" fill="none" />
+    <rect x="36" y="-18" width="40" height="40" rx="9" fill="#12223b" stroke="#6fb4f0" />
+    <text x="56" y="9" fill="#d9e9fb" fontFamily="monospace" fontWeight="700" fontSize="18" textAnchor="middle">1</text>
+    <text x="56" y="-26" fill="#8d95a8" fontFamily="monospace" fontWeight="700" fontSize="11" textAnchor="middle">16</text>
+    <path d="M108 22L108 90" stroke="#6fb4f0" strokeWidth="1.5" fill="none" />
+    <rect x="88" y="-18" width="40" height="40" rx="9" fill="#12223b" stroke="#6fb4f0" />
+    <text x="108" y="9" fill="#d9e9fb" fontFamily="monospace" fontWeight="700" fontSize="18" textAnchor="middle">1</text>
+    <text x="108" y="-26" fill="#8d95a8" fontFamily="monospace" fontWeight="700" fontSize="11" textAnchor="middle">8</text>
+    <path d="M160 22L160 69" stroke="#6fb4f0" strokeWidth="1.5" fill="none" />
+    <rect x="140" y="-18" width="40" height="40" rx="9" fill="#12223b" stroke="#6fb4f0" />
+    <text x="160" y="9" fill="#d9e9fb" fontFamily="monospace" fontWeight="700" fontSize="18" textAnchor="middle">1</text>
+    <text x="160" y="-26" fill="#8d95a8" fontFamily="monospace" fontWeight="700" fontSize="11" textAnchor="middle">4</text>
+    <path d="M212 22L212 94" stroke="#6fb4f0" strokeWidth="1.5" fill="none" />
+    <rect x="192" y="-18" width="40" height="40" rx="9" fill="#12223b" stroke="#6fb4f0" />
+    <text x="212" y="9" fill="#d9e9fb" fontFamily="monospace" fontWeight="700" fontSize="18" textAnchor="middle">1</text>
+    <text x="212" y="-26" fill="#8d95a8" fontFamily="monospace" fontWeight="700" fontSize="11" textAnchor="middle">2</text>
+    <path d="M264 22L264 190" stroke="#6fb4f0" strokeWidth="1.5" fill="none" />
+    <rect x="244" y="-18" width="40" height="40" rx="9" fill="#12223b" stroke="#6fb4f0" />
+    <text x="264" y="9" fill="#d9e9fb" fontFamily="monospace" fontWeight="700" fontSize="18" textAnchor="middle">1</text>
+    <text x="264" y="-26" fill="#8d95a8" fontFamily="monospace" fontWeight="700" fontSize="11" textAnchor="middle">1</text>
+  </svg>
+  <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}>هر بیت مال یه انگشته؛ سمت‌راستی‌ترین بیت مال شسته.</figcaption>
+</figure>
+
+خب بیاین اول مثل حالت عادی با دست‌هامون بشماریم: همه رو می‌بندیم برای صفر، و برای هر عدد بعدی یه انگشت دیگه باز می‌کنیم.
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: "12px", margin: "20px 0" }}>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 248L84 228" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 232L119 212" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 228L155 208" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 234L189 214" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 248L84 228" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 232L119 212" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 228L155 208" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 234L189 214" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>00000</code><br />عدد 0</figcaption>
+  </figure>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 248L84 228" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 232L119 212" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 228L155 208" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 248L84 228" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 232L119 212" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 228L155 208" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>00010</code><br />عدد 1</figcaption>
+  </figure>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 248L84 228" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 232L119 212" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 212L160 86" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 248L84 228" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 232L119 212" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 212L160 86" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>00110</code><br />عدد 2</figcaption>
+  </figure>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 248L84 228" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 216L108 106" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 212L160 86" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 248L84 228" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 216L108 106" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 212L160 86" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>01110</code><br />عدد 3</figcaption>
+  </figure>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 232L56 150" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 216L108 106" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 212L160 86" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 232L56 150" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 216L108 106" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 212L160 86" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>11110</code><br />عدد 4</figcaption>
+  </figure>
+  <figure style={{ margin: 0, padding: "8px", border: "1px solid var(--border)", borderRadius: "10px", textAlign: "center" }}>
+    <svg viewBox="30 60 270 295" aria-hidden="true" style={{display: "block", direction: "ltr", width: "100%"}}>
+      <path d="M84 232L56 150" fill="none" stroke="#9fd0ff" strokeWidth="31" strokeLinecap="round" />
+      <path d="M119 216L108 106" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M155 212L160 86" fill="none" stroke="#9fd0ff" strokeWidth="35" strokeLinecap="round" />
+      <path d="M189 218L212 110" fill="none" stroke="#9fd0ff" strokeWidth="34" strokeLinecap="round" />
+      <path d="M196 282L264 208" fill="none" stroke="#9fd0ff" strokeWidth="39" strokeLinecap="round" />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" fill="none" stroke="#9fd0ff" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M84 232L56 150" fill="none" strokeWidth="26" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M119 216L108 106" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M155 212L160 86" fill="none" strokeWidth="30" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M189 218L212 110" fill="none" strokeWidth="29" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M196 282L264 208" fill="none" strokeWidth="34" strokeLinecap="round" style={{stroke: "var(--background)"}} />
+      <path d="M68 226C86 196 178 192 204 222C218 244 214 290 190 316C184 326 186 340 188 352L96 352C98 338 98 328 90 318C70 296 60 254 68 226Z" style={{fill: "var(--background)"}} />
+    </svg>
+    <figcaption style={{ color: "var(--muted-foreground)", fontSize: "14px" }}><code>11111</code><br />عدد 5</figcaption>
+  </figure>
+</div>
+
+هورااا! حالا تونستیم یه نمایش برای اعداد ۰ تا ۵ تو ماشین با ۵ بیت داشته باشیم!
+
+ولی اگه در نظر بگیریم هر بیت ۲ حالت داره و ۵ تا بیت استفاده کردیم، پس ۲ به توان ۵ که یعنی ۳۲ حالت می‌تونستیم درست کنیم! این یعنی ما با ۵ تا بیت خیلی بیشتر از عدد ۵ رو هم می‌تونستیم نشون بدیم! پس این روش نمایش اونقدر قدرتمند نیست!
+
+پس روش بهتری لازم داریم.
+
+اینکه هر حالت رو به چه عددی نسبت بدیم دست خودمونه. یکی می‌تونه بگه `00000` همون صفر دسیماله، یکی دیگه بگه `11111` صفره! پس می‌تونیم قراردادهای مختلفی برای نمایش اعداد داشته باشیم. یکی از مهم‌ترین و ساده‌ترین‌هاشون اعداد دودوییه.
+
+## اعداد دودویی (Binary)
+
+توی این روش برای هر بیت یه ارزش مکانی در نظر می‌گیریم که توانی از 2 هست. توی ۵ بیت، از چپ به راست: `2^4`، `2^3`، `2^2`، `2^1` و `2^0`. برای پیدا کردن مقدار عدد، ارزش بیت‌هایی که 1 هستن رو جمع می‌زنیم. مثلاً `01011` می‌شه `0×2^4 + 1×2^3 + 0×2^2 + 1×2^1 + 1×2^0 = 11`.
+
+| باینری | دسیمال |
+| :---: | :---: |
+| `00000` | 0 |
+| `00001` | 1 |
+| `00010` | 2 |
+| `00011` | 3 |
+| `00100` | 4 |
+| `00101` | 5 |
+| ... | ... |
+| `11110` | 30 |
+| `11111` | 31 |
+
+حالا یه نمایش خوب از اعداد داریم و همه‌ی حالات رو هم استفاده کردیم. هر نمایشی نیاز به تعریف عملیات‌های محاسباتی هم داره، پس میایم جمع و تفریق رو تو نمایش باینری تعریف می‌کنیم!
+
+### جمع
+
+مثل جمع دسیمال، از راست به چپ جمع می‌زنیم. تو جمع عادی وقتی حاصل دو تا رقم از 9 بیشتر می‌شه، یکی به رقم بعدی اضافه می‌کنیم. اینجا هم همینه، ولی خب ۱ بعلاوه ۱ نمی‌شه ۲! چون رقم ۲ نداریم، یکی به رقم بعدی اضافه می‌کنیم (carry) و خودش رو صفر می‌کنیم:
+
+- `0 + 0 = 0`
+- `0 + 1 = 1`
+- `1 + 1 = 10`
+- `1 + 1 + 1 = 11`
+
+```text
+  01011   (11)
++ 00110   ( 6)
+-------
+  10001   (17)
+```
+
+حالا اگه جواب توی ۵ بیت جا نشه چی؟ مثلاً عدد ۳۲ باشه و ما نمایشی تو ۵ بیت ازش نداریم! به این می‌گن **overflow**.
+
+```text
+  11000   (24)
++ 01100   (12)
+-------
+ 100100   (36)
+```
+
+ما فقط ۵ بیت داریم، پس اون 1 سمت چپ دور ریخته می‌شه و جواب می‌شه `00100` یعنی 4!
+
+خب شاید با خودتون بگین این ۱ بیت رو هم می‌ذاریم کنارش و جواب رو تو ۶ بیت نگه می‌داریم! ولی خب تو CPU ما محل‌های ذخیره‌سازی اعدادمون ثابته، مثلاً ۳۲ بیته، و اگه عدد از ۳۲ بیت بیشتر بشه CPU بیتی اضافه نمی‌کنه و حاصل اشتباه می‌شه، پس ما باید حواسمون باشه!
+
+### تفریق
+
+تفریق هم از راست به چپه. هر وقت لازم شد 1 رو از 0 کم کنیم، از بیت سمت چپی قرض (borrow) می‌گیریم.
+
+```text
+  10011   (19)
+- 00110   ( 6)
+-------
+  01101   (13)
+```
+
+اگه عدد بزرگ‌تر رو از کوچیک‌تر کم کنیم، جواب منفی می‌شه و تو این استاندارد باینری‌ای که ما تعریف کردیم تعریف نشده! مثلاً `00011 - 00101` (یعنی 3 منهای 5) می‌شه `11110` یعنی 30! دلیلش اینه که از صفر که پایین‌تر بریم، دور می‌زنیم و از 31 ادامه می‌دیم. به این هم معمولاً overflow می‌گن (چون از بازه‌ی قابل نمایش بیرون زدیم)؛ توی سخت‌افزار با یه borrow از سمت چپ‌ترین بیت معلوم می‌شه.
+
+## بیت علامت (Sign-Magnitude)
+
+قرارداد قبلی فقط عددهای صفر و مثبت رو نشون می‌ده. برای عددهای منفی چی کار کنیم؟
+
+یکی از راه‌حل‌ها اینه که یه بیت **sign** به سمت چپ بیت‌ها اضافه کنیم: اگه 1 بود عددی که بقیه‌ی بیت‌ها نشون می‌دن منفیه، و اگه 0 بود مثبته. اینجا ۴ بیت برای مقدار عدد داریم و ۱ بیت برای علامت:
+
+| sign = 0 | دسیمال | sign = 1 | دسیمال |
+| :---: | :---: | :---: | :---: |
+| `00000` | +0 | `10000` | -0 |
+| `00001` | +1 | `10001` | -1 |
+| `00010` | +2 | `10010` | -2 |
+| `00011` | +3 | `10011` | -3 |
+| `00100` | +4 | `10100` | -4 |
+| `00101` | +5 | `10101` | -5 |
+| `00110` | +6 | `10110` | -6 |
+| `00111` | +7 | `10111` | -7 |
+| `01000` | +8 | `11000` | -8 |
+| `01001` | +9 | `11001` | -9 |
+| `01010` | +10 | `11010` | -10 |
+| `01011` | +11 | `11011` | -11 |
+| `01100` | +12 | `11100` | -12 |
+| `01101` | +13 | `11101` | -13 |
+| `01110` | +14 | `11110` | -14 |
+| `01111` | +15 | `11111` | -15 |
+
+<DeepDive title="دو تا نکته">
+
+اول اینکه دو تا صفر داریم، یه صفر مثبت و یه صفر منفی. یعنی یه حالت برای نشون دادن یه عدد بیشتر رو حروم کردیم. دوم اینکه بزرگ‌ترین عدد مثبت از 31 رسیده به 15، و بازه‌مون شده 15- تا 15+.
+
+</DeepDive>
+
+خب این راه‌حل خوبیه، ولی یه مشکل داره: جمعی که قبلاً تعریف کردیم دیگه روش جواب نمی‌ده. مثلاً 5+ و 5- رو عادی جمع بزنیم:
+
+```text
+  00101   (+5)
++ 10101   (-5)
+-------
+  11010   (-10)   wrong!
+```
+
+### جمع و تفریق جدید
+
+- **علامت‌ها یکی باشن:** مقدارها رو جمع می‌زنیم و همون علامت رو می‌ذاریم. اگه مقدار از 15 بیشتر بشه overflow داریم.
+- **علامت‌ها فرق داشته باشن:** مقدار کوچیک‌تر رو از بزرگ‌تر کم می‌کنیم و علامتِ عددِ بزرگ‌تر رو می‌ذاریم.
+- **تفریق:** علامت عدد دوم رو برعکس می‌کنیم و بعد طبق دو قانون بالا جمع می‌زنیم.
+
+```text
+(-9) + (+5):  11001 + 00101  ->  1001 - 0101 = 0100  ->  10100 (-4)
+(+9) - (-5):  01001 + 00101  ->  1001 + 0101 = 1110  ->  01110 (+14)
+(+12) + (+7): 1100 + 0111 = 10011  ->  overflow
+```
+
+شاید بگین خب ایرادش چیه؟ یه جمع و تفریق جدید تعریف می‌کنیم که CPU حساب کنه. ولی این کار یه مدار جدا توی CPU می‌خواد که علامت‌ها رو بررسی کنه، مقدارها رو مقایسه کنه و سریع جمع و تفریق انجام بده. در نتیجه CPU بزرگ‌تر، گرون‌تر و کندتر می‌شه. پس بیاین دنبال یه راه‌حل دیگه باشیم که علاوه بر این که عدد منفی رو بتونیم نشون بدیم، جمع و تفریق‌ها هم توش یکسان باشه!
+
+## مکمل یک (1's Complement)
+
+یه راه دیگه برای نمایش عدد منفیه که عدد مثبت رو **complement** کنیم (هر 1 رو 0 و هر 0 رو 1 کنیم) و حاصل رو منفیِ همون عدد بگیریم. مثلاً `00101` می‌شه 5+ و `11010` می‌شه 5-. با ۵ بیت:
+
+| مثبت | دسیمال | منفی (مکمل) | دسیمال |
+| :---: | :---: | :---: | :---: |
+| `00000` | +0 | `11111` | -0 |
+| `00001` | +1 | `11110` | -1 |
+| `00010` | +2 | `11101` | -2 |
+| `00011` | +3 | `11100` | -3 |
+| `00100` | +4 | `11011` | -4 |
+| `00101` | +5 | `11010` | -5 |
+| `00110` | +6 | `11001` | -6 |
+| `00111` | +7 | `11000` | -7 |
+| `01000` | +8 | `10111` | -8 |
+| `01001` | +9 | `10110` | -9 |
+| `01010` | +10 | `10101` | -10 |
+| `01011` | +11 | `10100` | -11 |
+| `01100` | +12 | `10011` | -12 |
+| `01101` | +13 | `10010` | -13 |
+| `01110` | +14 | `10001` | -14 |
+| `01111` | +15 | `10000` | -15 |
+
+<DeepDive title="نکته">
+
+اینجا هم دو تا صفر داریم (`00000` و `11111`) و بازه‌مون 15- تا 15+ هست.
+
+</DeepDive>
+
+### جمع و تفریق
+
+خبر خوب اینه که همون جمع معمولی تقریباً جواب می‌ده. فقط اگه از سمت چپ carry بیرون زد، باید دوباره با جواب جمعش کنیم (end-around carry). تفریق هم یعنی جمع با مکملِ عدد دوم.
+
+```text
+(+5) + (-2):  00101 + 11101 = 1 00010  ->  00010 + 1 = 00011 (+3)
+(-3) + (-2):  11100 + 11101 = 1 11001  ->  11001 + 1 = 11010 (-5)
+(+3) - (+5):  00011 + 11010 = 11101 (-2)
+```
+
+اگه دو تا عدد هم‌علامت رو جمع بزنیم و علامت جواب برعکس بشه، overflow داریم. مثلاً `01010 + 01000 = 10010` یعنی 10+8 شده 13-!
+
+اینم روش جالبیه، ولی هنوز مشکل داره: اون مرحله‌ی اضافه‌ی جمعِ carry مدار و زمان بیشتری می‌خواد، و دو تا صفر هم داریم (مثلاً `00101 + 11010`، یعنی `(+5) + (-5)`، می‌شه `11111` که صفر منفیه (`-0`)).
+
+## مکمل دو (2's Complement)
+
+اینجا برای منفی کردن یه عدد، اول مکمل یکش رو می‌گیریم و بعد **یکی بهش اضافه می‌کنیم**. مثلاً برای 5-:
+
+```text
+ 0101   (+5)
+ 1010   (complement)
+ 1011   (+1)  ->  -5
+```
+
+یه جور دیگه هم می‌شه بهش نگاه کرد: ارزش سمت‌چپ‌ترین بیت منفیه. توی ۴ بیت ارزش‌ها می‌شن 8-، 4، 2 و 1. پس `1011` یعنی `-8 + 2 + 1 = -5`.
+
+| 2's complement | دسیمال | 2's complement | دسیمال |
+| :---: | :---: | :---: | :---: |
+| `0000` | 0 | `1000` | -8 |
+| `0001` | +1 | `1001` | -7 |
+| `0010` | +2 | `1010` | -6 |
+| `0011` | +3 | `1011` | -5 |
+| `0100` | +4 | `1100` | -4 |
+| `0101` | +5 | `1101` | -3 |
+| `0110` | +6 | `1110` | -2 |
+| `0111` | +7 | `1111` | -1 |
+
+<DeepDive title="نکته">
+
+حالا فقط **یه دونه صفر** داریم و بازه‌مون 8- تا 7+ شده. (حواستون باشه که 8- قرینه‌ی مثبت نداره.)
+
+</DeepDive>
+
+### جمع و تفریق
+
+همون جمع معمولی باینری رو انجام می‌دیم و carry بیرون‌زده از سمت چپ رو دور می‌ریزیم. تفریق هم یعنی جمع با مکمل دوی عدد دوم. پس یه مدار جمع‌کننده (با یه کم مدار اضافه برای مکمل گرفتن) برای هر دو کار کافیه!
+
+```text
+(+5) + (-2):  0101 + 1110 = 1 0011  ->  0011 (+3)
+(-3) + (-2):  1101 + 1110 = 1 1011  ->  1011 (-5)
+(+3) - (+5):  0011 + 1011 = 1110 (-2)
+```
+
+<CommonMistake title="دقت کن">
+
+carry با overflow فرق داره. overflow وقتیه که دو تا عدد هم‌علامت جمع بشن و علامت جواب برعکس بشه:
+
+</CommonMistake>
+
+```text
+(+5) + (+4):  0101 + 0100 = 1001    (-7)  overflow
+(-6) + (-5):  1010 + 1011 = 1 0101  (+5)  overflow
+```
+
+به خاطر همین سادگی، تقریباً همه‌ی کامپیوترهای امروزی عددهای صحیح علامت‌دار رو با مکمل دو نشون می‌دن، چون هم برای جمع و هم برای تفریق از یه مدار ساده‌ی جمع عادی استفاده می‌کنیم و برای منفی کردن یه عدد هم از یه مدار ساده‌ی مکمل گرفتن (به‌علاوه‌ی یک). ببین چقدر ساده؟ صفر هم دو تا نیست!
+
+<NightTip title="Hint">
+
+اگه دقت کرده باشی، یه چیز جالب بین این نمایش‌ها هست: همه‌شون عددهای مثبت رو دقیقاً مثل هم، یعنی همون باینری خودمون، نشون می‌دن! تازه تو هر سه تا نمایشی که عدد منفی دارن (بیت علامت، مکمل یک و مکمل دو) سمت‌چپ‌ترین بیت برای عدد منفی `1` و برای عدد مثبت `0` هست. پس با یه نگاه به اولین بیت از سمت چپ می‌فهمی عدد مثبته یا منفی!
+
+</NightTip>
+
+## اعداد BCD
+
+BCD مخفف Binary-Coded Decimal هست. اینجا کل عدد رو یک‌جا به باینری تبدیل نمی‌کنیم، بلکه **هر رقم دسیمال رو جدا** با ۴ بیت نشون می‌دیم.
+
+| رقم | BCD | رقم | BCD |
+| :---: | :---: | :---: | :---: |
+| 0 | `0000` | 5 | `0101` |
+| 1 | `0001` | 6 | `0110` |
+| 2 | `0010` | 7 | `0111` |
+| 3 | `0011` | 8 | `1000` |
+| 4 | `0100` | 9 | `1001` |
+
+مثلاً 59 این‌طوری می‌شه:
+
+```text
+0101  1001
+  5     9
+```
+
+در حالی که باینری معمولیش `111011` هست. حالت‌های `1010` تا `1111` هم استفاده نمی‌شن.
+
+### جمع در BCD
+
+رقم به رقم جمع می‌زنیم. اگه جواب یه رقم از 9 بیشتر شد یا از ۴ بیت carry بیرون زد، 6 (`0110`) بهش اضافه می‌کنیم تا از اون ۶ حالت بی‌استفاده رد بشیم و carry درست به رقم بعدی بره.
+
+```text
+7 + 5:    0111 + 0101 = 1100  (>9)
+          1100 + 0110 = 1 0010        ->  0001 0010  (12)
+
+38 + 45:  1000 + 0101 = 1101  (>9)
+          1101 + 0110 = 1 0011        ->  digit 3, carry 1
+          0011 + 0100 + 1 = 1000      ->  1000 0011  (83)
+
+9 + 8:    1001 + 1000 = 1 0001  (carry)
+          0001 + 0110 = 0111          ->  0001 0111  (17)
+```
+
+<DeepDive title="نکته">
+
+BCD جای بیشتری می‌گیره، در حالی که تا اینجا تلاش می‌کردیم از بیت‌ها کمتر و بهتر استفاده کنیم تا فضای کمتری بره و سرعت بیشتر بشه. ولی خب BCD هم کاربرد خودش رو داره! بیشتر تو جاهایی که خطا خیلی مهمه و نباید پیش بیاد، مثل محاسبات مالی بانک‌ها، و همین‌طور تو ساعت دیجیتال.
+
+</DeepDive>
+
+### چرا باینری معمولی گاهی خطا داره؟
+
+کسرهایی مثل `0.1` توی باینری هیچ‌وقت تموم نمی‌شن، همون‌طور که `1/3` توی دسیمال می‌شه `0.333...`:
+
+```text
+0.1 = 0.000110011001100110011...  (binary)
+```
+
+کامپیوتر جای محدودی داره، پس مجبوره یه جایی عدد رو گرد کنه. نتیجه‌اش رو مثلاً توی Python یا JavaScript می‌شه دید:
+
+```text
+0.1 + 0.2 = 0.30000000000000004
+```
+
+توی BCD هر رقم دسیمال دقیقاً ذخیره می‌شه، پس این خطا پیش نمیاد:
+
+```text
+  0000.0001   (0.1)
++ 0000.0010   (0.2)
+-----------
+  0000.0011   (0.3)
+```
+
+البته BCD هم همه‌ی خطاها رو حذف نمی‌کنه: عددی مثل `1/3` باز هم باید گرد بشه.
+
+## دیگه چه استانداردهایی هست؟
+
+کدهای دیگه‌ای هم هستن که با ۴ بیت رقم‌های 0 تا 9 رو نشون می‌دن:
+
+| دسیمال | BCD (8421) | Excess-3 | Aiken (2421) | 84-2-1 | Gray |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | `0000` | `0011` | `0000` | `0000` | `0000` |
+| 1 | `0001` | `0100` | `0001` | `0111` | `0001` |
+| 2 | `0010` | `0101` | `0010` | `0110` | `0011` |
+| 3 | `0011` | `0110` | `0011` | `0101` | `0010` |
+| 4 | `0100` | `0111` | `0100` | `0100` | `0110` |
+| 5 | `0101` | `1000` | `1011` | `1011` | `0111` |
+| 6 | `0110` | `1001` | `1100` | `1010` | `0101` |
+| 7 | `0111` | `1010` | `1101` | `1001` | `0100` |
+| 8 | `1000` | `1011` | `1110` | `1000` | `1100` |
+| 9 | `1001` | `1100` | `1111` | `1111` | `1101` |
+
+- **Excess-3:** همون BCD به‌اضافه‌ی 3 هست. مکمل یکِ کد هر رقم، کدِ 9 منهای اون رقم می‌شه.
+- **Aiken (2421):** ارزش بیت‌ها 2، 4، 2 و 1 هست و همون خاصیت مکمل رو داره.
+- **84-2-1:** دو بیت آخر ارزش منفی دارن (2- و 1-). این هم همون خاصیت مکمل رو داره.
+- **Gray:** ارزش مکانی نداره و هر دو عدد پشت سر هم فقط توی یک بیت فرق دارن. توی سنسورهای چرخشی (encoder) به کار می‌ره.
+
+**شبتون بخیر**
+
+امیدوارم خواب ببینین چطوری با ۱۰ تا انگشت می‌شه از ۰ تا ۱۰۲۳ شمرد!

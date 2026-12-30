@@ -20,7 +20,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AI_LOGOS } from "@/components/code-night/ai-logos";
-import { AI_CHATS, chatLink, type AiChat } from "@/lib/code-night/ai";
+import {
+  AI_CHATS,
+  chatLink,
+  type AiChat,
+  type AiPrompts,
+} from "@/lib/code-night/ai";
 
 /** The pop-ups' frame: the site's font at reading size, round and soft. */
 const POPUP =
@@ -65,36 +70,37 @@ const pasted = (chat: AiChat) =>
 /**
  * "Learn this note with AI" (see lib/code-night/ai.ts).
  *
- * ChatGPT opens straight away with the tutor prompt and the whole note in its
- * box. Every other chat first shows a pop-up that says to paste; "agree"
- * copies the prompt and opens the chat, and runs by itself after
- * AGREE_AFTER seconds unless the student presses "disagree". "Copy" copies
- * the prompt for any other AI.
+ * Every chat gets the tutor prompt with a link to the note's plain text.
+ * ChatGPT and Grok open straight away with it in their box. The others first
+ * show a pop-up that says to paste; "agree" copies the prompt and opens the
+ * chat, and runs by itself after AGREE_AFTER seconds unless the student
+ * presses "disagree". "Copy" copies the prompt with the whole note, for an AI
+ * that can't open links.
  */
-export function LearnWithAi({
-  prompt,
-}: {
-  /** Tutor instructions and the whole note. */
-  prompt: string;
-}) {
-  const [manual, setManual] = useState(false);
+export function LearnWithAi({ prompts }: { prompts: AiPrompts }) {
+  // The text the copy-it-yourself box shows when the browser refuses a copy.
+  const [manual, setManual] = useState<string | null>(null);
   const [pending, setPending] = useState<AiChat | null>(null);
   const [seconds, setSeconds] = useState(AGREE_AFTER);
   const [stuck, setStuck] = useState(false);
 
   const copyOnly = () => {
-    writeClipboard(prompt).then(
+    writeClipboard(prompts.full).then(
       () =>
         toast.success(
           "متن یادداشت و دستورها کپی شد؛ در هر هوش مصنوعی paste کن.",
         ),
-      () => setManual(true),
+      () => setManual(prompts.full),
     );
   };
 
   const choose = (chat: AiChat) => {
     if (chat.prefill) {
-      window.open(chatLink(chat, prompt), "_blank", "noopener,noreferrer");
+      window.open(
+        chatLink(chat, prompts.link),
+        "_blank",
+        "noopener,noreferrer",
+      );
       return;
     }
     setStuck(false);
@@ -108,9 +114,9 @@ export function LearnWithAi({
     const chat = pending;
     if (!chat) return;
     setPending(null);
-    writeClipboard(prompt).then(
+    writeClipboard(prompts.link).then(
       () => toast.success(pasted(chat)),
-      () => setManual(true),
+      () => setManual(prompts.link),
     );
     window.open(chat.href, "_blank", "noopener,noreferrer");
   };
@@ -127,7 +133,7 @@ export function LearnWithAi({
     }
     const chat = pending;
     let cancelled = false;
-    writeClipboard(prompt).then(
+    writeClipboard(prompts.link).then(
       () => {
         if (cancelled) return;
         setPending(null);
@@ -146,7 +152,7 @@ export function LearnWithAi({
     return () => {
       cancelled = true;
     };
-  }, [pending, seconds, stuck, prompt]);
+  }, [pending, seconds, stuck, prompts.link]);
 
   return (
     <div data-iv="ignore" className="flex flex-wrap items-center gap-3">
@@ -262,7 +268,12 @@ export function LearnWithAi({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={manual} onOpenChange={setManual}>
+      <Dialog
+        open={manual !== null}
+        onOpenChange={(open) => {
+          if (!open) setManual(null);
+        }}
+      >
         <DialogContent className={`${POPUP} sm:max-w-2xl`}>
           <div className="grid gap-4 p-6">
             <DialogTitle className="text-lg font-black leading-8">
@@ -274,7 +285,7 @@ export function LearnWithAi({
             </DialogDescription>
             <textarea
               readOnly
-              value={prompt}
+              value={manual ?? ""}
               onFocus={(event) => event.currentTarget.select()}
               className="h-64 w-full resize-none rounded-2xl border bg-muted/40 p-4 text-sm leading-7"
             />

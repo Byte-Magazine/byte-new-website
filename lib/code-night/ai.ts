@@ -1,15 +1,17 @@
 /**
- * "Learn this note with AI": the prompt a Code Night note hands to an AI
+ * "Learn this note with AI": the prompts a Code Night note hands to an AI
  * chat, and the chats it can open.
  *
- * The site is a static export, so there is no AI call of our own. Every item
- * in the note page's menu copies the full prompt (the tutor instructions and
- * the whole note) and opens the chosen chat.
+ * The site is a static export, so there is no AI call of our own. The chats
+ * get a short prompt with two links on GitHub: the tutor's instructions
+ * (content/code-night/ai-tutor.md) and the note's own MDX file, and are told
+ * to follow the instructions for that note. Both files are read from the
+ * repository's main branch, so they go live when a change is merged there.
  *
- * ChatGPT also takes the prompt from its address, after `#` (`#?q=`), which
- * the browser never sends to the server, so it opens with the whole note in
- * its box at any length (a whole Persian note is 12,000 to 60,000 characters
- * once encoded). The other chats open empty and the student pastes.
+ * ChatGPT and Grok take the prompt from their address, so they open with it
+ * in the box: ChatGPT after `#` (`#?q=`), Grok in `?q=`. The others open
+ * empty and the student pastes. "Copy" copies the instructions with the whole
+ * note, for an AI that can't open links.
  *
  * Everything here is pure string work, safe on the server and the client.
  */
@@ -122,6 +124,7 @@ export function noteToPlainText(body: string): string {
 }
 
 export interface AiNote {
+  slug: string;
   url: string;
   number: number;
   title: string;
@@ -150,13 +153,52 @@ export function noteText(note: AiNote, seriesTitle: string): string {
   return `${header}\n\n${noteToPlainText(note.body)}\n`;
 }
 
-/** Instructions and the whole note, for the student to paste anywhere. */
+/** Raw files on the repository's main branch, where the prompt's links point. */
+export const SOURCE_BASE =
+  "https://raw.githubusercontent.com/Byte-Magazine/byte-new-website/main";
+
+/** The tutor's instructions on GitHub. */
+export const TUTOR_URL = `${SOURCE_BASE}/content/code-night/ai-tutor.md`;
+
+/** A note's MDX file on GitHub. */
+export function noteSourceUrl(slug: string): string {
+  return `${SOURCE_BASE}/content/code-night/${slug}/index.mdx`;
+}
+
+/** Instructions and the whole note, for an AI that can't open links. */
 export function fullPrompt(
   note: AiNote,
   tutor: string,
   seriesTitle: string,
 ): string {
   return `${instructions(tutor, note)}\n\n---\n\n${noteText(note, seriesTitle)}`;
+}
+
+/** Two links and one line: follow the instructions file for this note. */
+export function linkPrompt(note: AiNote): string {
+  return [
+    `دستورهای این فایل رو بخون و دقیقاً طبقش با من کار کن: ${TUTOR_URL}`,
+    `یادداشتی که باهاش کار می‌کنیم («${note.title}»): ${noteSourceUrl(note.slug)}`,
+  ].join("\n");
+}
+
+/** The texts a note hands its AI menu. */
+export interface AiPrompts {
+  /** Links to the instructions and the note: what the chats get. */
+  link: string;
+  /** Instructions and the whole note: what "copy" copies. */
+  full: string;
+}
+
+export function aiPrompts(
+  note: AiNote,
+  tutor: string,
+  seriesTitle: string,
+): AiPrompts {
+  return {
+    link: linkPrompt(note),
+    full: fullPrompt(note, tutor, seriesTitle),
+  };
 }
 
 export interface AiChat {
@@ -168,7 +210,7 @@ export interface AiChat {
   prefill?: (prompt: string) => string;
 }
 
-/** The chats in the menu. Only ChatGPT fills its box from the address. */
+/** The chats in the menu. ChatGPT and Grok fill their box from the address. */
 export const AI_CHATS: readonly AiChat[] = [
   {
     id: "chatgpt",
@@ -177,10 +219,15 @@ export const AI_CHATS: readonly AiChat[] = [
     prefill: (prompt) =>
       `https://chatgpt.com/#?q=${encodeURIComponent(prompt)}`,
   },
+  {
+    id: "grok",
+    name: "Grok",
+    href: "https://grok.com/",
+    prefill: (prompt) => `https://grok.com/?q=${encodeURIComponent(prompt)}`,
+  },
   { id: "gemini", name: "Gemini", href: "https://gemini.google.com/app" },
   { id: "claude", name: "Claude", href: "https://claude.ai/new" },
   { id: "deepseek", name: "DeepSeek", href: "https://chat.deepseek.com/" },
-  { id: "grok", name: "Grok", href: "https://grok.com/" },
 ];
 
 /** Where a chat item opens: filled with the prompt where the chat allows it. */

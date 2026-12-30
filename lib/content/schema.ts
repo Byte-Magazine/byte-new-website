@@ -121,7 +121,7 @@ export const codeNightFrontmatterSchema = z.object({
 export const codeNightMetaSchema = z.object({
   title: z.string().min(1),
   description: z.string().default(""),
-  /** Shared instructions for "learn this note with AI"; see lib/code-night/ai.ts. */
+  /** Instructions for "learn this note with AI", from content/code-night/ai-tutor.md. */
   aiTutor: z.string().min(1),
   /** Parts, in filter order. Notes name theirs in frontmatter `section`. */
   sections: z.array(

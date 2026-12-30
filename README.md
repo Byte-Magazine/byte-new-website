@@ -220,28 +220,37 @@ applies them page-wide, and code blocks use the series' own Shiki theme.
 
 Every note has a "learn this note with AI" menu under its title. There is no
 AI call of our own (the site is static); the menu hands the note to the
-student's own AI chat, in this order: ChatGPT (tagged as recommended), Gemini,
-Claude, DeepSeek, Grok, then "copy" for any other AI.
+student's own AI chat, in this order: ChatGPT (tagged as recommended), Grok,
+Gemini, Claude, DeepSeek, then "copy" for any other AI.
 
-- **ChatGPT** opens straight away with the tutor prompt and the whole note in
-  its box, so the student only presses Send. A whole Persian note is 12,000 to
-  60,000 characters once encoded, too long for `?q=`, so the link puts it
-  after `#` (`chatgpt.com/#?q=…`), which the browser never sends to the
-  server.
-- **The others** take no prompt from their address. Choosing one shows a
-  pop-up that says to paste; "agree" copies the prompt and opens the chat, and
-  runs by itself after 15 seconds unless the student presses "disagree".
-  Without a click, browsers may refuse to copy (the pop-up then stays and a
-  toast asks for a press) and usually refuse a new tab (the chat then opens in
-  the same tab).
+The chats get a short prompt with two links on GitHub, to the tutor's
+instructions (`content/code-night/ai-tutor.md`) and to the note's own MDX
+file, and are told to follow the instructions for that note. The links point
+at `Byte-Magazine/byte-new-website` on `main` (`SOURCE_BASE` in
+`lib/code-night/ai.ts`), so a change goes live for the AIs once it is merged
+there. A note can add its own instructions with frontmatter `aiPrompt`, which
+the instructions file tells the AI to follow.
+
+- **ChatGPT, Grok** open straight away with the prompt in their box, so the
+  student only presses Send: ChatGPT after `#` (`chatgpt.com/#?q=…`), Grok in
+  `?q=` (`grok.com/?q=…`). Grok refuses a whole note in `?q=`, but a prompt
+  with only links fits.
+- **Gemini, Claude, DeepSeek** take no prompt from their address. Choosing one
+  shows a pop-up that says to paste; "agree" copies the prompt and opens the
+  chat, and runs by itself after 15 seconds unless the student presses
+  "disagree". Without a click, browsers may refuse to copy (the pop-up then
+  stays and a toast asks for a press) and usually refuse a new tab (the chat
+  then opens in the same tab).
+- **Copy** copies the instructions with the whole note, for an AI that can't
+  open links.
 
 Status messages ("copied, paste it in …", "the browser refused the copy") are
 toasts from [sonner](https://sonner.emilkowal.ski), mounted once in
 `app/layout.tsx` through `components/ui/sonner.tsx`; call `toast()` from
 `sonner` anywhere on the site.
 
-The tutor instructions are shared, in `aiTutor` in `content/data/code-night.ts`,
-and a note can add its own with frontmatter `aiPrompt`. The chats, the prompt
+The tutor instructions are in `content/code-night/ai-tutor.md`, and a note can
+add its own with frontmatter `aiPrompt`. The chats, the prompt
 and the MDX-to-text conversion live in `lib/code-night/ai.ts`; a new box in
 `components/code-night/boxes.tsx` needs a label there too (a test checks this).
 

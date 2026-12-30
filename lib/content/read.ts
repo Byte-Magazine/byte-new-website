@@ -130,8 +130,13 @@ export function readWorkshopDocs(): RawDoc<WorkshopFrontmatter>[] {
   return out;
 }
 
+/** Code Night's meta, with the AI tutor's instructions from their own file. */
 export function readCodeNightMeta() {
-  return codeNightMetaSchema.parse(CODE_NIGHT);
+  const aiTutor = readFileSync(
+    join(CONTENT_DIR, "code-night", "ai-tutor.md"),
+    "utf8",
+  );
+  return codeNightMetaSchema.parse({ ...CODE_NIGHT, aiTutor });
 }
 
 export function readCodeNightNotes(): RawDoc<CodeNightFrontmatter>[] {

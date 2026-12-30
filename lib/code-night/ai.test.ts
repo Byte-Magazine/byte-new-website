@@ -7,13 +7,19 @@ import { getCodeNight } from "@/lib/content";
 import {
   AI_BOX_LABELS,
   AI_CHATS,
+  aiPrompts,
   chatLink,
   fullPrompt,
+  linkPrompt,
+  noteSourceUrl,
+  SOURCE_BASE,
+  TUTOR_URL,
   noteToPlainText,
   type AiNote,
 } from "./ai";
 
 const note = (overrides: Partial<AiNote> = {}): AiNote => ({
+  slug: "hello-world",
   url: "/code-night/hello-world",
   number: 2,
   title: "سلام دنیا",
@@ -95,6 +101,30 @@ describe("prompts", () => {
     );
   });
 
+  it("links the instructions and the note on GitHub, nothing else", () => {
+    const prompt = linkPrompt(note({ body: "بدنهٔ طولانی" }));
+    expect(TUTOR_URL).toBe(
+      "https://raw.githubusercontent.com/Byte-Magazine/byte-new-website/main/content/code-night/ai-tutor.md",
+    );
+    expect(noteSourceUrl("hello-world")).toBe(
+      "https://raw.githubusercontent.com/Byte-Magazine/byte-new-website/main/content/code-night/hello-world/index.mdx",
+    );
+    expect(prompt).toContain(TUTOR_URL);
+    expect(prompt).toContain(noteSourceUrl("hello-world"));
+    expect(prompt).toContain("«سلام دنیا»");
+    expect(prompt).not.toContain("بدنهٔ طولانی");
+    expect(prompt).not.toContain(tutor);
+  });
+
+  it("points at files that exist in the repository", async () => {
+    const { existsSync } = await import("node:fs");
+    const local = (url: string) => url.replace(`${SOURCE_BASE}/`, "");
+    expect(existsSync(local(TUTOR_URL))).toBe(true);
+    for (const item of getCodeNight().notes) {
+      expect(existsSync(local(noteSourceUrl(item.slug))), item.slug).toBe(true);
+    }
+  });
+
   it("carries every real note whole, without the sign-off", () => {
     const codeNight = getCodeNight();
     for (const item of codeNight.notes) {
@@ -110,10 +140,10 @@ describe("AI_CHATS", () => {
   it("opens each chat at its own https address", () => {
     expect(AI_CHATS.map((chat) => chat.name)).toEqual([
       "ChatGPT",
+      "Grok",
       "Gemini",
       "Claude",
       "DeepSeek",
-      "Grok",
     ]);
     for (const chat of AI_CHATS) {
       expect(new URL(chat.href).protocol).toBe("https:");
@@ -135,10 +165,25 @@ describe("chatLink", () => {
     }
   });
 
-  it("opens every other chat empty, for pasting", () => {
-    for (const item of AI_CHATS.filter((other) => other.id !== "chatgpt")) {
-      expect(item.prefill).toBeUndefined();
-      expect(chatLink(item, prompt)).toBe(item.href);
+  it("puts the prompt in Grok's query", () => {
+    expect(chatLink(chat("grok"), prompt)).toBe(
+      `https://grok.com/?q=${encodeURIComponent(prompt)}`,
+    );
+  });
+
+  it("opens Gemini, Claude and DeepSeek empty, for pasting", () => {
+    for (const id of ["gemini", "claude", "deepseek"]) {
+      expect(chat(id).prefill).toBeUndefined();
+      expect(chatLink(chat(id), prompt)).toBe(chat(id).href);
+    }
+  });
+
+  it("keeps every real note's Grok link short", () => {
+    const codeNight = getCodeNight();
+    for (const item of codeNight.notes) {
+      const { link } = aiPrompts(item, codeNight.aiTutor, codeNight.title);
+      // Grok refused a whole note in ?q=; prompts with only a link worked.
+      expect(chatLink(chat("grok"), link).length).toBeLessThan(7000);
     }
   });
 });
